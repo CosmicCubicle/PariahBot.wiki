@@ -1,0 +1,120 @@
+# Troubleshooting
+
+Ordered roughly by how often each one is the actual cause.
+
+## A role-related feature silently does nothing
+
+**Check role hierarchy first.** Discord will not let a bot grant, remove or
+moderate anyone whose highest role sits above the bot's own — regardless of which
+permissions you granted. This affects the captcha, role menus and the honeypot.
+
+**Fix:** Server Settings → Roles → drag **PariahBot** above every role it needs
+to act on.
+
+`/security captcha setup` checks this up front and refuses with an explanation.
+The others fail at the moment of use, which is why this is the first thing to
+check.
+
+## Commands don't appear in a server
+
+Work through these in order:
+
+1. **Did you register them?** `npm run deploy` after any command change.
+2. **Is `GUILD_ID` set?** If it's set, commands register to that one server *only*. Blank it to register globally. See [[Configuration]].
+3. **Global commands can take up to an hour to propagate.** They're often faster, but a brand-new global registration genuinely may not appear immediately. This is Discord-side; nothing to fix.
+4. **Was the bot invited with the `applications.commands` scope?** Without it, the bot joins but can't register commands. Re-invite using the link in [[Bot Setup|Bot-Setup]].
+
+## Commands appear twice
+
+You registered globally while guild-scoped registrations still existed. Both sets
+show up. Clear the guild-scoped ones — see the snippet in
+[[Configuration]].
+
+## "You need Administrator permission or a mod role to use this command"
+
+Working as intended. Either hold Discord's **Administrator** permission, or be in
+a role added via `/setup mod-role add`. **Manage Channels is deliberately not
+sufficient.**
+
+If you have no mod roles configured and aren't an Administrator, you're locked
+out of the admin commands — an Administrator has to run
+`/setup mod-role add role:@YourRole`.
+
+## `/security captcha setup` refuses to run
+
+> No member role is set, so the captcha would have no role to grant.
+
+The captcha's whole job is handing out the member role, so it won't configure
+without one:
+
+```
+/setup member-role role:@Members
+```
+
+Or create it inline: `/setup member-role name:Members color:#3498db`.
+
+## The verification button does nothing / says the check expired
+
+Pending challenges are held in memory, so **restarting the bot forgets them**.
+The member just presses *Start verification* again for a fresh one. Challenges
+also expire after 5 minutes.
+
+If it consistently fails *after* picking the right option, that's role hierarchy
+— see the top of this page.
+
+## Honeypot didn't remove someone
+
+- **Are they an admin or in a mod role?** Those are always skipped, by design.
+- **Does the bot have Ban Members?** Required even for the default "remove", because that's implemented as a softban (ban then immediate unban, so Discord purges their recent messages).
+- **Is the target above the bot in the role list?** Same hierarchy rule.
+
+Check `/alerts status` too — failures are reported through the alert system, so
+if alerts aren't configured you won't see the error.
+
+## Auto-delete isn't deleting
+
+- **Pinned messages are never deleted.** That's deliberate.
+- Does the bot have **Manage Messages** in that channel, and **Read Message History** to see the backlog?
+- `/autodelete status` confirms the channel is actually configured.
+- Time-based deletion runs on a sweep every 60 seconds, so expiry isn't instant.
+
+## The bot isn't picking up new code
+
+If the auto-update job is installed, it only acts when the **tracked branch**
+actually moves — and it tracks one specific branch. If you merged to a different
+branch, nothing happens. Check:
+
+```bash
+crontab -l                 # which branch is it watching?
+tail -50 /opt/PariahBot/sync.log
+```
+
+A repeated `fatal: couldn't find remote ref <branch>` in that log means the
+tracked branch was deleted (e.g. after its PR merged) — point the job at `main`.
+See [[Host Installation|Host-Installation]].
+
+To force a sync now, as the bot user:
+
+```bash
+/usr/local/sbin/pariahbot-sync
+```
+
+## The bot won't start
+
+```bash
+sudo journalctl -u pariahbot.service -n 50
+```
+
+Common causes:
+
+- **`An invalid token was provided`** — `DISCORD_TOKEN` is wrong, or was reset in the Developer Portal.
+- **`NODE_MODULE_VERSION` mismatch on `better-sqlite3`** — native module built against a different Node version. Re-run `npm ci --omit=dev` under Node 24. Note the sync job uses the bot user's `nvm`, so running it as root can produce this.
+- **A `SqliteError` on startup** — the schema migrates itself on boot, so this usually means a hand-edited database. The DB is a single file at `data/pariahbot.sqlite`.
+
+## Where to look
+
+```bash
+sudo journalctl -u pariahbot.service -f     # the bot itself
+tail -f /opt/PariahBot/logs/commands.log    # who ran what, and whether it failed
+tail -f /opt/PariahBot/sync.log             # auto-update job
+```

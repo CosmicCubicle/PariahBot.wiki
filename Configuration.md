@@ -1,0 +1,73 @@
+# Configuration
+
+PariahBot reads its environment from **`hom.env`** (not `.env`) in the bot's
+directory. `deploy/setup.sh` creates it from `.env.example` and fills in the
+first three values interactively.
+
+```dotenv
+DISCORD_TOKEN=your-bot-token
+CLIENT_ID=your-application-id
+GUILD_ID=your-test-server-id
+LOG_CHANNEL_ID=
+LOG_CHANNEL_SUCCESS_ID=
+LOG_CHANNEL_ERROR_ID=
+```
+
+Keep this file private — it holds the bot token. It is gitignored, and should be
+mode `600` on a Linux host:
+
+```bash
+chmod 600 /opt/PariahBot/hom.env
+```
+
+## Variables
+
+| Variable | Required | What it does |
+| --- | --- | --- |
+| `DISCORD_TOKEN` | **Yes** | The bot token from the Developer Portal. If this leaks, reset it there immediately. |
+| `CLIENT_ID` | **Yes** | The application ID. Used to register slash commands and to build the invite link. |
+| `GUILD_ID` | No | **Controls where commands register.** Set → that one server only, instantly. Empty → globally, to every server the bot is in, taking up to an hour to propagate. |
+| `LOG_CHANNEL_ID` | No | Mirrors the command audit log into this channel — both successes and failures, unless the two below override it. |
+| `LOG_CHANNEL_SUCCESS_ID` | No | Send only successful commands here. Overrides `LOG_CHANNEL_ID` for successes. |
+| `LOG_CHANNEL_ERROR_ID` | No | Send only failed commands here. Overrides `LOG_CHANNEL_ID` for failures. |
+
+The audit log is always written to `logs/commands.log` regardless; the
+`LOG_CHANNEL_*` values only add a Discord mirror. The bot needs View Channel and
+Send Messages in whichever channels you point them at.
+
+## `GUILD_ID`: development vs production
+
+This is the variable people get caught by, so it's worth being explicit:
+
+**While developing** — set it to your test server's ID. Command changes appear
+the instant `npm run deploy` finishes, with no propagation delay.
+
+**In production across multiple servers** — leave it **empty**. Commands register
+globally and appear in every server the bot joins.
+
+Switching from guild-scoped to global has one trap: guild-scoped registrations
+**do not disappear** when you register globally, so the old test server ends up
+showing every command twice. Clear them first:
+
+```bash
+# from the bot directory, with GUILD_ID still set to the old server
+node -e '
+require("dotenv").config({ path: "hom.env" });
+const { REST, Routes } = require("discord.js");
+const rest = new REST().setToken(process.env.DISCORD_TOKEN);
+rest.put(Routes.applicationGuildCommands(process.env.CLIENT_ID, process.env.GUILD_ID), { body: [] })
+  .then(() => console.log("cleared guild commands"));
+'
+```
+
+Then blank `GUILD_ID` and run `npm run deploy`.
+
+## What is *not* configured here
+
+Almost everything else. Alert destinations, voice hubs, role menus, auto-delete
+rules, mod/member/streamer roles, captcha, honeypot, giveaways — all of it is set
+**per server, through slash commands**, and stored in the database rather than in
+environment variables. See [[Server Configuration|Server-Configuration]].
+
+That's deliberate: the bot runs in multiple servers from one process and one
+database, so per-server settings can't live in a single global config file.

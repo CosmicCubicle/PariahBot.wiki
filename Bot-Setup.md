@@ -47,13 +47,7 @@ beside it — the rest keep working.
 
 ## 3. Invite the bot
 
-The hosted instance:
-
-```
-https://discord.com/api/oauth2/authorize?client_id=844591688130232321&permissions=286354452&scope=bot%20applications.commands
-```
-
-Self-hosting your own application — substitute your own ID:
+Build the invite URL with the **Application ID** you copied in step 1:
 
 ```
 https://discord.com/api/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissions=286354452&scope=bot%20applications.commands
@@ -61,7 +55,12 @@ https://discord.com/api/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissio
 
 `286354452` is the bitfield for exactly the permissions in the table above.
 Scopes are `bot` (join the server) and `applications.commands` (register slash
-commands).
+commands) — **both are required**; without the second one the bot joins but its
+commands never appear.
+
+You can also generate this from the Developer Portal under
+**OAuth2 → URL Generator** by ticking the same scopes and permissions, if you
+would rather not hand-build the URL.
 
 ## 4. Fix the role hierarchy
 

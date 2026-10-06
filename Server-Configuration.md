@@ -72,11 +72,25 @@ asked to pick one specific option from a dropdown — **which option is correct 
 randomised per person**, so a bot can't pass by clicking the only thing on
 screen. Passing grants the member role.
 
-`adjust_visibility: true` additionally removes `View Channels` from `@everyone`
-and grants it to the member role, so unverified members see only the screening
-channel. This is a **server-wide change** — it's off by default and the bot tells
-you exactly what it altered. Undo it by giving `@everyone` `View Channels` back
-in Server Settings → Roles.
+`adjust_visibility: true` turns verification into an actual gate, in two parts:
+
+- **The rest of the server** is hidden from unverified members — `View Channels`
+  is removed from `@everyone` and granted to the member role instead. One
+  role-level change, so it also covers channels created later.
+- **The screening channel itself** becomes visible only to **unverified members
+  and your mod roles**. Once someone verifies and receives the member role, the
+  channel disappears for them rather than sitting there as clutter.
+
+Mods keep access because a role-level *allow* beats a role-level *deny* in
+Discord's permission maths, so a mod who also holds the member role still sees
+it. With no mod roles configured, only Administrators can see it (they bypass
+overwrites entirely).
+
+This is a **server-wide change** — it's off by default, and the bot reports
+exactly what it altered. Re-running with `adjust_visibility: false` clears the
+screening channel restriction again. To fully undo it, give `@everyone`
+`View Channels` back and clear the member role's `View Channels` deny on the
+screening channel.
 
 **Honeypot** designates a trap channel and posts a warning in it. Anyone who
 posts there is removed — by default a *softban* (banned then immediately

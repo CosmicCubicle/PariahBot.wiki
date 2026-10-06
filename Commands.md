@@ -70,7 +70,7 @@ create one, or `clear: true`.
 
 | Subcommand | Effect |
 | --- | --- |
-| `captcha setup [channel] [adjust_visibility]` | Enable verification. **Requires a member role to be set first** |
+| `captcha setup [channel] [adjust_visibility]` | Enable verification. **Requires a member role to be set first.** `adjust_visibility` also gates the server and limits the screening channel to unverified members + mod roles |
 | `captcha disable` | Stop using the captcha. Leaves the channel and message in place |
 | `honeypot setup [channel] [action]` | Enable the trap channel. `action` is `kick` (softban, default) or `ban` |
 | `honeypot disable` | Stop using the honeypot |

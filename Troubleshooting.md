@@ -78,6 +78,23 @@ if alerts aren't configured you won't see the error.
 - `/autodelete status` confirms the channel is actually configured.
 - Time-based deletion runs on a sweep every 60 seconds, so expiry isn't instant.
 
+## Stream or upload alerts don't post
+
+Work through these in order:
+
+1. **"Twitch/YouTube isn't set up on this bot's host yet."** The credentials aren't in `hom.env`, **or the bot hasn't been restarted since you added them**. It only reads `hom.env` at startup. Run `sudo systemctl restart pariahbot.service`, then confirm the startup log no longer says `… alerts are disabled`.
+2. **No alert channel.** `/streamers list` shows *Alert channel: Not set*. Run `/streamers channel`.
+3. **A self-linked streamer lost the streamer role.** Self-links only alert while the member holds it, checked on every alert. Give the role back, or have an admin `/streamers add` them so it isn't needed.
+4. **It was posted before the channel was added.** Only new uploads and streams are announced. Wait for the next one.
+5. **YouTube is just slow.** Feeds refresh every few minutes and the bot checks every 2, so 2–10 minutes is normal. Twitch is about a minute.
+6. **A YouTube 24/7 or long-running stream.** The bot only sees a channel's 15 newest videos from the last 7 days, so a stream that started long ago can be missed. See *Known gaps* on [[Streamer-Alerts]].
+7. **YouTube quota ran out.** The log shows `YouTube refused the request (HTTP 403)`. Alerts resume after midnight Pacific. Check usage in Google Cloud under *APIs & Services → YouTube Data API v3 → Quotas*.
+8. **Twitch credentials rejected.** The log shows `Twitch rejected the client credentials`. Check both values, and that the Twitch app is **Confidential**.
+
+The ping arrives without notifying anyone? The ping role isn't mentionable.
+Enable *Allow anyone to @mention this role*, or give the bot **Mention
+Everyone**.
+
 ## The bot isn't picking up new code
 
 If the auto-update job is installed, it only acts when the **tracked branch**

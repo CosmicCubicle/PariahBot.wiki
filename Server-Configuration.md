@@ -27,7 +27,8 @@ ones:
 `color` accepts a hex code or a Discord colour name (`Red`, `DarkBlue`,
 `Blurple`…).
 
-`/setup streamer-role` also exists and is stored, but nothing consumes it yet.
+`/setup streamer-role` sets the role whose members can link their own Twitch or
+YouTube channel for alerts. See [step 7](#7-streamer-alerts).
 
 ## 2. Temporary voice channels
 
@@ -129,7 +130,23 @@ whose channel vanished. If you don't configure anything, the bot creates a
 default `#bot-alerts` channel on join; `/alerts remove-default` deletes it and
 stops it coming back.
 
-## 7. Everything else
+## 7. Streamer alerts
+
+Needs Twitch and/or YouTube credentials in the host's `hom.env` first. See
+[[Streamer-Alerts]].
+
+```
+/streamers channel channel:#live-now ping_role:@Stream-Notify
+/setup streamer-role role:@Streamer
+/streamers add platform:YouTube account:@SomeChannel
+```
+
+- **Streamers with the role** link their own channel with `/streamers link`. Their alerts stop if they lose the role.
+- **Admins** can add any channel with `/streamers add`, with no role needed and an optional `member:`.
+- Twitch announces going live. YouTube announces going live **and** new uploads.
+- Only uploads and streams **after** a channel is added are announced.
+
+## 8. Everything else
 
 `/giveaway` and `/level` need no setup:
 
@@ -144,5 +161,6 @@ stops it coming back.
 /voice list           # configured hubs
 /roles list           # configured role menus
 /alerts status        # where alerts are going
+/streamers list       # alert channel, platforms switched on, and every streamer
 /alerts test          # actually send one
 ```

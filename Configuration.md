@@ -11,6 +11,9 @@ GUILD_ID=your-test-server-id
 LOG_CHANNEL_ID=
 LOG_CHANNEL_SUCCESS_ID=
 LOG_CHANNEL_ERROR_ID=
+TWITCH_CLIENT_ID=
+TWITCH_CLIENT_SECRET=
+YOUTUBE_API_KEY=
 ```
 
 Keep this file private — it holds the bot token. It is gitignored, and should be
@@ -30,6 +33,12 @@ chmod 600 /opt/PariahBot/hom.env
 | `LOG_CHANNEL_ID` | No | Mirrors the command audit log into this channel — both successes and failures, unless the two below override it. |
 | `LOG_CHANNEL_SUCCESS_ID` | No | Send only successful commands here. Overrides `LOG_CHANNEL_ID` for successes. |
 | `LOG_CHANNEL_ERROR_ID` | No | Send only failed commands here. Overrides `LOG_CHANNEL_ID` for failures. |
+| `TWITCH_CLIENT_ID` | No | Twitch app Client ID. With `TWITCH_CLIENT_SECRET`, turns on Twitch live alerts. See [[Streamer-Alerts]]. |
+| `TWITCH_CLIENT_SECRET` | No | Twitch app Client Secret. The app must be registered as **Confidential**. Treat it like the bot token. |
+| `YOUTUBE_API_KEY` | No | YouTube Data API v3 key. Turns on YouTube live and upload alerts. Restrict it to that one API. See [[Streamer-Alerts]]. |
+
+The bot reads `hom.env` **only at startup**, so restart the service after
+changing anything here.
 
 The audit log is always written to `logs/commands.log` regardless; the
 `LOG_CHANNEL_*` values only add a Discord mirror. The bot needs View Channel and
@@ -65,7 +74,8 @@ Then blank `GUILD_ID` and run `npm run deploy`.
 ## What is *not* configured here
 
 Almost everything else. Alert destinations, voice hubs, role menus, auto-delete
-rules, mod/member/streamer roles, captcha, honeypot, giveaways — all of it is set
+rules, mod/member/streamer roles, captcha, honeypot, giveaways, the streamer
+list and where its alerts post — all of it is set
 **per server, through slash commands**, and stored in the database rather than in
 environment variables. See [[Server Configuration|Server-Configuration]].
 

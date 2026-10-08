@@ -1,6 +1,6 @@
 # Commands
 
-11 commands. **(Admin)** means it requires Discord's **Administrator**
+12 commands. **(Admin)** means it requires Discord's **Administrator**
 permission or membership in a role added via `/setup mod-role add` — Manage
 Channels alone is not sufficient. Everything else is open to all members.
 
@@ -16,6 +16,8 @@ show the change.
 | `/level rank [user]` | Your level and XP, or someone else's. |
 | `/level leaderboard` | Top 10 members by XP in this server. |
 | `/vc …` | Controls for the temporary voice channel **you currently own** — see below. |
+| `/streamers link platform account` | Link your own Twitch or YouTube channel for alerts. **Needs the streamer role.** See [`/streamers`](#streamers--twitch-and-youtube-alerts). |
+| `/streamers unlink [platform]` | Remove your own links. |
 
 ### `/vc` — temp channel owner controls
 
@@ -40,7 +42,7 @@ Admins can disable `kick` for owners with `/voice disable-owner-kick`.
 | --- | --- |
 | `member-role` | Set/create/clear the member role. Required by the captcha and `/roles apply-channel-defaults` |
 | `mod-role add` / `remove` / `list` / `clear` | Manage the roles that count as mods. Any number allowed |
-| `streamer-role` | Set/create/clear. Stored, no consumer yet |
+| `streamer-role` | Set/create/clear. Members holding it can self-link a channel with `/streamers link` |
 
 Each takes either `role:` (an existing role), or `name:` + optional `color:` to
 create one, or `clear: true`.
@@ -97,6 +99,24 @@ deleted.
 | `restore-default` | Recreate it |
 | `test` | Send a test alert to everything currently configured |
 | `status` | Current destinations |
+
+### `/streamers` — Twitch and YouTube alerts
+
+Full setup, including the API credentials the host needs, is on
+[[Streamer-Alerts]].
+
+| Subcommand | Who | Effect |
+| --- | --- | --- |
+| `link <platform> <account>` | Streamer-role members | Link your own channel. One per platform; a new link replaces your old one |
+| `unlink [platform]` | Anyone | Remove your own links (one platform, or all) |
+| `add <platform> <account> [member]` | Admin | Add any channel, with no streamer role needed. `member` is optional |
+| `remove [member] [account] [platform]` | Admin | Remove everything attached to a `member`, **or** one `account` (pick from the suggestions; a typed name also needs `platform`) |
+| `channel <channel> [ping_role]` | Admin | Where alerts post, and an optional role to ping. Checks the bot can post there |
+| `disable` | Admin | Stop all alerts in this server. The list is kept |
+| `list` | Admin | Settings, which platforms are on, and every streamer with how they were added |
+
+`account` is a Twitch username, or a YouTube `@handle`, channel link or `UC…`
+channel ID.
 
 ### `/giveaway`
 

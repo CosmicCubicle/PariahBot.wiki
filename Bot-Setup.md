@@ -29,8 +29,19 @@ nothing to toggle in the Developer Portal and no verification to apply for:
 
 ## 2. Permissions
 
-Every permission the bot actually uses. Omitting one only breaks the features
-beside it — the rest keep working.
+There are two sets:
+
+- **Recommended (33 permissions).** This is the standard set for running
+  PariahBot. Use it unless you have a reason not to.
+- **Required (10 permissions).** These are the ones PariahBot's code actually
+  uses. Use this set alone if you want the bot to hold nothing else.
+
+The invite links for both are in [step 3](#3-invite-the-bot).
+
+### Required
+
+Omitting one of these only breaks the features beside it; the rest keep
+working.
 
 | Permission | Needed for |
 | --- | --- |
@@ -45,24 +56,72 @@ beside it — the rest keep working.
 | Manage Messages | `/autodelete` deleting other people's messages |
 | Ban Members | The `/security` honeypot — required even for its default "remove", which is a softban (ban then immediate unban). Kick Members is **not** needed |
 
+### Recommended
+
+All 10 required permissions, plus these 23. PariahBot's code doesn't use any
+of the 23 today, so removing one won't break a feature.
+
+| Area | Also granted |
+| --- | --- |
+| General | View Audit Log, Create Invite, Change Nickname, Manage Nicknames |
+| Moderation | Kick Members, Timeout Members |
+| Text | Mention @everyone, @here and All Roles¹, Attach Files, Add Reactions, Pin Messages, Bypass Slowmode, Send Voice Messages, Create Polls, Send Messages in Threads, Create Public Threads, Create Private Threads, Manage Threads and Posts |
+| Voice | Speak, Mute Members, Deafen Members, Set Voice Channel Status |
+| Apps | Use Application Commands, Use Activities |
+
+¹ This is the one extra that matters to a feature: `/streamers` needs it to
+ping a role that isn't set to *Allow anyone to @mention this role*.
+
+**Deliberately left out:** Use External Stickers, Request to Speak, Use
+Soundboard, Use External Sounds, Use External Apps, and everything that would
+give the bot control of the server itself (Administrator, Manage Server, Manage
+Webhooks, Manage Expressions, Manage Events).
+
 ## 3. Invite the bot
 
-Build the invite URL with the **Application ID** you copied in step 1:
+Build the invite URL with the **Application ID** you copied in step 1.
+
+**Recommended:**
 
 ```
-https://discord.com/api/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissions=286354452&scope=bot%20applications.commands
+https://discord.com/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissions=7672240169807063&scope=bot%20applications.commands
 ```
 
-`286354452` is the bitfield for exactly the permissions in the table above.
-Scopes are `bot` (join the server) and `applications.commands` (register slash
-commands) — **both are required**; without the second one the bot joins but its
-commands never appear.
+**Required only:**
+
+```
+https://discord.com/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissions=286354452&scope=bot%20applications.commands
+```
+
+The `permissions` number encodes exactly the set described in
+[step 2](#2-permissions): `7672240169807063` for recommended, `286354452`
+for required only. Scopes are `bot` (join the server) and
+`applications.commands` (register slash commands). **Both are required**;
+without the second one the bot joins but its commands never appear.
 
 You can also generate this from the Developer Portal under
 **OAuth2 → URL Generator** by ticking the same scopes and permissions, if you
 would rather not hand-build the URL.
 
-## 4. Fix the role hierarchy
+## 4. Set up the bot's role
+
+### Use the bot's own role
+
+The invite creates a role named **PariahBot**, holding exactly the permissions
+the link asked for. Keep the bot's permissions on **that role**:
+
+- **Don't put the bot in a shared role** like "Bots", and don't give it a role
+  made for something else. Shared roles usually carry permissions meant for
+  other bots, so PariahBot ends up holding more than it needs. A change made
+  for another bot can also break PariahBot without anyone noticing.
+- **Don't delete its role.** It's what the invite set up. If it's gone, the bot
+  only has whatever other roles happen to give it, and loses everything if
+  those are removed. To fix that, kick the bot and invite it again with the
+  link above.
+- **To change its permissions later,** edit the **PariahBot** role, or kick the
+  bot and re-invite it with a different link.
+
+### Fix the role hierarchy
 
 **Do this immediately after inviting.** In **Server Settings → Roles**, drag
 **PariahBot** above:

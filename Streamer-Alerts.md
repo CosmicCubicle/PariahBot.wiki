@@ -145,7 +145,7 @@ Each streamer is marked *streamer role* or *added by admin*.
 | Platform | Alert | When |
 | --- | --- | --- |
 | Twitch | 🟣 Live | Within about a minute of going live |
-| YouTube | 🔴 Live | When a stream or premiere starts, usually within 2–10 minutes |
+| YouTube | 🔴 Live | When a stream or premiere starts, usually within 2–10 minutes. A stream the bot only finds through the `/live` page (see below) can take up to about 15 minutes. |
 | YouTube | 🔴 New upload | When a new video is published, usually within 2–10 minutes |
 
 **Each alert posts once**, even if the bot restarts mid-stream.
@@ -193,6 +193,7 @@ project, resetting at midnight Pacific time. To stay well inside that, the bot:
 - reads each channel's public **RSS feed** to find new videos. This is free and uses no quota.
 - makes one `videos.list` call per 50 recent videos to check which are live. That's **1 unit per call.**
 - polls every **2 minutes**, because the feeds only refresh every few minutes anyway.
+- every **15 minutes**, also reads each channel's `/live` page. This catches streams the feed can't see: 24/7 or long-running ones, and streams buried under newer uploads. The page is free to read, but it's an ordinary web page, so roughly 150–200 KB is downloaded per channel per check. A stream it finds is confirmed through the API (1 unit) before it's announced, and only once.
 
 | YouTube channels followed (whole bot) | Rough units per day |
 | --- | --- |
@@ -208,7 +209,8 @@ Pacific, Twitch keeps working, and the log shows `YouTube refused the request
 
 ### Known gaps
 
-- **Long-running YouTube live streams can be missed.** The bot finds live streams through the channel's feed, which only holds its **15 newest videos**, and it only checks videos from the **last 7 days**. A 24/7 stream started weeks ago, or one buried under many newer uploads, won't be announced. Streams started fresh each time are fine.
+- **The `/live` page check isn't an official API.** It's how 24/7 and long-running YouTube streams are found. If YouTube changes that page, the check quietly finds nothing, and only streams still in the channel's feed (its 15 newest videos, from the last 7 days) are announced. Streams started fresh each time are unaffected either way.
+- **A 24/7 stream is announced once**, when the bot first sees it, not again each day.
 - **Every YouTube upload is announced, Shorts included.** There's no filter yet.
 - **Live and upload alerts share one channel and one ping role.**
 

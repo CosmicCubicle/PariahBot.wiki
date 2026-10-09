@@ -87,7 +87,7 @@ Work through these in order:
 3. **A self-linked streamer lost the streamer role.** Self-links only alert while the member holds it, checked on every alert. Give the role back, or have an admin `/streamers add` them so it isn't needed.
 4. **It was posted before the channel was added.** Only new uploads and streams are announced. Wait for the next one.
 5. **YouTube is just slow.** Feeds refresh every few minutes and the bot checks every 2, so 2–10 minutes is normal. Twitch is about a minute.
-6. **A YouTube 24/7 or long-running stream.** The bot only sees a channel's 15 newest videos from the last 7 days, so a stream that started long ago can be missed. See *Known gaps* on [[Streamer-Alerts]].
+6. **A YouTube 24/7 or long-running stream.** These are found through the channel's `/live` page, which is checked every **15 minutes**, so give it that long. A 24/7 stream is only announced once, the first time it's seen, so it won't post again later. If one never appears, YouTube may have changed that page. See *Known gaps* on [[Streamer-Alerts]].
 7. **YouTube quota ran out.** The log shows `YouTube refused the request (HTTP 403)`. Alerts resume after midnight Pacific. Check usage in Google Cloud under *APIs & Services → YouTube Data API v3 → Quotas*.
 8. **Twitch credentials rejected.** The log shows `Twitch rejected the client credentials`. Check both values, and that the Twitch app is **Confidential**.
 

@@ -97,6 +97,34 @@ All admin steps need Administrator or a mod role. See
 - If the ping role isn't mentionable, the reply warns you. Turn on *Allow anyone to @mention this role* in its settings, or give the bot **Mention Everyone**.
 - Live alerts and upload alerts both post here.
 
+### Custom message (optional)
+
+By default an alert's text is just the ping role. Set your own message, and the
+role is still pinged:
+
+```
+/streamers message text:{role} {name} is live on {platform}: {title}
+```
+
+Which posts as:
+
+> @Stream-Notify SomeStreamer is live on Twitch: Ranked grind tonight!
+
+| Placeholder | Becomes |
+| --- | --- |
+| `{name}` | The streamer or channel name |
+| `{title}` | The stream or video title |
+| `{url}` | The link |
+| `{platform}` | Twitch or YouTube |
+| `{role}` | The ping role's mention |
+
+- **Where the ping goes:** where you put `{role}`. Without it, the ping goes at the start. With no ping role set, the message posts without a ping.
+- **Only the ping role ever notifies anyone.** `@everyone`, `@here` or other mentions in your message show as text but don't ping.
+- **A misspelt placeholder** like `{titel}` is refused, with the list of valid ones.
+- **The reply shows a preview** with sample values, so you can check it.
+- **`/streamers clear-message`** goes back to just the ping. `/streamers list` shows the current message. `/streamers disable` keeps it.
+- **Up to 1,000 characters.**
+
 ### 2. Get streamers onto the list
 
 **Option A: members link themselves.** Set the streamer role, then give it to

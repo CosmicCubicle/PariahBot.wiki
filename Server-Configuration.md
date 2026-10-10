@@ -156,6 +156,7 @@ Needs Twitch and/or YouTube credentials in the host's `hom.env` first. See
 - **Streamers with the role** link their own channel with `/streamers link`. Their alerts stop if they lose the role.
 - **Admins** can add any channel with `/streamers add`, with no role needed and an optional `member:`.
 - Twitch announces going live. YouTube announces going live **and** new uploads.
+- `/streamers message` sets custom text for alerts, and still pings the role.
 - Only uploads and streams **after** a channel is added are announced.
 
 ## 8. Instagram alerts
@@ -169,6 +170,7 @@ Needs the Instagram token in the host's `hom.env` first. See
 ```
 
 - Posts go to their own channel, separate from streamer alerts.
+- `/instagram message` sets custom text for posts, and still pings the role.
 - Only public **Business or Creator** accounts can be followed.
 - Only posts **after** an account is added are shared.
 

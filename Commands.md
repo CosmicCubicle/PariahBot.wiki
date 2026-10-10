@@ -141,6 +141,8 @@ Full setup, including the API credentials the host needs, is on
 | `add <platform> <account> [member]` | Admin | Add any channel, with no streamer role needed. `member` is optional |
 | `remove [member] [account] [platform]` | Admin | Remove everything attached to a `member`, **or** one `account` (pick from the suggestions; a typed name also needs `platform`) |
 | `channel <channel> [ping_role]` | Admin | Where alerts post, and an optional role to ping. Checks the bot can post there |
+| `message <text>` | Admin | Custom text for alerts. The ping role is still pinged. Placeholders: `{name}` `{title}` `{url}` `{platform}` `{role}` |
+| `clear-message` | Admin | Back to just the ping |
 | `disable` | Admin | Stop all alerts in this server. The list is kept |
 | `list` | Admin | Settings, which platforms are on, and every streamer with how they were added |
 
@@ -157,6 +159,8 @@ Full setup, including the Meta app and token the host needs, is on
 | `add <account>` | Follow an account. Must be a public Business or Creator account. Only posts from now on are shared |
 | `remove <account>` | Stop following one (pick from the suggestions, or type the username) |
 | `channel <channel> [ping_role]` | The dedicated channel posts go to, and an optional role to ping. Checks the bot can post there |
+| `message <text>` | Custom text for posts. The ping role is still pinged. Placeholders: `{name}` `{title}` `{url}` `{platform}` `{role}` |
+| `clear-message` | Back to just the ping |
 | `disable` | Stop posting in this server. The list is kept |
 | `list` | Settings, whether Instagram is set up on the host, and every followed account |
 

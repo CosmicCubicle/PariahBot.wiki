@@ -94,7 +94,7 @@ command run in every server is recorded:
 | No alerts arrive | `/alerts status`, then `/alerts test`. It says what failed |
 | The default channel keeps coming back | `/alerts remove-default` stops it for good |
 | A DM recipient gets nothing | Their DMs from server members are closed |
-| **Prune** or **Restore** says you need a permission | Those buttons need **Manage Channels** in that server |
+| **Prune** or **Restore** says you need a permission | Those buttons need **staff** in that server: a mod role, an admin role, or Administrator. Manage Channels on its own is no longer enough |
 
 Permissions needed: **Manage Channels**, only to create the default channel.
 See [[Permissions]].

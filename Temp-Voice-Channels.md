@@ -131,6 +131,10 @@ If someone deletes a hub's voice channel in Discord, the bot notices when it
 starts and sends an **admin alert** (see [[Admin-Alerts]]) for each one, with
 two buttons:
 
+Both buttons need **staff**: a mod role, an admin role, or Administrator —
+the same level `/voice` itself requires. They work from a DM as well as in
+the server.
+
 - **Prune:** stop tracking the hub.
 - **Restore:** create a new **➕ Join to Create** channel and make it the hub.
 

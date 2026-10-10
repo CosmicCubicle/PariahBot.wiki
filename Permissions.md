@@ -140,9 +140,16 @@ bot's **owner** (the application's owner, or its team members) sees every
 server, plus the Status page. It needs no bot permission of its own, but the
 changes it makes need the same permissions as the matching commands.
 
-Manage Channels alone is **not** admin. It's only used for two things:
+Manage Channels alone is **not** admin, and it is **not** staff. It grants
+exactly one thing:
+
 - `/vc claim`, to take over a temp channel whose owner is still in it
-- the **Prune** and **Restore** buttons on a deleted-hub alert (see [[Admin-Alerts]])
+
+The **Prune** and **Restore** buttons on a deleted-hub alert (see
+[[Admin-Alerts]]) used to accept it too. They now require **staff** — a mod
+role, an admin role, or Administrator — matching `/voice`, which manages the
+same hubs. Someone whose only permission is Manage Channels can no longer use
+those buttons; give them a mod role if they need to.
 
 ---
 

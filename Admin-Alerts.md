@@ -15,6 +15,7 @@ every command run.
 | [[Honeypot]] | Someone was removed for posting in the trap, or the removal failed |
 | [[Banned-Words]] | A message was blocked: who, where, the matched word (spoilered) and which list |
 | [[Temp-Voice-Channels]] | A voice hub's channel was deleted, with **Prune** and **Restore** buttons. Sent when the bot starts |
+| [[Moderation]] | Every kick, ban, temporary ban, softban, unban and timeout: who, by whom, why and for how long. Also a temporary ban ending, or failing to end |
 | `/alerts test` | A test alert, to check your setup |
 
 ---

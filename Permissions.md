@@ -32,8 +32,8 @@ Two features are built around avoiding privileged intents:
 
 There are two sets, each with an invite link on [[Bot-Setup]]:
 
-- **Required (11 permissions):** the ones PariahBot's code actually uses.
-- **Recommended (34 permissions):** the required 11, plus 23 commonly granted extras. This is the standard invite.
+- **Required (13 permissions):** the ones PariahBot's code actually uses.
+- **Recommended (34 permissions):** the required 13, plus 21 commonly granted extras. This is the standard invite.
 
 ### Required: each permission and what it's for
 
@@ -52,7 +52,9 @@ working.
 | Connect | `/vc lock`, `/vc unlock` | Discord only lets a bot set a permission it holds itself. The bot grants itself Connect before denying it to `@everyone` |
 | Manage Messages | `/autodelete` | Deleting other people's messages |
 | Manage Server | `/bannedwords` | Creating and updating the server's Discord AutoMod rules. Discord requires it for AutoMod |
-| Ban Members | `/security honeypot` | Removing whoever posts in the trap. Its default "remove" is a softban (ban, then unban straight away), so it needs Ban, not Kick |
+| Ban Members | `/security honeypot`, `/mod` | Removing whoever posts in the trap: its default "remove" is a softban (ban, then unban straight away). `/mod ban`, `softban` and `unban`, and lifting temporary bans |
+| Kick Members | `/mod kick`, **Kick member** | Kicking a member |
+| Timeout Members | `/mod timeout`, `/mod untimeout`, **Timeout member** | Timing a member out, and ending it early |
 
 ### Recommended: the extras
 
@@ -62,7 +64,6 @@ a feature.
 | Area | Also granted |
 | --- | --- |
 | General | View Audit Log, Create Invite, Change Nickname, Manage Nicknames |
-| Moderation | Kick Members, Timeout Members |
 | Text | Mention @everyone, @here and All Roles¹, Attach Files, Add Reactions, Pin Messages, Bypass Slowmode, Send Voice Messages, Create Polls, Send Messages in Threads, Create Public Threads, Create Private Threads, Manage Threads and Posts |
 | Voice | Speak, Mute Members, Deafen Members, Set Voice Channel Status |
 | Apps | Use Application Commands, Use Activities |
@@ -91,6 +92,7 @@ doesn't work.
 | Role menus (`/roles`) | Manage Roles, Read Message History | Bot's role above every role in a menu |
 | Captcha (`/security captcha`) | Manage Roles, Manage Channels, Read Message History | Bot's role above the member role |
 | Honeypot (`/security honeypot`) | Ban Members, Manage Channels, Manage Roles | Bot's role above anyone it should remove |
+| Moderation (`/mod`, right-click actions) | Kick Members, Ban Members, Timeout Members | Bot's role above the target. The moderator must also outrank them |
 | Banned words (`/bannedwords`) | Manage Server | An admin alert destination, to see the reports |
 | Message auto-deletion (`/autodelete`) | Manage Messages, Read Message History | — |
 | Admin alerts (`/alerts`) | Manage Channels (only for the default channel) | — |
@@ -127,7 +129,7 @@ step 4.
 | **Everyone** | `/help`, `/ping`, `/level`, the captcha's *Start verification* button, giveaway *Enter* buttons, role menus |
 | **Temp channel owner** | `/vc` in the channel they own |
 | **Members with the streamer role** | `/streamers link`, `/streamers unlink` |
-| **Admins**: Discord's Administrator permission, **or** any mod role from `/setup mod-role add` | Everything marked *(Admin)*: `/setup`, `/voice`, `/roles`, `/security`, `/autodelete`, `/alerts`, `/bannedwords`, `/streamers add/remove/channel/message/clear-message/disable/list`, `/instagram`, `/giveaway` |
+| **Admins**: Discord's Administrator permission, **or** any mod role from `/setup mod-role add` | Everything marked *(Admin)*: `/setup`, `/voice`, `/roles`, `/security`, `/autodelete`, `/alerts`, `/bannedwords`, `/streamers add/remove/channel/message/clear-message/disable/list`, `/instagram`, `/giveaway`, `/mod`, and the right-click **Kick member**, **Ban member** and **Timeout member** |
 
 Manage Channels alone is **not** admin. It's only used for two things:
 - `/vc claim`, to take over a temp channel whose owner is still in it

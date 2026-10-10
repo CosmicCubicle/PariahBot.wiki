@@ -188,7 +188,21 @@ Needs the bot to have **Manage Server**. See [[Banned-Words]].
 - Each block is reported through the admin alerts from step 6.
 - Exempt channels or roles in *Server Settings → AutoMod*, on the **PariahBot: banned words** rules.
 
-## 10. Everything else
+## 10. Moderation
+
+Full guide: [[Moderation]].
+
+```
+/mod timeout member:@Someone duration:1h reason:Cool off
+/mod ban user:@Spammer reason:Spam delete_messages:Last 24 hours
+/mod ban user:@Someone duration:7d reason:Repeated warnings
+```
+
+- Also on the right-click menu: a member → **Apps** → **Kick member**, **Ban member** or **Timeout member**.
+- Needs no setup. The bot needs **Kick Members**, **Ban Members** and **Timeout Members**, and its role above the people it acts on.
+- Admins and mod-role members can never be targeted. Every action is DMed to the member and reported through the alerts from step 6.
+
+## 11. Everything else
 
 `/giveaway` and `/level` need no setup. Full guides: [[Giveaways]] and
 [[Activity-Levels]].

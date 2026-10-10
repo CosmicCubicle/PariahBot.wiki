@@ -24,15 +24,16 @@ There are two sets:
 
 - **Recommended (34 permissions).** The standard set for running PariahBot.
   Use it unless you have a reason not to.
-- **Required (11 permissions).** Only the ones PariahBot's code actually uses.
+- **Required (13 permissions).** Only the ones PariahBot's code actually uses.
 
 **[[Permissions]]** lists every permission, the feature that needs it, and
 what's deliberately left out. The invite links for both sets are in
 [step 3](#3-invite-the-bot).
 
 > **Upgrading an existing bot?** Its role only has what its original invite
-> asked for. `/bannedwords` needs **Manage Server**, which older invites
-> didn't include. Add it to the **PariahBot** role in *Server Settings →
+> asked for. `/bannedwords` needs **Manage Server**, and a Required-only
+> invite from before `/mod` lacks **Kick Members** and **Timeout Members**.
+> The Recommended invite always included those two. Add what's missing to the **PariahBot** role in *Server Settings →
 > Roles*, or re-invite with the new link.
 
 ## 3. Invite the bot
@@ -48,11 +49,11 @@ https://discord.com/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissions=7
 **Required only:**
 
 ```
-https://discord.com/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissions=286354484&scope=bot%20applications.commands
+https://discord.com/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissions=1099797982262&scope=bot%20applications.commands
 ```
 
 The `permissions` number encodes exactly the set described in
-[step 2](#2-permissions): `7672240169807095` for recommended, `286354484`
+[step 2](#2-permissions): `7672240169807095` for recommended, `1099797982262`
 for required only. Scopes are `bot` (join the server) and
 `applications.commands` (register slash commands). **Both are required**;
 without the second one the bot joins but its commands never appear.

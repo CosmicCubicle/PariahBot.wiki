@@ -4,7 +4,7 @@ A trap channel for spam bots. Real members are told not to post there; anyone
 who does is removed from the server. It's part of `/security`, alongside
 [[Verification]].
 
-This is the **only** thing PariahBot ever bans or removes anyone for.
+Along with [[Moderation]] (`/mod`, run by a moderator), this is the only way PariahBot ever bans or removes anyone, and it's the only one that acts automatically.
 
 ---
 

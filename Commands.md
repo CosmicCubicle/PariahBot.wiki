@@ -1,6 +1,6 @@
 # Commands
 
-14 commands. **(Admin)** means it requires Discord's **Administrator**
+15 slash commands, plus 3 right-click actions. **(Admin)** means it requires Discord's **Administrator**
 permission or membership in a role added via `/setup mod-role add` — Manage
 Channels alone is not sufficient. Everything else is open to all members.
 
@@ -87,6 +87,23 @@ Full guide: [[Verification]] and [[Honeypot]].
 | `honeypot setup [channel] [action]` | Enable the trap channel. `action` is `kick` (softban, default) or `ban` |
 | `honeypot disable` | Stop using the honeypot |
 | `status` | Both features' current state |
+
+### `/mod` — kick, ban and timeout
+
+Full guide: [[Moderation]].
+
+| Subcommand | Effect |
+| --- | --- |
+| `kick <member> [reason]` | DM, then kick |
+| `ban <user> [reason] [delete_messages] [duration]` | DM, then ban. `duration` (e.g. `7d`, max 365d) makes it temporary. Works by ID on someone not in the server |
+| `softban <user> [reason] [delete_messages]` | Ban, then unban at once, deleting their messages (default: last 24 hours) |
+| `unban <user> [reason]` | Lift a ban, including a temporary one (pick from the suggestions) |
+| `timeout <member> <duration> [reason]` | Discord timeout, up to 28 days |
+| `untimeout <member> [reason]` | End a timeout early |
+
+Admins and mod-role members can't be targeted, and you must outrank the
+target. Also available by right-clicking a member → **Apps** → **Kick member**,
+**Ban member** or **Timeout member**.
 
 ### `/bannedwords` — banned words
 

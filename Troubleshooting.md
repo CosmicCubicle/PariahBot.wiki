@@ -78,6 +78,18 @@ if alerts aren't configured you won't see the error.
 - `/autodelete status` confirms the channel is actually configured.
 - Time-based deletion runs on a sweep every 60 seconds, so expiry isn't instant.
 
+## `/mod` refuses to act on someone
+
+The reply always says which check failed:
+
+- **"…is an Administrator or has a mod role":** by design, the bot never acts on its own moderators. Take their mod role away first.
+- **"Your highest role isn't above…":** you can only act on people below you, as with Discord's own kick and ban.
+- **"My highest role isn't above…":** drag **PariahBot** above their highest role in *Server Settings → Roles*.
+- **"I need the … permission":** add it to the **PariahBot** role. Bots invited with the Required-only link before `/mod` existed lack Kick Members and Timeout Members.
+
+The right-click **Kick member**, **Ban member** and **Timeout member** actions
+missing? Refresh Discord with **Ctrl+R**. See [[Moderation]].
+
 ## Banned words aren't blocked, or blocks aren't reported
 
 1. **"I need the Manage Server permission."** Add **Manage Server** to the bot's **PariahBot** role in *Server Settings → Roles*. Bots invited before banned words existed don't have it.

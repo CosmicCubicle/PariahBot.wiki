@@ -1,6 +1,6 @@
 # Commands
 
-15 slash commands, plus 3 right-click actions. **(Admin)** means it requires Discord's **Administrator**
+16 slash commands, plus 3 right-click actions. **(Admin)** means it requires Discord's **Administrator**
 permission or membership in a role added via `/setup mod-role add` — Manage
 Channels alone is not sufficient. Everything else is open to all members.
 
@@ -182,6 +182,17 @@ Full setup, including the Meta app and token the host needs, is on
 | `list` | Settings, whether Instagram is set up on the host, and every followed account |
 
 `account` is a username, `@username` or `instagram.com/<username>` link.
+
+### `/rss` — RSS and Atom feeds
+
+Full guide: [[RSS-Feeds]]. All subcommands are admin-only.
+
+| Subcommand | Effect |
+| --- | --- |
+| `add <url> <channel> [ping_role] [message]` | Follow a feed. Only items published from now on are posted. `message` placeholders: `{feed}` `{title}` `{url}` `{role}` |
+| `remove <feed>` | Stop following one (pick from the suggestions) |
+| `test <feed>` | Post the feed's newest item now |
+| `list` | Every feed, its channel, last check and any error |
 
 ### `/giveaway`
 

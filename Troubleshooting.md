@@ -78,6 +78,13 @@ if alerts aren't configured you won't see the error.
 - `/autodelete status` confirms the channel is actually configured.
 - Time-based deletion runs on a sweep every 60 seconds, so expiry isn't instant.
 
+## RSS feed items don't post
+
+1. **Nothing yet?** Only items published **after** the feed was added are posted. Run `/rss test` to check the channel works.
+2. **`/rss list` shows *Couldn't read the feed*.** The site was down, moved, or blocks bots. Open the address in a browser. The bot keeps trying every 10 minutes.
+3. **`/rss list` shows *Couldn't post*.** The channel was deleted or the bot can't post there. Remove the feed and add it again.
+4. **"…is on a private or local network".** By design, the bot never fetches addresses on its host's own network. See [[RSS-Feeds]].
+
 ## `/mod` refuses to act on someone
 
 The reply always says which check failed:

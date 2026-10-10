@@ -202,7 +202,20 @@ Full guide: [[Moderation]].
 - Needs no setup. The bot needs **Kick Members**, **Ban Members** and **Timeout Members**, and its role above the people it acts on.
 - Admins and mod-role members can never be targeted. Every action is DMed to the member and reported through the alerts from step 6.
 
-## 11. Everything else
+## 11. RSS feeds
+
+Full guide: [[RSS-Feeds]].
+
+```
+/rss add url:https://www.reddit.com/r/discordapp/.rss channel:#news
+/rss test feed:<pick>
+```
+
+- Each feed posts to its own channel, with an optional ping role and custom message.
+- Only new items are posted, checked every 10 minutes.
+- Addresses on private or local networks are refused.
+
+## 12. Everything else
 
 `/giveaway` and `/level` need no setup. Full guides: [[Giveaways]] and
 [[Activity-Levels]].
@@ -221,5 +234,6 @@ Full guide: [[Moderation]].
 /streamers list       # alert channel, platforms switched on, and every streamer
 /instagram list       # Instagram channel, host setup, and every followed account
 /bannedwords status   # banned words on/off, lists, custom words, where blocks go
+/rss list             # every feed, its channel, last check and any error
 /alerts test          # actually send one
 ```

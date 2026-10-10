@@ -68,7 +68,7 @@ a feature.
 | Voice | Speak, Mute Members, Deafen Members, Set Voice Channel Status |
 | Apps | Use Application Commands, Use Activities |
 
-¹ `/streamers` and `/instagram` use it to ping a role that isn't set to *Allow
+¹ `/streamers`, `/instagram` and `/rss` use it to ping a role that isn't set to *Allow
 anyone to @mention this role*. Without it, make the ping role mentionable.
 
 ### Deliberately left out
@@ -98,6 +98,7 @@ doesn't work.
 | Admin alerts (`/alerts`) | Manage Channels (only for the default channel) | — |
 | Stream alerts (`/streamers`) | Send Messages, Embed Links | Mention Everyone, or a mentionable ping role |
 | Instagram alerts (`/instagram`) | Send Messages, Embed Links | Mention Everyone, or a mentionable ping role |
+| RSS feeds (`/rss`) | Send Messages, Embed Links, in each feed's channel | Mention Everyone, or a mentionable ping role |
 | Giveaways (`/giveaway`) | Send Messages, Embed Links, Read Message History | — |
 | Activity levels (`/level`) | Send Messages | — |
 | Server roles (`/setup`) | Manage Roles (only to create roles) | — |
@@ -129,7 +130,7 @@ step 4.
 | **Everyone** | `/help`, `/ping`, `/level`, the captcha's *Start verification* button, giveaway *Enter* buttons, role menus |
 | **Temp channel owner** | `/vc` in the channel they own |
 | **Members with the streamer role** | `/streamers link`, `/streamers unlink` |
-| **Admins**: Discord's Administrator permission, **or** any mod role from `/setup mod-role add` | Everything marked *(Admin)*: `/setup`, `/voice`, `/roles`, `/security`, `/autodelete`, `/alerts`, `/bannedwords`, `/streamers add/remove/channel/message/clear-message/disable/list`, `/instagram`, `/giveaway`, `/mod`, and the right-click **Kick member**, **Ban member** and **Timeout member** |
+| **Admins**: Discord's Administrator permission, **or** any mod role from `/setup mod-role add` | Everything marked *(Admin)*: `/setup`, `/voice`, `/roles`, `/security`, `/autodelete`, `/alerts`, `/bannedwords`, `/streamers add/remove/channel/message/clear-message/disable/list`, `/instagram`, `/rss`, `/giveaway`, `/mod`, and the right-click **Kick member**, **Ban member** and **Timeout member** |
 
 Manage Channels alone is **not** admin. It's only used for two things:
 - `/vc claim`, to take over a temp channel whose owner is still in it

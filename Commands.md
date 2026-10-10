@@ -185,7 +185,7 @@ channel ID.
 ### `/instagram` — Instagram post alerts
 
 Full setup, including the Meta app and token the host needs, is on
-[[Instagram-Alerts]]. All subcommands are admin-only.
+[[Instagram-Alerts]]. All subcommands are for staff (mods and admins).
 
 | Subcommand | Effect |
 | --- | --- |
@@ -201,7 +201,7 @@ Full setup, including the Meta app and token the host needs, is on
 
 ### `/rss` — RSS and Atom feeds
 
-Full guide: [[RSS-Feeds]]. All subcommands are admin-only.
+Full guide: [[RSS-Feeds]]. All subcommands are for staff (mods and admins).
 
 | Subcommand | Effect |
 | --- | --- |

@@ -67,7 +67,7 @@ DMs just misses the DM.
 recipients. `test` sends one alert and reports where it arrived, and where it
 failed.
 
-All `/alerts` commands are admin-only.
+All `/alerts` commands are for staff (mods and admins).
 
 ---
 

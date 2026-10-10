@@ -1,8 +1,9 @@
 # Admin Dashboard
 
-A web page where the bot's **owner** sees how the bot is doing and changes
-most settings for **every server** it's in, without typing slash commands.
-It runs on the machine that runs the bot, and you sign in with Discord.
+A web page where **server admins** change most of PariahBot's settings for
+their servers without typing slash commands. The bot's **owner** sees every
+server, and how the bot itself is doing. It runs on the machine that runs the
+bot, and everyone signs in with Discord.
 
 It's **off by default.**
 
@@ -124,15 +125,19 @@ close the tunnel.
 Then choose **Sign in with Discord**, and approve the sign-in. It only asks
 for your username, nothing else.
 
-### Who can sign in
+### Who can sign in, and what they see
 
-Only the **bot's owner**:
-- **A personal application:** the account that owns it in the Developer Portal.
-- **An application owned by a team:** every member of that team.
+| Who | Sees |
+| --- | --- |
+| **The bot's owner**: the account that owns the application in the Developer Portal, or every member of its team | Every server, plus the **Status** page |
+| **A server admin**: Administrator, or a mod role from `/setup mod-role`, in a server the bot is in | Only those servers. No Status page, since it covers every server and the host |
+| **Anyone else** | Nothing. They're turned away at sign-in |
 
-Anyone else is turned away. It's checked again on every page load and
-change, so removing someone from the team locks them out within five
-minutes. A session lasts 12 hours, then you sign in again.
+Admin is the same rule the admin slash commands use. It's checked again on
+every page load and change, using the person's roles fetched fresh from
+Discord. **Take away someone's mod role and they lose dashboard access to
+that server straight away.** A session lasts 12 hours, then they sign in
+again. Every change is in the audit log under the person who made it.
 
 ---
 
@@ -163,14 +168,45 @@ Discord accepts a plain-`http` local name like this.
   (`Unknown host`), which stops other websites from reaching it by DNS
   tricks.
 - **The trade-off:** anyone on your network can reach the sign-in page, and
-  traffic to it isn't encrypted. Only the bot's owner can get in, but the
-  SSH tunnel is the safer choice.
+  traffic to it isn't encrypted. Only server admins can get in, but the SSH
+  tunnel, or a Cloudflare Tunnel below, is safer.
+
+### Making it public: Cloudflare Tunnel
+
+To let admins reach it from anywhere at an address like
+`https://pariahbot.yourdomain.com`, without opening any ports and **without
+their devices getting onto your network**, use a Cloudflare Tunnel. A small
+program on the bot's host connects *out* to Cloudflare, Cloudflare serves the
+address over HTTPS, and the only thing visitors reach is the dashboard. It's
+free, and needs a domain whose DNS is on Cloudflare.
+
+1. **Create the tunnel.** In the Cloudflare dashboard, go to **Zero Trust → Networks → Tunnels → Create a tunnel**. Choose **Cloudflared**, and name it (e.g. the host's name).
+2. **Install it on the bot's host.** Pick **Debian** and your architecture (usually 64-bit). Cloudflare shows a few commands, ending with `sudo cloudflared service install <token>`. Run them on the host.
+   - The token is a secret: run it there, don't paste it anywhere else.
+   - It installs as a service that starts at boot.
+3. **Add a public hostname:**
+   - **Subdomain** `pariahbot`, and **Domain** yours.
+   - **Service:** type **HTTP**, URL `localhost:8080`, or your `DASHBOARD_PORT`.
+4. **Point the dashboard at it,** in `hom.env`, then restart the bot:
+   ```dotenv
+   DASHBOARD_HOST=127.0.0.1
+   DASHBOARD_PUBLIC_URL=https://pariahbot.yourdomain.com
+   ```
+   `127.0.0.1` keeps it off your network: the tunnel is the only way in. An `https` address also makes the session cookie secure-only.
+5. **Register** `https://pariahbot.yourdomain.com/auth/callback` under OAuth2 → Redirects in the Developer Portal.
+
+**Optional second gate:** under **Zero Trust → Access → Applications**, add
+a self-hosted application for the same hostname, with a policy listing your
+admins' email addresses. Then the page itself only loads for people
+Cloudflare has let in, before anyone reaches the Discord sign-in. It's free
+for up to 50 users.
 
 ---
 
 ## Security
 
-- **Local only by default:** it listens on 127.0.0.1, and remote use goes through your SSH login.
+- **Local only by default:** it listens on 127.0.0.1. Remote use goes through your SSH login, or a Cloudflare Tunnel that only reaches the dashboard.
+- **Each person sees only the servers they admin,** rechecked against their live roles on every request.
 - **Sign-in through Discord.** The dashboard never sees your password, and only asks for your username. It doesn't keep Discord's access token.
 - **Sessions are a signed, HttpOnly cookie**, valid for 12 hours. Changing the client secret signs everyone out.
 - **Forged requests are refused:**
@@ -189,7 +225,9 @@ Discord accepts a plain-`http` local name like this.
 | The page doesn't load | Is the SSH tunnel open, on the right port? Does the log show `Dashboard: listening`? |
 | *"Invalid OAuth2 redirect_uri"* on Discord | Register the redirect URL exactly, port included, and save |
 | *"Discord refused the sign-in"* | The client secret is wrong or was reset. Put the current one in `hom.env` and restart |
-| *"Only the bot's owner can use this dashboard"* | Sign in with the account that owns the application, or add yourself to its team |
+| *"You're not an admin in any server PariahBot is in"* | That Discord account has no Administrator or mod role in any of the bot's servers. Check you're signed in to the right account in that browser |
+| A server is missing from the list | You're not an admin there, by Administrator or a mod role. Ask its owner, or check `/setup mod-role list` |
+| No **Status** page | That's for the bot's owner only |
 | *"That sign-in link expired"* | You took more than 10 minutes, or opened it twice. Start again from the page |
 | `Unknown host` | You opened it at an address it doesn't know, such as its IP address. Use exactly `http://localhost:<port>` or your `DASHBOARD_PUBLIC_URL` |
 | A change fails with a permission message | The bot is missing a permission in that server. The **General** tab lists what's missing |

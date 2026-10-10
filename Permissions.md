@@ -132,11 +132,11 @@ step 4.
 | **Members with the streamer role** | `/streamers link`, `/streamers unlink` |
 | **Admins**: Discord's Administrator permission, **or** any mod role from `/setup mod-role add` | Everything marked *(Admin)*: `/setup`, `/voice`, `/roles`, `/security`, `/autodelete`, `/alerts`, `/bannedwords`, `/streamers add/remove/channel/message/clear-message/disable/list`, `/instagram`, `/rss`, `/giveaway`, `/mod`, and the right-click **Kick member**, **Ban member** and **Timeout member** |
 
-The [[Admin-Dashboard]] is separate from all of these: only the bot's
-**owner** (the application's owner, or its team members) can sign in to it,
-and it covers every server the bot is in. It needs no bot permission of its
-own, but the changes it makes need the same permissions as the matching
-commands.
+The [[Admin-Dashboard]] follows the **Admins** row. Server admins sign in
+and see only the servers they admin, checked against their live roles. The
+bot's **owner** (the application's owner, or its team members) sees every
+server, plus the Status page. It needs no bot permission of its own, but the
+changes it makes need the same permissions as the matching commands.
 
 Manage Channels alone is **not** admin. It's only used for two things:
 - `/vc claim`, to take over a temp channel whose owner is still in it

@@ -1,6 +1,6 @@
 # Commands
 
-12 commands. **(Admin)** means it requires Discord's **Administrator**
+14 commands. **(Admin)** means it requires Discord's **Administrator**
 permission or membership in a role added via `/setup mod-role add` — Manage
 Channels alone is not sufficient. Everything else is open to all members.
 
@@ -14,12 +14,14 @@ show the change.
 | `/help` | Lists every currently registered command and its options — generated from what's actually loaded, so it's never out of date. |
 | `/ping` | Bot and Discord API latency. |
 | `/level rank [user]` | Your level and XP, or someone else's. |
-| `/level leaderboard` | Top 10 members by XP in this server. |
+| `/level leaderboard` | Top 10 members by XP in this server. See [[Activity-Levels]]. |
 | `/vc …` | Controls for the temporary voice channel **you currently own** — see below. |
 | `/streamers link platform account` | Link your own Twitch or YouTube channel for alerts. **Needs the streamer role.** See [`/streamers`](#streamers--twitch-and-youtube-alerts). |
 | `/streamers unlink [platform]` | Remove your own links. |
 
 ### `/vc` — temp channel owner controls
+
+Full guide: [[Temp-Voice-Channels]].
 
 Not admin-gated: it's scoped to whoever owns the channel they're connected to.
 
@@ -38,6 +40,8 @@ Admins can disable `kick` for owners with `/voice disable-owner-kick`.
 
 ### `/setup` — server roles
 
+Full guide: [[Server-Roles]].
+
 | Subcommand | Effect |
 | --- | --- |
 | `member-role` | Set/create/clear the member role. Required by the captcha and `/roles apply-channel-defaults` |
@@ -48,6 +52,8 @@ Each takes either `role:` (an existing role), or `name:` + optional `color:` to
 create one, or `clear: true`.
 
 ### `/voice` — voice hub management
+
+Full guide: [[Temp-Voice-Channels]].
 
 | Subcommand | Effect |
 | --- | --- |
@@ -60,6 +66,8 @@ create one, or `clear: true`.
 
 ### `/roles` — dropdown role menus
 
+Full guide: [[Role-Menus]].
+
 | Subcommand | Effect |
 | --- | --- |
 | `dropdown create <channel> <role> [message_id] [title] [description] [descriptor] [apply_channel_defaults]` | Post a new role menu, or attach one to an existing bot message via `message_id` |
@@ -69,6 +77,8 @@ create one, or `clear: true`.
 | `apply-channel-defaults <channel>` | Lock a channel to admin/bot posting, visible to the member role only |
 
 ### `/security` — anti-spam
+
+Full guide: [[Verification]] and [[Honeypot]].
 
 | Subcommand | Effect |
 | --- | --- |
@@ -95,6 +105,8 @@ admin alerts. Needs the bot to have **Manage Server**. Full details are on
 
 ### `/autodelete` — rolling message deletion
 
+Full guide: [[Auto-Delete]].
+
 | Subcommand | Effect |
 | --- | --- |
 | `set [channel] [count] [duration]` | Enable/update. At least one of `count`/`duration` required. Durations use `h`/`m`/`s` (`24h`, `1h30m`) |
@@ -105,6 +117,8 @@ admin alerts. Needs the bot to have **Manage Server**. Full details are on
 deleted.
 
 ### `/alerts` — where admin alerts go
+
+Full guide: [[Admin-Alerts]].
 
 | Subcommand | Effect |
 | --- | --- |
@@ -149,6 +163,8 @@ Full setup, including the Meta app and token the host needs, is on
 `account` is a username, `@username` or `instagram.com/<username>` link.
 
 ### `/giveaway`
+
+Full guide: [[Giveaways]].
 
 | Subcommand | Effect |
 | --- | --- |

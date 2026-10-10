@@ -9,6 +9,8 @@ Channels alone is not enough.
 
 ## 1. Roles first
 
+Full guide: [[Server-Roles]].
+
 ```
 /setup mod-role add role:@Moderators
 /setup member-role role:@Members
@@ -32,6 +34,8 @@ YouTube channel for alerts. See [step 7](#7-streamer-alerts).
 
 ## 2. Temporary voice channels
 
+Full guide: [[Temp-Voice-Channels]].
+
 ```
 /voice create name:➕ Join to Create
 ```
@@ -48,6 +52,8 @@ To use an existing voice channel as a hub instead: `/voice add hub:#channel`.
 
 ## 3. Self-service role menus
 
+Full guide: [[Role-Menus]].
+
 ```
 /roles dropdown create channel:#roles role:@Gamer descriptor:Ping for game nights
 /roles dropdown add-role message:<id> role:@Artist descriptor:Art channel access
@@ -61,6 +67,8 @@ per command call — repeat `add-role` to build the menu up.
 admins and the bot can post, and only the member role can see it.
 
 ## 4. Anti-spam
+
+Full guide: [[Verification]] and [[Honeypot]].
 
 ```
 /security captcha setup adjust_visibility:true
@@ -107,6 +115,8 @@ the top of the channel list where bots tend to post first.
 
 ## 5. Message auto-deletion
 
+Full guide: [[Auto-Delete]].
+
 ```
 /autodelete set channel:#spam duration:24h count:100
 ```
@@ -118,6 +128,8 @@ and combinations (`24h`, `30m`, `90s`, `1h30m`).
 **Pinned messages are never deleted**, so pin anything that should survive.
 
 ## 6. Alerts
+
+Full guide: [[Admin-Alerts]].
 
 ```
 /alerts channel channel:#bot-alerts
@@ -176,7 +188,8 @@ Needs the bot to have **Manage Server**. See [[Banned-Words]].
 
 ## 10. Everything else
 
-`/giveaway` and `/level` need no setup:
+`/giveaway` and `/level` need no setup. Full guides: [[Giveaways]] and
+[[Activity-Levels]].
 
 - `/giveaway create prize:… duration:<minutes> winners:<n>` — members enter via a button, winners are drawn automatically when it ends. `/giveaway end id:<id>` ends one early.
 - `/level` — XP accrues automatically from messages (15–25 per message, once per minute per person). `/level rank` and `/level leaderboard` are open to everyone.

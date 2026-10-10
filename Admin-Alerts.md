@@ -1,0 +1,99 @@
+# Admin Alerts
+
+How PariahBot tells a server's admins about things that need attention. Each
+server chooses where alerts go: **a channel, DMs to chosen people, or both**.
+
+This page also covers the **command audit log**, the bot owner's own record of
+every command run.
+
+---
+
+## What sends an alert
+
+| Feature | Alert |
+| --- | --- |
+| [[Honeypot]] | Someone was removed for posting in the trap, or the removal failed |
+| [[Banned-Words]] | A message was blocked: who, where, the matched word (spoilered) and which list |
+| [[Temp-Voice-Channels]] | A voice hub's channel was deleted, with **Prune** and **Restore** buttons. Sent when the bot starts |
+| `/alerts test` | A test alert, to check your setup |
+
+---
+
+## Where alerts go
+
+**The default channel.** When the bot joins a server, or starts in one with
+nothing set up, it creates a **PariahBot** category with a **#bot-alerts**
+channel and sends alerts there.
+
+> **#bot-alerts is created with your server's default permissions**, so
+> everyone may be able to see it. Restrict it to your admins in its settings,
+> or point alerts somewhere private with `/alerts channel`.
+
+**Your own channel:**
+
+```
+/alerts channel channel:#mod-log
+```
+
+Alerts then go here instead of the default channel. The default channel is
+left in place; remove it with `/alerts remove-default` if you don't want it.
+
+**DMs**, to one or more people, as well as or instead of a channel:
+
+```
+/alerts add-recipient user:@You
+/alerts remove-recipient user:@You
+```
+
+Every alert goes to the channel **and** to every recipient. Someone with closed
+DMs just misses the DM.
+
+**Removing or restoring the default channel:**
+
+| Command | Effect |
+| --- | --- |
+| `/alerts remove-default` | Delete the default category and channel, and **stop them being recreated** |
+| `/alerts restore-default` | Create them again |
+
+**Check and test:**
+
+```
+/alerts status
+/alerts test
+```
+
+`status` shows the channel, whether it's yours or the default, and the DM
+recipients. `test` sends one alert and reports where it arrived, and where it
+failed.
+
+All `/alerts` commands are admin-only.
+
+---
+
+## The command audit log
+
+Separate from alerts, and set up by the **bot owner**, not per server. Every
+command run in every server is recorded:
+
+- **In a file:** `logs/commands.log` on the host, always. One line per command, with the time, command, options, who ran it, where, whether it succeeded, how long it took, and any error.
+- **In Discord**, optionally: set in `hom.env`, so it covers every server the bot is in. See [[Configuration]].
+
+| Variable | Receives |
+| --- | --- |
+| `LOG_CHANNEL_ID` | Successes and failures |
+| `LOG_CHANNEL_SUCCESS_ID` | Successes only. Overrides the one above for these |
+| `LOG_CHANNEL_ERROR_ID` | Failures only. Overrides the one above for these |
+
+---
+
+## Troubleshooting
+
+| What happens | Fix |
+| --- | --- |
+| No alerts arrive | `/alerts status`, then `/alerts test`. It says what failed |
+| The default channel keeps coming back | `/alerts remove-default` stops it for good |
+| A DM recipient gets nothing | Their DMs from server members are closed |
+| **Prune** or **Restore** says you need a permission | Those buttons need **Manage Channels** in that server |
+
+Permissions needed: **Manage Channels**, only to create the default channel.
+See [[Permissions]].

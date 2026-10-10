@@ -18,11 +18,28 @@ one server's configuration never affects another's.
 | **[[Permissions]]** | Every permission and intent the bot needs, which feature uses it, and who can run each command. |
 | **[[Configuration]]** | The `hom.env` file — every environment variable and what it does. |
 | **[[Server-Configuration]]** | Setting the bot up inside a Discord server, in the order that actually works. |
-| **[[Banned-Words]]** | Blocking banned words with Discord AutoMod: the lists, custom words, exemptions and reporting. |
-| **[[Streamer-Alerts]]** | Twitch and YouTube alerts: API credentials, server setup, what gets announced, and quota limits. |
-| **[[Instagram-Alerts]]** | Instagram post alerts: the Meta app and System User token, server setup, and what gets posted. |
 | **[[Commands]]** | Every command and subcommand. |
 | **[[Troubleshooting]]** | Why a command is missing, a role won't apply, or a feature silently does nothing. |
+
+## Features
+
+Each feature has its own page: how it works, how to set it up, every option,
+and what to check when it doesn't work.
+
+| Feature | Command | What it does |
+| --- | --- | --- |
+| **[[Server-Roles]]** | `/setup` | The mod, member and streamer roles the other features depend on. **Set these first.** |
+| **[[Temp-Voice-Channels]]** | `/voice`, `/vc` | Join-to-create voice channels that owners manage themselves and that delete themselves when empty |
+| **[[Role-Menus]]** | `/roles` | Menus where members pick their own roles |
+| **[[Verification]]** | `/security captcha` | New members pass a quick check to get the member role, optionally hiding the server until they do |
+| **[[Honeypot]]** | `/security honeypot` | A trap channel that removes spam bots who post in it |
+| **[[Banned-Words]]** | `/bannedwords` | Blocks messages with banned words through Discord AutoMod |
+| **[[Auto-Delete]]** | `/autodelete` | Deletes a channel's messages after a set time or count |
+| **[[Admin-Alerts]]** | `/alerts` | Where the bot reports things admins should know about, plus the command audit log |
+| **[[Streamer-Alerts]]** | `/streamers` | Twitch and YouTube live and upload alerts |
+| **[[Instagram-Alerts]]** | `/instagram` | New Instagram posts and reels, in their own channel |
+| **[[Giveaways]]** | `/giveaway` | Timed giveaways members enter with a button |
+| **[[Activity-Levels]]** | `/level` | XP and levels from chatting, with a leaderboard |
 
 ## The short version
 

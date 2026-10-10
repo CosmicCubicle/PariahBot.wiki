@@ -1,8 +1,12 @@
 # Commands
 
-16 slash commands, plus 3 right-click actions. **(Admin)** means it requires Discord's **Administrator**
-permission or membership in a role added via `/setup mod-role add` — Manage
-Channels alone is not sufficient. Everything else is open to all members.
+16 slash commands, plus 3 right-click actions. Staff come in two levels (see
+[[Server-Roles]]):
+
+- **(Admin):** Discord's **Administrator** permission, or an admin role (`/setup admin-role add`).
+- **(Mod):** a mod role (`/setup mod-role add`), or any admin.
+
+Manage Channels alone is neither. Everything else is open to all members.
 
 Run `npm run deploy` after changing any command definition, or Discord won't
 show the change.
@@ -36,15 +40,18 @@ Not admin-gated: it's scoped to whoever owns the channel they're connected to.
 
 Admins can switch off any of these for owners, except `claim`, with `/voice owner-control`.
 
-## Admin commands
+## Staff commands
 
-### `/setup` — server roles
+Each command or subcommand is marked **(Admin)** or **(Mod)** in Discord. Below, a command is mod-level unless it says otherwise.
+
+### `/setup` — server roles (Admin)
 
 Full guide: [[Server-Roles]].
 
 | Subcommand | Effect |
 | --- | --- |
 | `member-role` | Set/create/clear the member role. Required by the captcha and `/roles apply-channel-defaults` |
+| `admin-role add` / `remove` / `list` / `clear` | Manage the roles that count as admins. Any number allowed |
 | `mod-role add` / `remove` / `list` / `clear` | Manage the roles that count as mods. Any number allowed |
 | `streamer-role` | Set/create/clear. Members holding it can self-link a channel with `/streamers link` |
 
@@ -78,7 +85,7 @@ Full guide: [[Role-Menus]].
 | `list` | Configured menus |
 | `apply-channel-defaults <channel>` | Lock a channel to admin/bot posting, visible to the member role only |
 
-### `/security` — anti-spam
+### `/security` — anti-spam (Admin)
 
 Full guide: [[Verification]] and [[Honeypot]].
 
@@ -104,13 +111,13 @@ Full guide: [[Moderation]].
 | `timeout <member> <duration> [reason]` | Discord timeout, up to 28 days |
 | `untimeout <member> [reason]` | End a timeout early |
 | `history <user>` | Every recorded action against someone, with case numbers, dates, moderators and reasons |
-| `remove-case <case>` | Delete one record (e.g. a mistaken warning). Doesn't undo the action |
-| `config escalation <warnings> <within> <timeout>` | Time members out automatically after that many warnings within that time |
-| `config escalation-off` | Turn automatic timeouts off |
-| `config appeal-note <text>` / `config appeal-note-clear` | A line added to every ban DM |
-| `config show` | Show both settings |
+| `remove-case <case>` | **(Admin)** Delete one record (e.g. a mistaken warning). Doesn't undo the action |
+| `config escalation <warnings> <within> <timeout>` | **(Admin)** Time members out automatically after that many warnings within that time |
+| `config escalation-off` | **(Admin)** Turn automatic timeouts off |
+| `config appeal-note <text>` / `config appeal-note-clear` | **(Admin)** A line added to every ban DM |
+| `config show` | **(Admin)** Show both settings |
 
-Admins and mod-role members can't be targeted, and you must outrank the
+Staff (admins and mods) can't be targeted, and you must outrank the
 target. Also available by right-clicking a member → **Apps** → **Kick member**,
 **Ban member** or **Timeout member**.
 
@@ -122,9 +129,9 @@ admin alerts. Needs the bot to have **Manage Server**. Full details are on
 
 | Subcommand | Effect |
 | --- | --- |
-| `enable` | Start blocking. Needs at least one list or custom word |
-| `disable` | Stop blocking. The lists and words are kept |
-| `list add <list>` / `list remove <list>` | Turn a ready-made list on or off: Profanity, Sexual content, Slurs, Scams, Harassment, Drugs |
+| `enable` | **(Admin)** Start blocking. Needs at least one list or custom word |
+| `disable` | **(Admin)** Stop blocking. The lists and words are kept |
+| `list add <list>` / `list remove <list>` | **(Admin)** Turn a ready-made list on or off: Profanity, Sexual content, Slurs, Scams, Harassment, Drugs |
 | `word add <words>` | Ban words or phrases, comma-separated. `*` is a wildcard |
 | `word remove <word>` | Unban one custom word (pick from the suggestions) |
 | `status` | On or off, the lists, the custom words (spoilered), and where blocks are reported |
@@ -164,13 +171,13 @@ Full setup, including the API credentials the host needs, is on
 | --- | --- | --- |
 | `link <platform> <account>` | Streamer-role members | Link your own channel. One per platform; a new link replaces your old one |
 | `unlink [platform]` | Anyone | Remove your own links (one platform, or all) |
-| `add <platform> <account> [member]` | Admin | Add any channel, with no streamer role needed. `member` is optional |
-| `remove [member] [account] [platform]` | Admin | Remove everything attached to a `member`, **or** one `account` (pick from the suggestions; a typed name also needs `platform`) |
-| `channel <channel> [ping_role]` | Admin | Where alerts post, and an optional role to ping. Checks the bot can post there |
-| `message <text>` | Admin | Custom text for alerts. The ping role is still pinged. Placeholders: `{name}` `{title}` `{url}` `{platform}` `{role}` |
-| `clear-message` | Admin | Back to just the ping |
-| `disable` | Admin | Stop all alerts in this server. The list is kept |
-| `list` | Admin | Settings, which platforms are on, and every streamer with how they were added |
+| `add <platform> <account> [member]` | Mod | Add any channel, with no streamer role needed. `member` is optional |
+| `remove [member] [account] [platform]` | Mod | Remove everything attached to a `member`, **or** one `account` (pick from the suggestions; a typed name also needs `platform`) |
+| `channel <channel> [ping_role]` | Mod | Where alerts post, and an optional role to ping. Checks the bot can post there |
+| `message <text>` | Mod | Custom text for alerts. The ping role is still pinged. Placeholders: `{name}` `{title}` `{url}` `{platform}` `{role}` |
+| `clear-message` | Mod | Back to just the ping |
+| `disable` | Mod | Stop all alerts in this server. The list is kept |
+| `list` | Mod | Settings, which platforms are on, and every streamer with how they were added |
 
 `account` is a Twitch username, or a YouTube `@handle`, channel link or `UC…`
 channel ID.

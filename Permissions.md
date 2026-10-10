@@ -130,10 +130,12 @@ step 4.
 | **Everyone** | `/help`, `/ping`, `/level`, the captcha's *Start verification* button, giveaway *Enter* buttons, role menus |
 | **Temp channel owner** | `/vc` in the channel they own. Admins can switch off each control except `claim` with `/voice owner-control` |
 | **Members with the streamer role** | `/streamers link`, `/streamers unlink` |
-| **Admins**: Discord's Administrator permission, **or** any mod role from `/setup mod-role add` | Everything marked *(Admin)*: `/setup`, `/voice`, `/roles`, `/security`, `/autodelete`, `/alerts`, `/bannedwords`, `/streamers add/remove/channel/message/clear-message/disable/list`, `/instagram`, `/rss`, `/giveaway`, `/mod`, and the right-click **Kick member**, **Ban member** and **Timeout member** |
+| **Mods**: any mod role from `/setup mod-role add`, or any admin | Everything marked *(Mod)*: `/mod` (warn, kick, ban, softban, unban, timeout, untimeout, history), the right-click **Kick member**, **Ban member** and **Timeout member**, `/alerts`, `/autodelete`, `/voice`, `/roles`, `/streamers add/remove/channel/message/clear-message/disable/list`, `/instagram`, `/rss`, `/giveaway`, and `/bannedwords word add/remove` and `status` |
+| **Admins**: Discord's Administrator permission, **or** any admin role from `/setup admin-role add` | Everything mods can, plus everything marked *(Admin)*: `/setup`, `/security`, `/mod config` and `/mod remove-case`, `/bannedwords enable/disable/list`, and the [[Admin-Dashboard]] |
 
-The [[Admin-Dashboard]] follows the **Admins** row. Server admins sign in
-and see only the servers they admin, checked against their live roles. The
+The [[Admin-Dashboard]] follows the **Admins** row: mods don't get it.
+Server admins sign in and see only the servers they admin, checked against
+their live roles. The
 bot's **owner** (the application's owner, or its team members) sees every
 server, plus the Status page. It needs no bot permission of its own, but the
 changes it makes need the same permissions as the matching commands.

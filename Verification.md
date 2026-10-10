@@ -67,9 +67,9 @@ With `adjust_visibility: true`, the bot also changes two things:
 | Change | Effect |
 | --- | --- |
 | **View Channels** removed from `@everyone`, and granted to the member role | Unverified members see **only** the screening channel. It's one role-level change, so it also covers channels created later |
-| The screening channel is hidden from the member role, but stays visible to your mod roles | Once someone verifies, the channel disappears for them. Mods keep it, even if they also hold the member role |
+| The screening channel is hidden from the member role, but stays visible to your admin and mod roles | Once someone verifies, the channel disappears for them. Mods keep it, even if they also hold the member role |
 
-With no mod roles set, only Administrators can still see the screening channel.
+With no admin or mod roles set, only Administrators can still see the screening channel.
 
 **This is a server-wide change.** It's off by default, and the setup reply
 lists exactly what was changed. To undo it:

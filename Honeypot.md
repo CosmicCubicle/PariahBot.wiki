@@ -12,7 +12,7 @@ Along with [[Moderation]] (`/mod`, run by a moderator), this is the only way Par
 
 When someone posts in the trap channel:
 
-1. **Admins and mod-role members are skipped.** Always, so you can check on the channel yourself.
+1. **Staff are skipped:** admins and mods. Always, so you can check on the channel yourself.
 2. **The person is sent a DM** saying they were removed for posting in a spam-trap channel, and to contact a moderator if it was a mistake. It's sent *before* they're removed, because the bot can't DM them afterwards. If their DMs are closed, they're removed anyway.
 3. **They're removed:**
    - **Remove** (the default) is a *softban*: banned, then unbanned straight away. They can rejoin.
@@ -67,7 +67,7 @@ Shows the trap channel and the action.
 
 | What happens | Fix |
 | --- | --- |
-| Someone posted and wasn't removed | Check: are they an admin or in a mod role (always skipped)? Is their highest role above the bot's? Does the bot have **Ban Members**? The admin alert says which |
+| Someone posted and wasn't removed | Check: are they staff, an admin or mod (always skipped)? Is their highest role above the bot's? Does the bot have **Ban Members**? The admin alert says which |
 | No alert arrived | Check `/alerts status` |
 | A real member was removed | They can rejoin after a softban. Use a clearer warning, or a less tempting channel name |
 

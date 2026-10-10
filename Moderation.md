@@ -9,7 +9,7 @@ Every action:
 
 Repeated warnings can time someone out automatically.
 
-All of it is admin-only: Administrator, or a mod role (see [[Server-Roles]]).
+Moderation is for **mods** (a mod role) and admins. Only **admins** can change the moderation settings (`/mod config`) or remove a case. See [[Server-Roles]].
 
 ---
 
@@ -64,7 +64,7 @@ Every action is refused, with the reason, if:
 
 | Check | Why |
 | --- | --- |
-| The target is an **Administrator or has a mod role** | The bot never acts against its own moderators. Remove their mod role first if you really mean it |
+| The target is **staff**: Administrator, an admin role or a mod role | The bot never acts against its own staff. Remove their role first if you really mean it |
 | The target's highest role is **not below yours** | The same rule as Discord's own kick and ban. The server owner can act on anyone |
 | The target's highest role is **not below the bot's** | Discord won't let the bot act on them. Move the **PariahBot** role up in *Server Settings → Roles* |
 | The target is **you, the bot, or the server owner** | — |
@@ -133,7 +133,7 @@ itself reported through the alerts.
 ```
 
 - **The member is DMed** with the reason, and the warning is added to their history.
-- **No bot permission is needed,** since nothing changes in Discord. Admins and mod-role members still can't be warned.
+- **No bot permission is needed,** since nothing changes in Discord. Staff (admins and mods) still can't be warned.
 
 To time members out automatically after repeated warnings:
 
@@ -181,7 +181,7 @@ with the reason followed by `— by <moderator>`.
 
 | What happens | Fix |
 | --- | --- |
-| *"…is an Administrator or has a mod role"* | Expected: the bot never acts on its own moderators. Take the mod role away first |
+| *"…is staff"* | Expected: the bot never acts on its own admins or mods. Take their role away first |
 | *"Your highest role isn't above…"* | Ask someone higher up, or the server owner |
 | *"My highest role isn't above…"* | Move **PariahBot** above their highest role in *Server Settings → Roles* |
 | *"I need the … permission"* | Add it to the **PariahBot** role. Bots invited before `/mod` existed may lack Kick Members and Timeout Members |

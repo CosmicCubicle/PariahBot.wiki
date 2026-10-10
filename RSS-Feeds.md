@@ -81,7 +81,7 @@ The last post says how many were skipped.
 | `/rss test feed:<pick>` | Post the newest item now |
 | `/rss remove feed:<pick>` | Stop following a feed |
 
-All `/rss` commands are admin-only.
+All `/rss` commands are for staff (mods and admins).
 
 - **Up to 25 feeds per server.**
 - **To change a feed's channel, role or message,** remove it and add it again. It won't repost old items.

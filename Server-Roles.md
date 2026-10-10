@@ -1,17 +1,52 @@
 # Server Roles
 
-Three roles that PariahBot's features depend on, set with `/setup`. **Set these
+The roles PariahBot's features depend on, set with `/setup`. **Set these
 first.** Several features won't work without them.
 
 | Role | How many | What it's for |
 | --- | --- | --- |
-| **Mod roles** | Any number | Who can use the bot's admin commands, besides Administrators |
+| **Admin roles** | Any number | Who counts as an admin, besides Administrators |
+| **Mod roles** | Any number | Who counts as a mod: staff below admin |
 | **Member role** | One | What [[Verification]] grants, and who can see [[Role-Menus]] channels |
 | **Streamer role** | One | Who can link their own channel for [[Streamer-Alerts]] |
 
 All `/setup` commands are admin-only.
 
 ---
+
+## Staff levels
+
+| Level | Who |
+| --- | --- |
+| **Admin** | Discord's **Administrator** permission, **or** an **admin role** (`/setup admin-role add`) |
+| **Mod** | A **mod role** (`/setup mod-role add`), or any admin |
+| **User** | Everyone else |
+
+| Admins can | Mods can |
+| --- | --- |
+| Everything mods can, plus: `/setup` (roles, including these), `/security` (verification and honeypot), the [[Admin-Dashboard]], `/mod config` and `/mod remove-case`, and `/bannedwords` on/off and lists | Every other staff command: moderation (`/mod` warn, kick, ban, timeout, history, and right-click actions), `/alerts`, `/autodelete`, `/voice`, `/roles`, `/streamers`, `/instagram`, `/rss`, `/giveaway`, and custom banned words |
+
+The split keeps server setup, and the power to erase records of what staff
+did, with admins. Day-to-day moderation is for mods.
+
+**Admins and mods are both staff:** the bot never acts against either. The
+[[Honeypot]] skips them, and `/mod` can't target them.
+
+> **Upgrading from before admin roles existed?** Mod roles used to count as
+> admin. They're now mods only, so until you add an admin role, only members
+> with Administrator can use `/setup`, `/security` and the dashboard.
+
+## Admin roles
+
+```
+/setup admin-role add role:@Admins
+/setup admin-role remove role:@Admins
+/setup admin-role list
+/setup admin-role clear
+```
+
+Discord's **Administrator** permission always counts as admin, with or
+without an admin role.
 
 ## Mod roles
 
@@ -25,13 +60,12 @@ All `/setup` commands are admin-only.
 
 Members holding any mod role:
 
-- **can use every admin command**, the ones marked *(Admin)*
+- **can use every staff command marked *(Mod)***, but not the *(Admin)* ones
 - **are never removed by the [[Honeypot]]**
 - **can force-claim a temp voice channel** with `/vc claim`, and can't have theirs claimed (see [[Temp-Voice-Channels]])
 - **can still see the screening channel** when [[Verification]] hides it
 
-Discord's **Administrator** permission always counts as admin, with or without
-a mod role. **Manage Channels alone does not.**
+**Manage Channels alone doesn't make someone a mod or an admin.**
 
 ---
 
@@ -53,14 +87,14 @@ a mod role. **Manage Channels alone does not.**
 ```
 
 Members with it can link their own Twitch or YouTube channel with `/streamers
-link`. Their alerts stop if they lose the role. Admins can add channels without
+link`. Their alerts stop if they lose the role. Mods and admins can add channels without
 it. See [[Streamer-Alerts]].
 
 ---
 
 ## Options
 
-`member-role`, `streamer-role` and `mod-role add` all work the same way. Give
+`member-role`, `streamer-role`, `admin-role add` and `mod-role add` all work the same way. Give
 **exactly one** of:
 
 | Option | Effect |

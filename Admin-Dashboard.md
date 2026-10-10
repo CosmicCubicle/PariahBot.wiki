@@ -23,7 +23,7 @@ It's **off by default.**
 
 | Tab | Shows | Lets you change |
 | --- | --- | --- |
-| **General** | Missing bot permissions, alert channel and DM recipients, member/streamer/mod roles | All of those |
+| **General** | Missing bot permissions, alert channel and DM recipients, member/streamer roles, admin and mod roles | All of those |
 | **Banned words** | On/off, lists, custom words | Turn on/off, pick lists, add/remove words. AutoMod updates straight away |
 | **Stream, Instagram & RSS** | Each feature's channel, ping role, custom message and list | All of those, and add/remove streamers, accounts and feeds |
 | **Auto-delete** | Every channel it's on in | Set or turn off |
@@ -130,12 +130,13 @@ for your username, nothing else.
 | Who | Sees |
 | --- | --- |
 | **The bot's owner**: the account that owns the application in the Developer Portal, or every member of its team | Every server, plus the **Status** page |
-| **A server admin**: Administrator, or a mod role from `/setup mod-role`, in a server the bot is in | Only those servers. No Status page, since it covers every server and the host |
+| **A server admin**: Administrator, or an admin role from `/setup admin-role`, in a server the bot is in | Only those servers. No Status page, since it covers every server and the host |
+| **A mod** (a mod role, but not admin) | Nothing: the dashboard reaches `/setup`, `/security` and the policy settings, which are admin-only. Mods use the slash commands |
 | **Anyone else** | Nothing. They're turned away at sign-in |
 
 Admin is the same rule the admin slash commands use. It's checked again on
 every page load and change, using the person's roles fetched fresh from
-Discord. **Take away someone's mod role and they lose dashboard access to
+Discord. **Take away someone's admin role and they lose dashboard access to
 that server straight away.** A session lasts 12 hours, then they sign in
 again. Every change is in the audit log under the person who made it.
 
@@ -225,8 +226,8 @@ for up to 50 users.
 | The page doesn't load | Is the SSH tunnel open, on the right port? Does the log show `Dashboard: listening`? |
 | *"Invalid OAuth2 redirect_uri"* on Discord | Register the redirect URL exactly, port included, and save |
 | *"Discord refused the sign-in"* | The client secret is wrong or was reset. Put the current one in `hom.env` and restart |
-| *"You're not an admin in any server PariahBot is in"* | That Discord account has no Administrator or mod role in any of the bot's servers. Check you're signed in to the right account in that browser |
-| A server is missing from the list | You're not an admin there, by Administrator or a mod role. Ask its owner, or check `/setup mod-role list` |
+| *"You're not an admin in any server PariahBot is in"* | That Discord account has no Administrator permission or admin role in any of the bot's servers. A mod role isn't enough. Check you're signed in to the right account in that browser |
+| A server is missing from the list | You're not an admin there, by Administrator or an admin role. Ask its owner, or check `/setup admin-role list` |
 | No **Status** page | That's for the bot's owner only |
 | *"That sign-in link expired"* | You took more than 10 minutes, or opened it twice. Start again from the page |
 | `Unknown host` | You opened it at an address it doesn't know, such as its IP address. Use exactly `http://localhost:<port>` or your `DASHBOARD_PUBLIC_URL` |

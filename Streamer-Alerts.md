@@ -83,7 +83,7 @@ are disabled.` line for that platform. See [[Configuration]] for the rest of
 
 ## Part 2: set up a server
 
-All admin steps need Administrator or a mod role. See
+The setup steps need a mod or an admin. See
 [[Server Configuration|Server-Configuration]].
 
 ### 1. Choose where alerts post

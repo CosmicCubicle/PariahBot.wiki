@@ -178,7 +178,7 @@ Instagram alerts are disabled.` line.
 
 ## Part 2: set up a server
 
-All of these are admin commands (Administrator or a mod role). See
+All of these are staff commands, for mods and admins. See
 [[Server Configuration|Server-Configuration]].
 
 ### 1. Choose the channel

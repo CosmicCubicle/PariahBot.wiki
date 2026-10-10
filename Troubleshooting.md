@@ -30,15 +30,19 @@ You registered globally while guild-scoped registrations still existed. Both set
 show up. Clear the guild-scoped ones — see the snippet in
 [[Configuration]].
 
-## "You need Administrator permission or a mod role to use this command"
+## "This is for admins" / "This is for staff"
 
-Working as intended. Either hold Discord's **Administrator** permission, or be in
-a role added via `/setup mod-role add`. **Manage Channels is deliberately not
-sufficient.**
+Working as intended. Staff come in two levels (see [[Server-Roles]]):
 
-If you have no mod roles configured and aren't an Administrator, you're locked
-out of the admin commands — an Administrator has to run
-`/setup mod-role add role:@YourRole`.
+- **"This is for admins":** the command is admin-only (`/setup`, `/security`, `/mod config` and `remove-case`, `/bannedwords` on/off and lists). It needs Discord's **Administrator** permission or an admin role (`/setup admin-role add`). **A mod role isn't enough.**
+- **"This is for staff":** it needs a mod role, an admin role or Administrator.
+
+**Manage Channels is deliberately not enough** for either.
+
+**Locked out?** If no admin roles are set, only Administrators can run
+`/setup`. An Administrator has to run `/setup admin-role add role:@YourRole`.
+Mod roles used to count as admin before admin roles existed, which is why a
+server that only set mod roles now sees "This is for admins".
 
 ## `/security captcha setup` refuses to run
 
@@ -64,7 +68,7 @@ If it consistently fails *after* picking the right option, that's role hierarchy
 
 ## Honeypot didn't remove someone
 
-- **Are they an admin or in a mod role?** Those are always skipped, by design.
+- **Are they staff, an admin or a mod?** Those are always skipped, by design.
 - **Does the bot have Ban Members?** Required even for the default "remove", because that's implemented as a softban (ban then immediate unban, so Discord purges their recent messages).
 - **Is the target above the bot in the role list?** Same hierarchy rule.
 
@@ -100,7 +104,7 @@ dashboard is listening, and if not, why.
 
 The reply always says which check failed:
 
-- **"…is an Administrator or has a mod role":** by design, the bot never acts on its own moderators. Take their mod role away first.
+- **"…is staff":** by design, the bot never acts on its own admins or mods. Take their role away first.
 - **"Your highest role isn't above…":** you can only act on people below you, as with Discord's own kick and ban.
 - **"My highest role isn't above…":** drag **PariahBot** above their highest role in *Server Settings → Roles*.
 - **"I need the … permission":** add it to the **PariahBot** role. Bots invited with the Required-only link before `/mod` existed lack Kick Members and Timeout Members.

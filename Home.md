@@ -49,7 +49,7 @@ and what to check when it doesn't work.
 1. Create a Discord application, copy its token and application ID — [[Bot-Setup]]
 2. Install it on a host — [[Host-Installation]]
 3. Invite the bot, then **drag its role above** any role it needs to hand out
-4. In Discord, run `/setup mod-role add` and `/setup member-role` **first** — several features depend on them — [[Server-Configuration]]
+4. In Discord, run `/setup admin-role add`, `/setup mod-role add` and `/setup member-role` **first** — several features depend on them — [[Server-Configuration]]
 
 > **The single most common setup failure** is role hierarchy. Discord will not
 > let a bot grant, remove, or moderate anyone whose highest role sits above the

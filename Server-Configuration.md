@@ -3,8 +3,9 @@
 Setting the bot up inside a Discord server. **Order matters** — several features
 depend on roles configured in step 1 and will refuse to run without them.
 
-Every command below is admin-gated: you need Discord's **Administrator**
-permission, or membership in a role added via `/setup mod-role add`. Manage
+Staff come in two levels: **admins** (Administrator, or an admin role) and
+**mods** (a mod role, or any admin). `/setup` and `/security` are admin-only;
+most of the rest is for mods. See [[Server-Roles]]. Manage
 Channels alone is not enough.
 
 ## 1. Roles first
@@ -12,11 +13,13 @@ Channels alone is not enough.
 Full guide: [[Server-Roles]].
 
 ```
+/setup admin-role add role:@Admins
 /setup mod-role add role:@Moderators
 /setup member-role role:@Members
 ```
 
-- **Mod roles** — who can use the bot's admin commands besides Administrators. Any number can be added (`/setup mod-role add`, `remove`, `list`, `clear`). Mod-role members are also skipped by the honeypot and can override temp-channel ownership via `/vc claim`.
+- **Admin roles** — who counts as an admin besides Administrators: `/setup`, `/security`, the dashboard and the policy settings. Any number can be added.
+- **Mod roles** — staff below admin: moderation and the rest of the staff commands. Any number can be added (`/setup mod-role add`, `remove`, `list`, `clear`). Mod-role members are also skipped by the honeypot and can override temp-channel ownership via `/vc claim`.
 - **Member role** — the role the verification captcha grants, and the role `/roles apply-channel-defaults` makes channels visible to. **`/security captcha setup` refuses to run until this is set.**
 
 Don't have the roles yet? Create them inline instead of pointing at existing
@@ -98,12 +101,12 @@ screen. Passing grants the member role.
   is removed from `@everyone` and granted to the member role instead. One
   role-level change, so it also covers channels created later.
 - **The screening channel itself** becomes visible only to **unverified members
-  and your mod roles**. Once someone verifies and receives the member role, the
+  and your admin and mod roles**. Once someone verifies and receives the member role, the
   channel disappears for them rather than sitting there as clutter.
 
 Mods keep access because a role-level *allow* beats a role-level *deny* in
 Discord's permission maths, so a mod who also holds the member role still sees
-it. With no mod roles configured, only Administrators can see it (they bypass
+it. With no admin or mod roles configured, only Administrators can see it (they bypass
 overwrites entirely).
 
 This is a **server-wide change** — it's off by default, and the bot reports
@@ -117,7 +120,7 @@ posts there is removed — by default a *softban* (banned then immediately
 unbanned, so Discord deletes their recent messages but they can rejoin), or
 `action: ban` to ban outright.
 
-> Admins and mod-role members are **always** skipped, so you can safely look at
+> Staff (admins and mods) are **always** skipped, so you can safely look at
 > the channel yourself. Every action is reported through `/alerts`.
 
 Tip: name the trap channel something plausible like `#off-topic-2` rather than
@@ -220,7 +223,7 @@ Optional settings:
 
 - Also on the right-click menu: a member → **Apps** → **Kick member**, **Ban member** or **Timeout member**.
 - Needs no setup. The bot needs **Kick Members**, **Ban Members** and **Timeout Members**, and its role above the people it acts on.
-- Admins and mod-role members can never be targeted. Every action is DMed to the member, kept in their `/mod history`, and reported through the alerts from step 6.
+- Staff (admins and mods) can never be targeted. Every action is DMed to the member, kept in their `/mod history`, and reported through the alerts from step 6.
 
 ## 11. RSS feeds
 

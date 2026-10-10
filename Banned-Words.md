@@ -32,7 +32,7 @@ The bot uses **at most two** of your server's AutoMod rules, both named
 | --- | --- |
 | **Manage Server** permission | Discord only lets bots with it create or change AutoMod rules |
 | **Auto Moderation Execution** intent | How the bot hears about each block to report it. Not privileged, and set in code, so there's nothing to switch on |
-| Administrator or a mod role (for you) | Every `/bannedwords` subcommand is admin-only |
+| An admin, or a mod (for you) | Turning it on or off and choosing lists is admin-only. Mods can add and remove custom words, and see the status |
 
 Manage Server is in both permission sets on [[Permissions]]. If your bot was
 invited before this feature, add **Manage Server** to its **PariahBot** role
@@ -43,7 +43,7 @@ it's missing.
 
 ## Set it up
 
-All of these are admin commands (Administrator or a mod role).
+Steps 2 and 3 need an admin (Administrator or an admin role). Mods can add and remove custom words.
 
 **1. Make sure blocks have somewhere to be reported.** They go wherever your
 admin alerts go:

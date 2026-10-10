@@ -112,8 +112,8 @@ off except `/vc claim` (see [Turning owner controls off](#turning-owner-controls
 | Still in the channel | Only a **mod** |
 | A mod | Nobody. Only that owner's own `/vc transfer` hands it on |
 
-For `/vc claim`, a **mod** means anyone with **Manage Channels**, or a mod role
-from `/setup mod-role`. This is the one place Manage Channels counts as mod.
+For `/vc claim`, a **mod** means anyone with **Manage Channels**, or any staff
+(an admin or mod role). This is the one place Manage Channels counts as mod.
 
 ---
 

@@ -53,6 +53,6 @@ Winners are drawn right away, just as if the time had run out.
 | *"Giveaway could not be posted"* | The bot needs **Send Messages** and **Embed Links** in that channel |
 | The post didn't update when it ended | The bot needs **Read Message History** to find it again. Winners are still announced |
 
-`/giveaway` commands are admin-only. Entering is open to everyone.
+`/giveaway` commands are for staff (mods and admins). Entering is open to everyone.
 Permissions needed: **Send Messages**, **Embed Links** and **Read Message
 History**. See [[Permissions]].

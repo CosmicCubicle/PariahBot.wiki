@@ -196,11 +196,20 @@ Full guide: [[Moderation]].
 /mod timeout member:@Someone duration:1h reason:Cool off
 /mod ban user:@Spammer reason:Spam delete_messages:Last 24 hours
 /mod ban user:@Someone duration:7d reason:Repeated warnings
+/mod warn member:@Someone reason:Keep it civil
+/mod history user:@Someone
+```
+
+Optional settings:
+
+```
+/mod config escalation warnings:3 within:7d timeout:1h
+/mod config appeal-note text:Appeal at https://example.com/appeal
 ```
 
 - Also on the right-click menu: a member → **Apps** → **Kick member**, **Ban member** or **Timeout member**.
 - Needs no setup. The bot needs **Kick Members**, **Ban Members** and **Timeout Members**, and its role above the people it acts on.
-- Admins and mod-role members can never be targeted. Every action is DMed to the member and reported through the alerts from step 6.
+- Admins and mod-role members can never be targeted. Every action is DMed to the member, kept in their `/mod history`, and reported through the alerts from step 6.
 
 ## 11. RSS feeds
 

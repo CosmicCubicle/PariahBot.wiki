@@ -94,12 +94,19 @@ Full guide: [[Moderation]].
 
 | Subcommand | Effect |
 | --- | --- |
+| `warn <member> <reason>` | DM a warning and record it. Counts towards an automatic timeout, if set |
 | `kick <member> [reason]` | DM, then kick |
 | `ban <user> [reason] [delete_messages] [duration]` | DM, then ban. `duration` (e.g. `7d`, max 365d) makes it temporary. Works by ID on someone not in the server |
 | `softban <user> [reason] [delete_messages]` | Ban, then unban at once, deleting their messages (default: last 24 hours) |
 | `unban <user> [reason]` | Lift a ban, including a temporary one (pick from the suggestions) |
 | `timeout <member> <duration> [reason]` | Discord timeout, up to 28 days |
 | `untimeout <member> [reason]` | End a timeout early |
+| `history <user>` | Every recorded action against someone, with case numbers, dates, moderators and reasons |
+| `remove-case <case>` | Delete one record (e.g. a mistaken warning). Doesn't undo the action |
+| `config escalation <warnings> <within> <timeout>` | Time members out automatically after that many warnings within that time |
+| `config escalation-off` | Turn automatic timeouts off |
+| `config appeal-note <text>` / `config appeal-note-clear` | A line added to every ban DM |
+| `config show` | Show both settings |
 
 Admins and mod-role members can't be targeted, and you must outrank the
 target. Also available by right-clicking a member → **Apps** → **Kick member**,

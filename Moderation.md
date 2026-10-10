@@ -1,8 +1,13 @@
 # Moderation
 
-Kick, ban and time out members with `/mod`, or by right-clicking them. Every
-action DMs the member, is recorded in the server's audit log with the reason
-and the moderator's name, and is reported through the [[Admin-Alerts]].
+Warn, kick, ban and time out members with `/mod`, or by right-clicking them.
+Every action:
+- DMs the member
+- is recorded in the server's audit log, with the reason and the moderator's name
+- is kept in the member's **history** (`/mod history`)
+- is reported through the [[Admin-Alerts]]
+
+Repeated warnings can time someone out automatically.
 
 All of it is admin-only: Administrator, or a mod role (see [[Server-Roles]]).
 
@@ -12,12 +17,16 @@ All of it is admin-only: Administrator, or a mod role (see [[Server-Roles]]).
 
 | Command | What it does |
 | --- | --- |
+| `/mod warn member reason` | Record a warning and DM it to them. Counts towards an automatic timeout, if that's on |
 | `/mod kick member [reason]` | DM the member, then kick them. They can rejoin with an invite |
 | `/mod ban user [reason] [delete_messages] [duration]` | DM, then ban. Add `duration` for a **temporary ban** |
 | `/mod softban user [reason] [delete_messages]` | Ban, then unban straight away. Their messages are deleted, but they're not kept out |
 | `/mod unban user [reason]` | Lift a ban. Suggestions come from this server's ban list |
 | `/mod timeout member duration [reason]` | Stop them sending messages, reacting or joining voice, for up to **28 days** |
 | `/mod untimeout member [reason]` | End a timeout early |
+| `/mod history user` | Everything recorded against someone. See below |
+| `/mod remove-case case` | Delete one record from history, e.g. a mistaken warning |
+| `/mod config …` | Automatic timeouts and the ban appeal note. See below |
 
 **Options:**
 
@@ -84,11 +93,86 @@ Nothing is sent or changed until every check passes.
 
 ---
 
+## History
+
+```
+/mod history user:@Someone
+```
+
+Shows everything recorded against them in this server, newest first:
+
+- **What's recorded:** warnings, timeouts (manual and automatic), timeouts removed, kicks, softbans, bans, temporary bans, and unbans (by a moderator, or a temporary ban ending).
+- **Honeypot removals** are recorded too.
+- **The top line** has the total of each type. Below it are the latest 15, each with:
+  - its **case number**
+  - the date
+  - who did it (*PariahBot* when the bot acted on its own)
+  - the length, where there is one
+  - the reason
+- **If automatic timeouts are on,** the footer says how close they are to the limit.
+
+It works for someone who has left or been banned: paste their user ID.
+
+Every action's reply and alert shows its case number. To delete one record,
+for example a warning given by mistake:
+
+```
+/mod remove-case case:12
+```
+
+That only removes the record. A ban or kick it describes still stands, but a
+removed warning no longer counts towards an automatic timeout. The removal is
+itself reported through the alerts.
+
+---
+
+## Warnings and automatic timeouts
+
+```
+/mod warn member:@Someone reason:Keep it civil
+```
+
+- **The member is DMed** with the reason, and the warning is added to their history.
+- **No bot permission is needed,** since nothing changes in Discord. Admins and mod-role members still can't be warned.
+
+To time members out automatically after repeated warnings:
+
+```
+/mod config escalation warnings:3 within:7d timeout:1h
+```
+
+- **When it fires:** the member's 3rd warning within 7 days times them out for an hour, and so does **each further warning** in that window.
+- **Who acts:** the bot does, with its own reason (*Automatic: 3 warnings within 7 days*). The timeout is DMed, recorded and reported like any other.
+- **If the bot can't time them out** (missing Timeout Members, or its role is too low), the warning still counts, and an alert says why.
+- **Limits:**
+  - `warnings` is 2 to 20
+  - `within` is up to 365 days
+  - `timeout` is up to 28 days
+- **Turning it off:** `/mod config escalation-off`. Warnings are still recorded.
+
+---
+
+## Appeal note
+
+```
+/mod config appeal-note text:Appeal at https://example.com/appeal
+```
+
+Adds that line to the end of every ban DM, temporary or permanent. Up to 300
+characters. `/mod config appeal-note-clear` removes it, and `/mod config
+show` shows both settings.
+
+---
+
 ## What gets reported
 
-Every action sends an [[Admin-Alerts]] message with the member, the moderator,
-the reason, and the length for bans and timeouts. So does a temporary ban
-ending, or failing to end. The server's own audit log also shows each action,
+Every action sends an [[Admin-Alerts]] message with:
+- the member, the moderator and the reason
+- the length, for bans and timeouts
+- its case number
+
+So do a temporary ban ending (or failing to end), an automatic timeout (or a
+failed one), and a case being removed. The server's own audit log also shows each action,
 with the reason followed by `— by <moderator>`.
 
 ---

@@ -54,16 +54,19 @@ sudo ./deploy/setup.sh
 After the bot token and IDs, it asks:
 
 ```
-Set up the admin dashboard (a web page for the bot owner)? [y/N]: y
+Set up the admin dashboard (a web page for server admins)? [y/N]: y
 Dashboard port [8080]:
 Discord client secret:
+Public address:
 ```
 
 - **Port:** any free port from 1024 to 65535. 8080 is fine.
 - **Client secret:** from the [Discord Developer Portal](https://discord.com/developers/applications) → your application → **OAuth2** → **Client Secret**. If none is shown, choose **Reset Secret**. Treat it like the bot token. It's typed hidden, and pressing Enter on a re-run keeps the current one.
+- **Public address:** if your admins will reach it from anywhere through a [Cloudflare Tunnel](#making-it-public-cloudflare-tunnel), enter its address, e.g. `https://pariahbot.yourdomain.com`. Leave it blank to use it on the host or through an SSH tunnel. On a re-run, Enter keeps the current address and `-` clears it.
 
-At the end it prints the exact redirect URL to register (next step), and
-the SSH tunnel command for your host.
+At the end it prints the exact redirect URL to register (next step), then
+either the SSH tunnel command for your host or the Cloudflare steps, and how
+to give your admins access.
 
 Running it again later lets you **keep**, **change** or **turn off** the
 dashboard. Other settings are left alone.
@@ -194,13 +197,36 @@ free, and needs a domain whose DNS is on Cloudflare.
    DASHBOARD_PUBLIC_URL=https://pariahbot.yourdomain.com
    ```
    `127.0.0.1` keeps it off your network: the tunnel is the only way in. An `https` address also makes the session cookie secure-only.
+   The setup script's **Public address** question sets both for you.
 5. **Register** `https://pariahbot.yourdomain.com/auth/callback` under OAuth2 → Redirects in the Developer Portal.
+6. **Check it:** open the address. You should see the sign-in page. Then [give your admins access](#giving-server-admins-access).
 
 **Optional second gate:** under **Zero Trust → Access → Applications**, add
 a self-hosted application for the same hostname, with a policy listing your
 admins' email addresses. Then the page itself only loads for people
 Cloudflare has let in, before anyone reaches the Discord sign-in. It's free
 for up to 50 users.
+
+---
+
+## Giving server admins access
+
+The dashboard has no accounts of its own. Who gets in follows Discord roles,
+set in each server:
+
+```
+/setup admin-role add role:@Admins
+```
+
+1. Run that in each server, with the role your admins hold. Any number of admin roles can be added.
+2. Send your admins the dashboard's address. They sign in with Discord, and see only the servers where they're an admin.
+
+Members with Discord's **Administrator** permission (which includes the
+server's owner) also get in, with or without the role. **Mod roles don't**:
+the dashboard reaches `/setup`, `/security` and the policy settings, which are
+admin-only. See [[Server-Roles]].
+
+Taking the role away removes access straight away, even in an open session.
 
 ---
 
@@ -224,6 +250,8 @@ for up to 50 users.
 | What happens | Fix |
 | --- | --- |
 | The page doesn't load | Is the SSH tunnel open, on the right port? Does the log show `Dashboard: listening`? |
+| Cloudflare error page (**502** or **1033**) at the public address | The tunnel can't reach the dashboard. Check `systemctl status cloudflared` on the host, that the bot is running, and that the public hostname's service is **HTTP** `localhost:<DASHBOARD_PORT>` |
+| `Unknown host` at the public address | `DASHBOARD_PUBLIC_URL` in `hom.env` isn't that address. Set it, then restart the bot |
 | *"Invalid OAuth2 redirect_uri"* on Discord | Register the redirect URL exactly, port included, and save |
 | *"Discord refused the sign-in"* | The client secret is wrong or was reset. Put the current one in `hom.env` and restart |
 | *"You're not an admin in any server PariahBot is in"* | That Discord account has no Administrator permission or admin role in any of the bot's servers. A mod role isn't enough. Check you're signed in to the right account in that browser |

@@ -7,7 +7,7 @@ first three values interactively.
 ```dotenv
 DISCORD_TOKEN=your-bot-token
 CLIENT_ID=your-application-id
-GUILD_ID=your-test-server-id
+GUILD_ID=
 LOG_CHANNEL_ID=
 LOG_CHANNEL_SUCCESS_ID=
 LOG_CHANNEL_ERROR_ID=

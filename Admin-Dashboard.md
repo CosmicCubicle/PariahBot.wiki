@@ -144,11 +144,26 @@ minutes. A session lasts 12 hours, then you sign in again.
 | `DASHBOARD_HOST` | `127.0.0.1` | The address it listens on. Leave it alone unless you know you need it |
 | `DASHBOARD_PUBLIC_URL` | `http://localhost:<port>` | The address you open it at, if it isn't that. The redirect URL is this plus `/auth/callback` |
 
-> **Making it reachable on your network** (`DASHBOARD_HOST=0.0.0.0`) means
-> anyone on that network can reach the sign-in page, over plain HTTP. Only
-> the bot's owner can get in, but prefer the SSH tunnel. If you do it anyway,
-> set `DASHBOARD_PUBLIC_URL` to the address you'll use
-> (e.g. `http://bothost.lan:8080`), and register that redirect URL instead.
+### Opening it by name on your network instead
+
+To open it straight from your network as e.g. `http://bothost.lan:8080`,
+with no tunnel, set both of these in `hom.env` and restart:
+
+```dotenv
+DASHBOARD_HOST=0.0.0.0
+DASHBOARD_PUBLIC_URL=http://bothost.lan:8080
+```
+
+Then register `http://bothost.lan:8080/auth/callback` as the redirect URL.
+Discord accepts a plain-`http` local name like this.
+
+- **Use exactly that address.** The dashboard only answers to the name in
+  `DASHBOARD_PUBLIC_URL`. Opening it by IP address is refused
+  (`Unknown host`), which stops other websites from reaching it by DNS
+  tricks.
+- **The trade-off:** anyone on your network can reach the sign-in page, and
+  traffic to it isn't encrypted. Only the bot's owner can get in, but the
+  SSH tunnel is the safer choice.
 
 ---
 
@@ -175,6 +190,6 @@ minutes. A session lasts 12 hours, then you sign in again.
 | *"Discord refused the sign-in"* | The client secret is wrong or was reset. Put the current one in `hom.env` and restart |
 | *"Only the bot's owner can use this dashboard"* | Sign in with the account that owns the application, or add yourself to its team |
 | *"That sign-in link expired"* | You took more than 10 minutes, or opened it twice. Start again from the page |
-| `Unknown host` | You opened it at an address it doesn't know. Use `http://localhost:<port>`, or set `DASHBOARD_PUBLIC_URL` |
+| `Unknown host` | You opened it at an address it doesn't know, such as its IP address. Use exactly `http://localhost:<port>` or your `DASHBOARD_PUBLIC_URL` |
 | A change fails with a permission message | The bot is missing a permission in that server. The **General** tab lists what's missing |
 | `couldn't listen on 127.0.0.1:8080` in the log | Something else uses that port. Pick another `DASHBOARD_PORT` and update the redirect URL |

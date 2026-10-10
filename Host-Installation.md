@@ -30,10 +30,10 @@ sudo ./deploy/setup.sh
 
 The script:
 
-1. Installs system packages (`build-essential`, `ca-certificates`, `curl`, `ffmpeg`, `git`, `python3`)
+1. Installs system packages (`ca-certificates`, `curl`, `git`). No compiler is needed: see the `better-sqlite3` note above
 2. Copies the repo to `/opt/PariahBot` (when run from elsewhere) and gives it to the invoking user
 3. Installs Node.js 24 via `nvm` and production dependencies (`npm ci --omit=dev`)
-4. Creates `/opt/PariahBot/hom.env` from `.env.example` on first run (mode `600`), then prompts for the bot token, application ID and guild ID. The token prompt is hidden, and rerunning keeps existing values unless you enter new ones
+4. Creates `/opt/PariahBot/hom.env` from `.env.example` on first run (mode `600`), then prompts for the bot token (hidden) and application ID, and optionally a test server ID. **Leave the server ID empty in production** so commands register in every server; set it only for a test server, where commands appear instantly (see [[Configuration]]). Rerunning keeps existing values unless you enter new ones, and typing `none` clears the server ID
 5. Offers to set up the [[Admin-Dashboard]]: a port and the Discord client secret (hidden). Rerunning lets you keep, change or turn it off, and the end of the run prints the redirect URL to register and the SSH tunnel command
 6. Registers and enables `pariahbot.service`
 7. Offers to install the auto-update job below
@@ -96,10 +96,27 @@ Everything the bot remembers lives in one file:
 /opt/PariahBot/data/pariahbot.sqlite
 ```
 
-Voice hubs, role menus, auto-delete settings, mod/member/streamer roles, levels,
-giveaways and `/security` settings are all in there, keyed by guild. Back up that
-file (plus `hom.env` for the credentials) and you can rebuild the host from
-scratch.
+Every server's settings are in there, keyed by server. That covers:
+- roles, alerts, voice hubs and role menus
+- auto-delete and `/security`
+- banned words, the streamer list, Instagram accounts and RSS feeds
+- moderation cases, warnings and temporary bans
+- giveaways and levels
+
+Back up that file, plus `hom.env` for the credentials, and you can rebuild
+the host from scratch.
+
+The database is in WAL mode, so a plain copy while the bot is running can
+miss recent writes. Stop it for the moment it takes to copy:
+
+```bash
+mkdir -p ~/pariahbot-backup
+sudo systemctl stop pariahbot.service
+cp /opt/PariahBot/data/pariahbot.sqlite* ~/pariahbot-backup/
+sudo systemctl start pariahbot.service
+```
+
+The `*` copies the `-wal` and `-shm` files that sit beside it, when present.
 
 The schema migrates itself on startup — the bot adds any missing tables and
 columns when it boots, so pulling a newer version never needs a manual migration

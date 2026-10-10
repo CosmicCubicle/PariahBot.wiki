@@ -78,6 +78,17 @@ if alerts aren't configured you won't see the error.
 - `/autodelete status` confirms the channel is actually configured.
 - Time-based deletion runs on a sweep every 60 seconds, so expiry isn't instant.
 
+## The admin dashboard won't load or sign in
+
+See the troubleshooting table on [[Admin-Dashboard]]. The usual causes:
+- the SSH tunnel isn't open
+- the redirect URL isn't registered exactly (port included)
+- the client secret was reset
+- you're signed in to Discord with an account that doesn't own the bot
+
+The startup log (`journalctl -u pariahbot.service`) says whether the
+dashboard is listening, and if not, why.
+
 ## RSS feed items don't post
 
 1. **Nothing yet?** Only items published **after** the feed was added are posted. Run `/rss test` to check the channel works.

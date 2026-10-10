@@ -16,6 +16,10 @@ TWITCH_CLIENT_SECRET=
 YOUTUBE_API_KEY=
 INSTAGRAM_ACCESS_TOKEN=
 INSTAGRAM_BUSINESS_ACCOUNT_ID=
+DASHBOARD_PORT=
+DISCORD_CLIENT_SECRET=
+DASHBOARD_HOST=
+DASHBOARD_PUBLIC_URL=
 ```
 
 Keep this file private — it holds the bot token. It is gitignored, and should be
@@ -37,6 +41,10 @@ chmod 600 /opt/PariahBot/hom.env
 | `LOG_CHANNEL_ERROR_ID` | No | Send only failed commands here. Overrides `LOG_CHANNEL_ID` for failures. |
 | `TWITCH_CLIENT_ID` | No | Twitch app Client ID. With `TWITCH_CLIENT_SECRET`, turns on Twitch live alerts. See [[Streamer-Alerts]]. |
 | `TWITCH_CLIENT_SECRET` | No | Twitch app Client Secret. The app must be registered as **Confidential**. Treat it like the bot token. |
+| `DASHBOARD_PORT` | No | Turns on the [[Admin-Dashboard]] on this port, on 127.0.0.1. Empty: off. |
+| `DISCORD_CLIENT_SECRET` | With the dashboard | The application's OAuth2 Client Secret, for signing in to the dashboard with Discord. Treat it like the bot token. |
+| `DASHBOARD_HOST` | No | The address the dashboard listens on. Default `127.0.0.1` (this machine only). |
+| `DASHBOARD_PUBLIC_URL` | No | The address you open the dashboard at, if it isn't `http://localhost:<port>`. Its `/auth/callback` must be registered as an OAuth2 redirect. |
 | `YOUTUBE_API_KEY` | No | YouTube Data API v3 key. Turns on YouTube live and upload alerts. Restrict it to that one API. See [[Streamer-Alerts]]. |
 | `INSTAGRAM_ACCESS_TOKEN` | No | A Meta **System User** token that never expires. With `INSTAGRAM_BUSINESS_ACCOUNT_ID`, turns on Instagram post alerts. Treat it like the bot token. See [[Instagram-Alerts]]. |
 | `INSTAGRAM_BUSINESS_ACCOUNT_ID` | No | The Instagram user ID of the host's own Business/Creator account (its Page's `instagram_business_account`, not the Page ID). See [[Instagram-Alerts]]. |

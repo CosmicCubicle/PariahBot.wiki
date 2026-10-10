@@ -17,6 +17,7 @@ one server's configuration never affects another's.
 | **[[Host-Installation]]** | Running the bot on a Linux host with `systemd`, plus the optional auto-update job. |
 | **[[Permissions]]** | Every permission and intent the bot needs, which feature uses it, and who can run each command. |
 | **[[Configuration]]** | The `hom.env` file — every environment variable and what it does. |
+| **[[Admin-Dashboard]]** | The optional web page where the bot's owner sees its status and changes settings for every server. |
 | **[[Server-Configuration]]** | Setting the bot up inside a Discord server, in the order that actually works. |
 | **[[Commands]]** | Every command and subcommand. |
 | **[[Troubleshooting]]** | Why a command is missing, a role won't apply, or a feature silently does nothing. |

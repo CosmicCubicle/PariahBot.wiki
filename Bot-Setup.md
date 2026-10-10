@@ -31,9 +31,9 @@ nothing to toggle in the Developer Portal and no verification to apply for:
 
 There are two sets:
 
-- **Recommended (33 permissions).** This is the standard set for running
+- **Recommended (34 permissions).** This is the standard set for running
   PariahBot. Use it unless you have a reason not to.
-- **Required (10 permissions).** These are the ones PariahBot's code actually
+- **Required (11 permissions).** These are the ones PariahBot's code actually
   uses. Use this set alone if you want the bot to hold nothing else.
 
 The invite links for both are in [step 3](#3-invite-the-bot).
@@ -54,11 +54,12 @@ working.
 | Move Members | Moving members into their temp voice channel; `/vc kick` |
 | Connect | `/vc lock` and `/vc unlock` — the bot grants itself `Connect` before denying it to `@everyone`, and Discord only lets it set a permission bit it already holds |
 | Manage Messages | `/autodelete` deleting other people's messages |
+| Manage Server | `/bannedwords` — creating and updating the server's Discord AutoMod rules |
 | Ban Members | The `/security` honeypot — required even for its default "remove", which is a softban (ban then immediate unban). Kick Members is **not** needed |
 
 ### Recommended
 
-All 10 required permissions, plus these 23. PariahBot's code doesn't use any
+All 11 required permissions, plus these 23. PariahBot's code doesn't use any
 of the 23 today, so removing one won't break a feature.
 
 | Area | Also granted |
@@ -74,8 +75,9 @@ of the 23 today, so removing one won't break a feature.
 
 **Deliberately left out:** Use External Stickers, Request to Speak, Use
 Soundboard, Use External Sounds, Use External Apps, and everything that would
-give the bot control of the server itself (Administrator, Manage Server, Manage
-Webhooks, Manage Expressions, Manage Events).
+give the bot control of the server itself (Administrator, Manage Webhooks,
+Manage Expressions, Manage Events). Manage Server is the one exception, and
+only because Discord requires it for AutoMod rules (`/bannedwords`).
 
 ## 3. Invite the bot
 
@@ -84,17 +86,17 @@ Build the invite URL with the **Application ID** you copied in step 1.
 **Recommended:**
 
 ```
-https://discord.com/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissions=7672240169807063&scope=bot%20applications.commands
+https://discord.com/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissions=7672240169807095&scope=bot%20applications.commands
 ```
 
 **Required only:**
 
 ```
-https://discord.com/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissions=286354452&scope=bot%20applications.commands
+https://discord.com/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissions=286354484&scope=bot%20applications.commands
 ```
 
 The `permissions` number encodes exactly the set described in
-[step 2](#2-permissions): `7672240169807063` for recommended, `286354452`
+[step 2](#2-permissions): `7672240169807095` for recommended, `286354484`
 for required only. Scopes are `bot` (join the server) and
 `applications.commands` (register slash commands). **Both are required**;
 without the second one the bot joins but its commands never appear.

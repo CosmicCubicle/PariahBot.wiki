@@ -78,6 +78,15 @@ if alerts aren't configured you won't see the error.
 - `/autodelete status` confirms the channel is actually configured.
 - Time-based deletion runs on a sweep every 60 seconds, so expiry isn't instant.
 
+## Banned words aren't blocked, or blocks aren't reported
+
+1. **"I need the Manage Server permission."** Add **Manage Server** to the bot's **PariahBot** role in *Server Settings → Roles*. Bots invited before banned words existed don't have it.
+2. **It's off.** `/bannedwords status` shows *Off*. Run `/bannedwords enable`.
+3. **The sender is exempt.** Discord never blocks members with Administrator or Manage Server, so test with a regular account. Also check *Server Settings → AutoMod* for exempt roles or channels on the **PariahBot: banned words** rules.
+4. **The word didn't match.** Matching is whole-word: `cat` doesn't block "category". Use `cat*` or `*cat*`.
+5. **"The maximum number of rules was reached."** The server already has six AutoMod keyword rules. Delete one you don't need in *Server Settings → AutoMod*, then `/bannedwords enable` again.
+6. **Blocked, but not reported.** Blocks go to the admin alerts. Check `/alerts status`. A message blocked by an AutoMod rule the bot didn't create is never reported by the bot.
+
 ## Stream or upload alerts don't post
 
 Work through these in order:

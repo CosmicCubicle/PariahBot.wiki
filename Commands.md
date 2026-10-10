@@ -78,6 +78,21 @@ create one, or `clear: true`.
 | `honeypot disable` | Stop using the honeypot |
 | `status` | Both features' current state |
 
+### `/bannedwords` — banned words
+
+Blocks messages through Discord AutoMod, and reports each block through the
+admin alerts. Needs the bot to have **Manage Server**. Full details are on
+[[Banned-Words]].
+
+| Subcommand | Effect |
+| --- | --- |
+| `enable` | Start blocking. Needs at least one list or custom word |
+| `disable` | Stop blocking. The lists and words are kept |
+| `list add <list>` / `list remove <list>` | Turn a ready-made list on or off: Profanity, Sexual content, Slurs, Scams, Harassment, Drugs |
+| `word add <words>` | Ban words or phrases, comma-separated. `*` is a wildcard |
+| `word remove <word>` | Unban one custom word (pick from the suggestions) |
+| `status` | On or off, the lists, the custom words (spoilered), and where blocks are reported |
+
 ### `/autodelete` — rolling message deletion
 
 | Subcommand | Effect |

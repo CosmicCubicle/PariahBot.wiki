@@ -160,7 +160,21 @@ Needs the Instagram token in the host's `hom.env` first. See
 - Only public **Business or Creator** accounts can be followed.
 - Only posts **after** an account is added are shared.
 
-## 9. Everything else
+## 9. Banned words
+
+Needs the bot to have **Manage Server**. See [[Banned-Words]].
+
+```
+/bannedwords list add list:Profanity
+/bannedwords word add words:badword, bad phrase
+/bannedwords enable
+```
+
+- Discord AutoMod blocks matching messages before anyone sees them.
+- Each block is reported through the admin alerts from step 6.
+- Exempt channels or roles in *Server Settings → AutoMod*, on the **PariahBot: banned words** rules.
+
+## 10. Everything else
 
 `/giveaway` and `/level` need no setup:
 
@@ -177,5 +191,6 @@ Needs the Instagram token in the host's `hom.env` first. See
 /alerts status        # where alerts are going
 /streamers list       # alert channel, platforms switched on, and every streamer
 /instagram list       # Instagram channel, host setup, and every followed account
+/bannedwords status   # banned words on/off, lists, custom words, where blocks go
 /alerts test          # actually send one
 ```

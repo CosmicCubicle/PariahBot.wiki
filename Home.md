@@ -2,7 +2,7 @@
 
 PariahBot is a self-hosted Discord bot that replaces a stack of single-purpose
 bots with one: temporary voice channels, self-service role menus, message
-auto-deletion, anti-spam (captcha + honeypot), giveaways, activity levels,
+auto-deletion, anti-spam (captcha + honeypot), banned words, giveaways, activity levels,
 Twitch and YouTube stream and upload alerts, Instagram post alerts, and admin
 alerting.
 
@@ -17,6 +17,7 @@ one server's configuration never affects another's.
 | **[[Host-Installation]]** | Running the bot on a Linux host with `systemd`, plus the optional auto-update job. |
 | **[[Configuration]]** | The `hom.env` file — every environment variable and what it does. |
 | **[[Server-Configuration]]** | Setting the bot up inside a Discord server, in the order that actually works. |
+| **[[Banned-Words]]** | Blocking banned words with Discord AutoMod: the lists, custom words, exemptions and reporting. |
 | **[[Streamer-Alerts]]** | Twitch and YouTube alerts: API credentials, server setup, what gets announced, and quota limits. |
 | **[[Instagram-Alerts]]** | Instagram post alerts: the Meta app and System User token, server setup, and what gets posted. |
 | **[[Commands]]** | Every command and subcommand. |

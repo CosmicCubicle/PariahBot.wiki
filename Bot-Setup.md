@@ -14,70 +14,26 @@ Both values go in `hom.env` — see [[Configuration]].
 
 ### Gateway intents
 
-PariahBot needs three intents, **none of which are privileged**, so there is
-nothing to toggle in the Developer Portal and no verification to apply for:
-
-| Intent | Needed for |
-| --- | --- |
-| Guilds | Everything |
-| Guild Voice States | Temporary voice channels |
-| Guild Messages | Message auto-deletion, honeypot, activity XP |
-
-> The member verification captcha deliberately works from a button in a
-> screening channel rather than listening for join events, specifically so the
-> bot does **not** need the privileged Guild Members intent.
+PariahBot uses four gateway intents, **none of them privileged**, so there's
+nothing to switch on here and no verification to apply for. See
+[[Permissions]] for what each one is for.
 
 ## 2. Permissions
 
 There are two sets:
 
-- **Recommended (34 permissions).** This is the standard set for running
-  PariahBot. Use it unless you have a reason not to.
-- **Required (11 permissions).** These are the ones PariahBot's code actually
-  uses. Use this set alone if you want the bot to hold nothing else.
+- **Recommended (34 permissions).** The standard set for running PariahBot.
+  Use it unless you have a reason not to.
+- **Required (11 permissions).** Only the ones PariahBot's code actually uses.
 
-The invite links for both are in [step 3](#3-invite-the-bot).
+**[[Permissions]]** lists every permission, the feature that needs it, and
+what's deliberately left out. The invite links for both sets are in
+[step 3](#3-invite-the-bot).
 
-### Required
-
-Omitting one of these only breaks the features beside it; the rest keep
-working.
-
-| Permission | Needed for |
-| --- | --- |
-| View Channels | Everything |
-| Send Messages | Command replies, role menus, alerts, verification and honeypot messages |
-| Embed Links | Embeds, which nearly every command replies with |
-| Read Message History | `/autodelete` reading channel backlog and pins; re-finding messages the bot posted earlier |
-| Manage Channels | Creating/deleting channels and categories (`/voice`, temp channels, `/alerts` default channel, `/security` channels); `/vc name` and `/vc limit` |
-| Manage Roles | Channel permission overwrites, creating roles via `/setup`, granting roles for role menus and the captcha |
-| Move Members | Moving members into their temp voice channel; `/vc kick` |
-| Connect | `/vc lock` and `/vc unlock` — the bot grants itself `Connect` before denying it to `@everyone`, and Discord only lets it set a permission bit it already holds |
-| Manage Messages | `/autodelete` deleting other people's messages |
-| Manage Server | `/bannedwords` — creating and updating the server's Discord AutoMod rules |
-| Ban Members | The `/security` honeypot — required even for its default "remove", which is a softban (ban then immediate unban). Kick Members is **not** needed |
-
-### Recommended
-
-All 11 required permissions, plus these 23. PariahBot's code doesn't use any
-of the 23 today, so removing one won't break a feature.
-
-| Area | Also granted |
-| --- | --- |
-| General | View Audit Log, Create Invite, Change Nickname, Manage Nicknames |
-| Moderation | Kick Members, Timeout Members |
-| Text | Mention @everyone, @here and All Roles¹, Attach Files, Add Reactions, Pin Messages, Bypass Slowmode, Send Voice Messages, Create Polls, Send Messages in Threads, Create Public Threads, Create Private Threads, Manage Threads and Posts |
-| Voice | Speak, Mute Members, Deafen Members, Set Voice Channel Status |
-| Apps | Use Application Commands, Use Activities |
-
-¹ This is the one extra that matters to a feature: `/streamers` and
-`/instagram` need it to ping a role that isn't set to *Allow anyone to @mention this role*.
-
-**Deliberately left out:** Use External Stickers, Request to Speak, Use
-Soundboard, Use External Sounds, Use External Apps, and everything that would
-give the bot control of the server itself (Administrator, Manage Webhooks,
-Manage Expressions, Manage Events). Manage Server is the one exception, and
-only because Discord requires it for AutoMod rules (`/bannedwords`).
+> **Upgrading an existing bot?** Its role only has what its original invite
+> asked for. `/bannedwords` needs **Manage Server**, which older invites
+> didn't include. Add it to the **PariahBot** role in *Server Settings →
+> Roles*, or re-invite with the new link.
 
 ## 3. Invite the bot
 

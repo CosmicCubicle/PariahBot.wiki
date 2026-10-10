@@ -28,8 +28,13 @@ The bot uses **at most two** of your server's AutoMod rules, both named
 
 ### Permission: Manage Server
 
-AutoMod rules can only be managed with **Manage Server**. It's in both the
-Required and Recommended permission sets on [[Bot-Setup]]. If your bot was
+| What | Why |
+| --- | --- |
+| **Manage Server** permission | Discord only lets bots with it create or change AutoMod rules |
+| **Auto Moderation Execution** intent | How the bot hears about each block to report it. Not privileged, and set in code, so there's nothing to switch on |
+| Administrator or a mod role (for you) | Every `/bannedwords` subcommand is admin-only |
+
+Manage Server is in both permission sets on [[Permissions]]. If your bot was
 invited before this feature, add **Manage Server** to its **PariahBot** role
 in *Server Settings → Roles*. `/bannedwords` checks for it and tells you if
 it's missing.
@@ -84,6 +89,12 @@ updates the AutoMod rules straight away.
 | **Scams** | Free Nitro, gift and crypto scams, look-alike Discord/Steam links | PariahBot |
 | **Harassment** | Telling people to harm themselves, direct threats | PariahBot |
 | **Drugs** | Hard drugs, buying and selling drugs | PariahBot |
+
+**How the lists combine:**
+- **Discord's lists** go into one AutoMod rule, which Discord matches with its own lists.
+- **PariahBot's lists and your custom words** are merged into the other rule. A word in more than one list is only counted once.
+- **Changes apply straight away.** Adding or removing a list, or a word, updates the rules immediately while the feature is on.
+- **Reports name the list.** Each block report says which list the matched word came from. For Discord's lists, it names the lists you have on, since Discord doesn't say which one matched.
 
 Discord doesn't publish the contents of its three lists, and keeps them up to
 date itself. PariahBot's own lists are short on purpose: every entry blocks

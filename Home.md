@@ -15,6 +15,7 @@ one server's configuration never affects another's.
 | --- | --- |
 | **[[Bot-Setup]]** | Creating the Discord application, permissions, and inviting the bot. **Start here.** |
 | **[[Host-Installation]]** | Running the bot on a Linux host with `systemd`, plus the optional auto-update job. |
+| **[[Permissions]]** | Every permission and intent the bot needs, which feature uses it, and who can run each command. |
 | **[[Configuration]]** | The `hom.env` file — every environment variable and what it does. |
 | **[[Server-Configuration]]** | Setting the bot up inside a Discord server, in the order that actually works. |
 | **[[Banned-Words]]** | Blocking banned words with Discord AutoMod: the lists, custom words, exemptions and reporting. |

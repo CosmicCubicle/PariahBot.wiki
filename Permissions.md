@@ -1,0 +1,145 @@
+# Permissions
+
+Everything PariahBot needs to be allowed to do, and which feature needs it.
+It covers the bot's gateway intents, its server permissions, where its role has
+to sit, and who in your server can use each command.
+
+The invite links that grant these are on [[Bot-Setup]] (step 3).
+
+---
+
+## Gateway intents
+
+These are set in the bot's code, not in your server. **None are privileged**,
+so there's nothing to switch on in the Developer Portal and no verification to
+apply for.
+
+| Intent | Needed for |
+| --- | --- |
+| Guilds | Everything |
+| Guild Voice States | Temporary voice channels |
+| Guild Messages | Message auto-deletion, honeypot, activity XP |
+| Auto Moderation Execution | Banned words: hearing about each message AutoMod blocks, so it can be reported |
+
+Two features are built around avoiding privileged intents:
+
+- **The captcha** works from a button in a screening channel, rather than listening for members joining. That would need *Guild Members*.
+- **Banned words** use Discord AutoMod, rather than reading messages. That would need *Message Content*. See [[Banned-Words]].
+
+---
+
+## Bot permissions
+
+There are two sets, each with an invite link on [[Bot-Setup]]:
+
+- **Required (11 permissions):** the ones PariahBot's code actually uses.
+- **Recommended (34 permissions):** the required 11, plus 23 commonly granted extras. This is the standard invite.
+
+### Required: each permission and what it's for
+
+Leaving one out only breaks the features that use it. Everything else keeps
+working.
+
+| Permission | Used by | What for |
+| --- | --- | --- |
+| View Channels | Everything | Seeing the channels it works in |
+| Send Messages | Everything | Command replies, role menus, alerts, verification, honeypot, level-ups, giveaways, stream and Instagram alerts |
+| Embed Links | Most commands | Embeds, which nearly every reply and alert uses |
+| Read Message History | `/autodelete`, giveaways, role menus, captcha | Reading channel backlog and pins (`/autodelete`); finding messages the bot posted earlier, to edit or replace them |
+| Manage Channels | `/voice`, temp channels, `/vc`, `/alerts`, `/security` | Creating and deleting channels and categories: hubs, temp channels, the default alert channel, the screening and honeypot channels. `/vc name` and `/vc limit` |
+| Manage Roles | `/setup`, role menus, captcha, `/vc`, `/roles`, `/security` | Creating roles (`/setup`), granting roles (role menus, captcha), and channel permission overwrites (`/vc lock`, `/roles apply-channel-defaults`, the screening and honeypot channels) |
+| Move Members | Temp channels, `/vc kick` | Moving members into their new temp channel, and out of it |
+| Connect | `/vc lock`, `/vc unlock` | Discord only lets a bot set a permission it holds itself. The bot grants itself Connect before denying it to `@everyone` |
+| Manage Messages | `/autodelete` | Deleting other people's messages |
+| Manage Server | `/bannedwords` | Creating and updating the server's Discord AutoMod rules. Discord requires it for AutoMod |
+| Ban Members | `/security honeypot` | Removing whoever posts in the trap. Its default "remove" is a softban (ban, then unban straight away), so it needs Ban, not Kick |
+
+### Recommended: the extras
+
+The code doesn't use these, apart from footnote ¹, so removing one won't break
+a feature.
+
+| Area | Also granted |
+| --- | --- |
+| General | View Audit Log, Create Invite, Change Nickname, Manage Nicknames |
+| Moderation | Kick Members, Timeout Members |
+| Text | Mention @everyone, @here and All Roles¹, Attach Files, Add Reactions, Pin Messages, Bypass Slowmode, Send Voice Messages, Create Polls, Send Messages in Threads, Create Public Threads, Create Private Threads, Manage Threads and Posts |
+| Voice | Speak, Mute Members, Deafen Members, Set Voice Channel Status |
+| Apps | Use Application Commands, Use Activities |
+
+¹ `/streamers` and `/instagram` use it to ping a role that isn't set to *Allow
+anyone to @mention this role*. Without it, make the ping role mentionable.
+
+### Deliberately left out
+
+- **Not needed:** Use External Stickers, Request to Speak, Use Soundboard, Use External Sounds, Use External Apps.
+- **Control of the server itself:** Administrator, Manage Webhooks, Manage Expressions, Manage Events.
+
+Manage Server is the one server-level permission granted, and only because
+Discord requires it for AutoMod.
+
+---
+
+## By feature
+
+The same information the other way round: what to check when one feature
+doesn't work.
+
+| Feature | Bot permissions | Also needs |
+| --- | --- | --- |
+| Temporary voice channels (`/voice`, `/vc`) | Manage Channels, Move Members, Connect, Manage Roles | — |
+| Role menus (`/roles`) | Manage Roles, Read Message History | Bot's role above every role in a menu |
+| Captcha (`/security captcha`) | Manage Roles, Manage Channels, Read Message History | Bot's role above the member role |
+| Honeypot (`/security honeypot`) | Ban Members, Manage Channels, Manage Roles | Bot's role above anyone it should remove |
+| Banned words (`/bannedwords`) | Manage Server | An admin alert destination, to see the reports |
+| Message auto-deletion (`/autodelete`) | Manage Messages, Read Message History | — |
+| Admin alerts (`/alerts`) | Manage Channels (only for the default channel) | — |
+| Stream alerts (`/streamers`) | Send Messages, Embed Links | Mention Everyone, or a mentionable ping role |
+| Instagram alerts (`/instagram`) | Send Messages, Embed Links | Mention Everyone, or a mentionable ping role |
+| Giveaways (`/giveaway`) | Send Messages, Embed Links, Read Message History | — |
+| Activity levels (`/level`) | Send Messages | — |
+| Server roles (`/setup`) | Manage Roles (only to create roles) | — |
+
+Every feature also needs **View Channels**, **Send Messages** and **Embed
+Links** in the channels it uses.
+
+---
+
+## Role hierarchy
+
+Permissions aren't enough on their own. Discord won't let the bot grant,
+remove, or act on anyone whose highest role is **above** the bot's own. In
+*Server Settings → Roles*, drag **PariahBot** above:
+
+- the member role the captcha grants
+- every role offered through a role menu
+- anyone the honeypot should be able to remove
+
+Keep the bot's permissions on its own **PariahBot** role. See [[Bot-Setup]],
+step 4.
+
+---
+
+## Who can use each command
+
+| Who | Commands |
+| --- | --- |
+| **Everyone** | `/help`, `/ping`, `/level`, the captcha's *Start verification* button, giveaway *Enter* buttons, role menus |
+| **Temp channel owner** | `/vc` in the channel they own |
+| **Members with the streamer role** | `/streamers link`, `/streamers unlink` |
+| **Admins**: Discord's Administrator permission, **or** any mod role from `/setup mod-role add` | Everything marked *(Admin)*: `/setup`, `/voice`, `/roles`, `/security`, `/autodelete`, `/alerts`, `/bannedwords`, `/streamers add/remove/channel/disable/list`, `/instagram`, `/giveaway` |
+
+Manage Channels alone is **not** admin. It only lets a member use `/vc claim`
+to take over a temp channel.
+
+---
+
+## Keeping this page right
+
+This page has to match the code. Whenever the docs are updated for a change,
+check here as well, if the change:
+- adds or removes a permission or intent
+- moves a feature onto a different permission
+- changes who can run a command
+
+If a permission changes, also update both invite numbers on [[Bot-Setup]].

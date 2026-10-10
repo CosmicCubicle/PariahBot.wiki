@@ -34,7 +34,7 @@ Not admin-gated: it's scoped to whoever owns the channel they're connected to.
 | `claim` | Take ownership if the owner left. Mods can claim from a non-mod owner who's still present |
 | `transfer <member>` | Hand ownership to someone else in the channel |
 
-Admins can disable `kick` for owners with `/voice disable-owner-kick`.
+Admins can switch off any of these for owners, except `claim`, with `/voice owner-control`.
 
 ## Admin commands
 
@@ -59,10 +59,12 @@ Full guide: [[Temp-Voice-Channels]].
 | --- | --- |
 | `create [name] [category]` | Create a channel and register it as a join-to-create hub |
 | `add <hub> [category]` | Register an existing voice channel as a hub |
+| `edit <hub> [name_template] [default_limit] [min_limit] [max_limit] [category] [use_hub_category]` | Change a hub's temp channel name template, limits or category. Applies to new channels |
 | `remove <hub>` | Unregister a hub and delete its channel |
-| `list` | Configured hubs |
+| `list` | Configured hubs with their settings, and which owner controls are off |
 | `audit` | Find hubs whose channel was deleted, with prune/restore buttons |
-| `disable-owner-kick` / `enable-owner-kick` | Control whether owners may use `/vc kick` |
+| `owner-control <control> <allowed>` | Allow or stop an owner control: rename, limit, lock/unlock, kick or transfer |
+| `disable-owner-kick` / `enable-owner-kick` | The same switch as `owner-control` for kick, kept for compatibility |
 
 ### `/roles` — dropdown role menus
 

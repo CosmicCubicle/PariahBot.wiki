@@ -128,7 +128,7 @@ step 4.
 | Who | Commands |
 | --- | --- |
 | **Everyone** | `/help`, `/ping`, `/level`, the captcha's *Start verification* button, giveaway *Enter* buttons, role menus |
-| **Temp channel owner** | `/vc` in the channel they own |
+| **Temp channel owner** | `/vc` in the channel they own. Admins can switch off each control except `claim` with `/voice owner-control` |
 | **Members with the streamer role** | `/streamers link`, `/streamers unlink` |
 | **Admins**: Discord's Administrator permission, **or** any mod role from `/setup mod-role add` | Everything marked *(Admin)*: `/setup`, `/voice`, `/roles`, `/security`, `/autodelete`, `/alerts`, `/bannedwords`, `/streamers add/remove/channel/message/clear-message/disable/list`, `/instagram`, `/rss`, `/giveaway`, `/mod`, and the right-click **Kick member**, **Ban member** and **Timeout member** |
 

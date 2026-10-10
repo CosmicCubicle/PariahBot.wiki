@@ -27,12 +27,13 @@ It's **off by default.**
 | **Stream, Instagram & RSS** | Each feature's channel, ping role, custom message and list | All of those, and add/remove streamers, accounts and feeds |
 | **Auto-delete** | Every channel it's on in | Set or turn off |
 | **Moderation** | Automatic timeouts, appeal note, temporary bans, the latest 25 cases | Automatic timeouts, appeal note, remove a case |
-| **Giveaways, voice & more** | Active giveaways, voice hubs, verification and honeypot, level leaderboard | End a giveaway, the owner-kick setting, disable verification or the honeypot |
+| **Voice** | Live temp channels (owner, members, limit, locked), owner controls, every hub and its settings, hubs whose channel was deleted | Close or transfer a live channel, switch owner controls, edit/remove/restore hubs, add an existing channel as a hub, create a new hub |
+| **Giveaways & more** | Active giveaways, verification and honeypot, level leaderboard | End a giveaway, disable verification or the honeypot |
 
-**Stays in Discord:** anything that creates channels or posts a setup
-message (`/security … setup`, role menus, `/voice create`), and actions
-against members (`/mod`). Those need a moderator's judgement, and Discord's
-own permission checks.
+**Stays in Discord:** setup messages (`/security … setup`, role menus) and
+actions against members (`/mod`). Those need a moderator's judgement, and
+Discord's own permission checks. Voice is the one area the dashboard
+creates and deletes channels in: hubs, and closing temp channels.
 
 Every change made in the dashboard is written to the command audit log, as
 `dashboard <action>` by you. See [[Admin-Alerts]].

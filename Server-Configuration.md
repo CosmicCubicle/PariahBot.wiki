@@ -50,6 +50,17 @@ manually, `/voice audit` finds the orphan and offers to prune or recreate it.
 
 To use an existing voice channel as a hub instead: `/voice add hub:#channel`.
 
+Optional, per hub and per server:
+
+```
+/voice edit hub:<pick> name_template:🎮 {owner}'s squad default_limit:4 min_limit:2 max_limit:10
+/voice owner-control control:Kick allowed:False
+```
+
+- **`/voice edit`** sets what temp channels are called, the limit they start at, the range owners can choose, and their category.
+- **`/voice owner-control`** switches off any owner control except `claim`.
+- **The [[Admin-Dashboard]]'s Voice tab** does all of this, and also lists live temp channels so you can close or transfer them.
+
 ## 3. Self-service role menus
 
 Full guide: [[Role-Menus]].

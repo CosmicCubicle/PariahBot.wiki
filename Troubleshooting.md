@@ -108,6 +108,15 @@ The reply always says which check failed:
 The right-click **Kick member**, **Ban member** and **Timeout member** actions
 missing? Refresh Discord with **Ctrl+R**. See [[Moderation]].
 
+## Temporary voice channels misbehave
+
+1. **Joining a hub does nothing.** The bot needs **Manage Channels** and **Move Members**, and to be able to see the hub's category.
+2. **`/vc` says "Run this in #channel's own chat".** Run it from the text box inside your voice channel.
+3. **`/vc` says admins turned that control off.** See `/voice list`, and `/voice owner-control` to turn it back on.
+4. **A new channel ignores a hub change.** Hub settings apply to channels created afterwards.
+
+The full table is on [[Temp-Voice-Channels]].
+
 ## Banned words aren't blocked, or blocks aren't reported
 
 1. **"I need the Manage Server permission."** Add **Manage Server** to the bot's **PariahBot** role in *Server Settings → Roles*. Bots invited before banned words existed don't have it.

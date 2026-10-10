@@ -146,7 +146,10 @@ Channels** in that server. `/voice audit` shows the same options at any time.
 | *"Run this in #channel's own chat"* | Open the voice channel's chat and run `/vc` there |
 | *"You need to be connected to a temporary voice channel"* | Join your temp channel first |
 | *"Only the channel owner can do that"* | Ask the owner, or `/vc claim` if they've left |
-| *"This channel's hub only allows a limit between…"* | Pick a limit inside that range |
+| *"This channel's hub only allows a limit between…"* | Pick a limit inside that range. Admins set it with `/voice edit` |
+| *"Server admins have turned off /vc … for channel owners"* | An admin switched that control off with `/voice owner-control`. Ask them, or use the dashboard's Voice tab |
+| `/voice edit`: *"The default limit … has to be between the minimum … and maximum"* | Change the default or the range so the default fits. 0 (no limit) needs a minimum of 0 |
+| A new temp channel didn't use the new name or limit | Hub settings apply to channels created after the change. Leave and rejoin the hub |
 | Joining a hub does nothing | The bot needs **Manage Channels** and **Move Members**, and to be able to see the hub's category |
 | An empty channel wasn't deleted | It's retried at the next restart, or the next time someone uses that hub |
 

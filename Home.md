@@ -30,7 +30,7 @@ and what to check when it doesn't work.
 | Feature | Command | What it does |
 | --- | --- | --- |
 | **[[Server-Roles]]** | `/setup` | The mod, member and streamer roles the other features depend on. **Set these first.** |
-| **[[Temp-Voice-Channels]]** | `/voice`, `/vc` | Join-to-create voice channels that owners manage themselves and that delete themselves when empty |
+| **[[Temp-Voice-Channels]]** | `/voice`, `/vc` | Join-to-create voice channels, with per-hub names and limits, that owners manage themselves (within controls admins set) and that delete themselves when empty |
 | **[[Role-Menus]]** | `/roles` | Menus where members pick their own roles |
 | **[[Verification]]** | `/security captcha` | New members pass a quick check to get the member role, optionally hiding the server until they do |
 | **[[Honeypot]]** | `/security honeypot` | A trap channel that removes spam bots who post in it |

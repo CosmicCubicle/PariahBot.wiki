@@ -95,6 +95,23 @@ The ping arrives without notifying anyone? The ping role isn't mentionable.
 Enable *Allow anyone to @mention this role*, or give the bot **Mention
 Everyone**.
 
+## Instagram posts don't appear
+
+Work through these in order:
+
+1. **"Instagram isn't set up on this bot's host yet."** `INSTAGRAM_ACCESS_TOKEN` or `INSTAGRAM_BUSINESS_ACCOUNT_ID` is missing from `hom.env`, **or the bot hasn't been restarted since**. Restart it, and check the startup log no longer says `Instagram alerts are disabled`.
+2. **No channel.** `/instagram list` shows *Channel: Not set*. Run `/instagram channel`.
+3. **It was posted before the account was added**, or more than 7 days ago. Only newer posts are shared.
+4. **It's slow, not broken.** The bot checks every 10 minutes.
+5. **It's a story.** Stories aren't available through the API.
+6. **The log says `Instagram says the access token is missing a permission`.** The token or the System User is missing something. Check the five permissions and the assigned Page and Instagram account, then generate a new token. See *Check the token works* on [[Instagram-Alerts]].
+7. **The log says `Instagram refused the access token`.** It was revoked, for example from the System User or by removing the app. Generate a new one.
+8. **The log says `@name now belongs to a different account`.** The account renamed and someone else took the name. `/instagram remove` it, then `/instagram add` its new username.
+
+`/instagram add` says it **couldn't read** an account? Check the spelling. If
+it's right, the account is personal, private or age-gated. Only public Business
+or Creator accounts can be followed.
+
 ## The bot isn't picking up new code
 
 If the auto-update job is installed, it only acts when the **tracked branch**

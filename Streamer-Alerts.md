@@ -11,6 +11,9 @@ platforms:
 | **Self-linked** | The member, with `/streamers link` | **Yes**, checked on every alert. Remove the role and their alerts stop straight away. | Yes, the member who linked it |
 | **Admin-added** | An admin, with `/streamers add` | No. The admin adding it is the permission. | No. It can be a channel whose owner isn't in the server. |
 
+Instagram posts are a separate feature with their own channel. See
+[[Instagram-Alerts]].
+
 Setup has two halves: **credentials on the bot's host** (once per bot), then
 **configuration in each Discord server** (once per server).
 

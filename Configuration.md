@@ -14,6 +14,8 @@ LOG_CHANNEL_ERROR_ID=
 TWITCH_CLIENT_ID=
 TWITCH_CLIENT_SECRET=
 YOUTUBE_API_KEY=
+INSTAGRAM_ACCESS_TOKEN=
+INSTAGRAM_BUSINESS_ACCOUNT_ID=
 ```
 
 Keep this file private — it holds the bot token. It is gitignored, and should be
@@ -36,6 +38,8 @@ chmod 600 /opt/PariahBot/hom.env
 | `TWITCH_CLIENT_ID` | No | Twitch app Client ID. With `TWITCH_CLIENT_SECRET`, turns on Twitch live alerts. See [[Streamer-Alerts]]. |
 | `TWITCH_CLIENT_SECRET` | No | Twitch app Client Secret. The app must be registered as **Confidential**. Treat it like the bot token. |
 | `YOUTUBE_API_KEY` | No | YouTube Data API v3 key. Turns on YouTube live and upload alerts. Restrict it to that one API. See [[Streamer-Alerts]]. |
+| `INSTAGRAM_ACCESS_TOKEN` | No | A Meta **System User** token that never expires. With `INSTAGRAM_BUSINESS_ACCOUNT_ID`, turns on Instagram post alerts. Treat it like the bot token. See [[Instagram-Alerts]]. |
+| `INSTAGRAM_BUSINESS_ACCOUNT_ID` | No | The Instagram user ID of the host's own Business/Creator account (its Page's `instagram_business_account`, not the Page ID). See [[Instagram-Alerts]]. |
 
 The bot reads `hom.env` **only at startup**, so restart the service after
 changing anything here.
@@ -75,7 +79,7 @@ Then blank `GUILD_ID` and run `npm run deploy`.
 
 Almost everything else. Alert destinations, voice hubs, role menus, auto-delete
 rules, mod/member/streamer roles, captcha, honeypot, giveaways, the streamer
-list and where its alerts post — all of it is set
+list and where its alerts post, the followed Instagram accounts and their channel — all of it is set
 **per server, through slash commands**, and stored in the database rather than in
 environment variables. See [[Server Configuration|Server-Configuration]].
 

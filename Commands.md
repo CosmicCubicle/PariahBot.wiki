@@ -118,6 +118,21 @@ Full setup, including the API credentials the host needs, is on
 `account` is a Twitch username, or a YouTube `@handle`, channel link or `UC…`
 channel ID.
 
+### `/instagram` — Instagram post alerts
+
+Full setup, including the Meta app and token the host needs, is on
+[[Instagram-Alerts]]. All subcommands are admin-only.
+
+| Subcommand | Effect |
+| --- | --- |
+| `add <account>` | Follow an account. Must be a public Business or Creator account. Only posts from now on are shared |
+| `remove <account>` | Stop following one (pick from the suggestions, or type the username) |
+| `channel <channel> [ping_role]` | The dedicated channel posts go to, and an optional role to ping. Checks the bot can post there |
+| `disable` | Stop posting in this server. The list is kept |
+| `list` | Settings, whether Instagram is set up on the host, and every followed account |
+
+`account` is a username, `@username` or `instagram.com/<username>` link.
+
 ### `/giveaway`
 
 | Subcommand | Effect |

@@ -146,7 +146,21 @@ Needs Twitch and/or YouTube credentials in the host's `hom.env` first. See
 - Twitch announces going live. YouTube announces going live **and** new uploads.
 - Only uploads and streams **after** a channel is added are announced.
 
-## 8. Everything else
+## 8. Instagram alerts
+
+Needs the Instagram token in the host's `hom.env` first. See
+[[Instagram-Alerts]].
+
+```
+/instagram channel channel:#instagram ping_role:@Insta-Notify
+/instagram add account:some_account
+```
+
+- Posts go to their own channel, separate from streamer alerts.
+- Only public **Business or Creator** accounts can be followed.
+- Only posts **after** an account is added are shared.
+
+## 9. Everything else
 
 `/giveaway` and `/level` need no setup:
 
@@ -162,5 +176,6 @@ Needs Twitch and/or YouTube credentials in the host's `hom.env` first. See
 /roles list           # configured role menus
 /alerts status        # where alerts are going
 /streamers list       # alert channel, platforms switched on, and every streamer
+/instagram list       # Instagram channel, host setup, and every followed account
 /alerts test          # actually send one
 ```

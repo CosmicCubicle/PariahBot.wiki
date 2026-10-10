@@ -69,8 +69,8 @@ of the 23 today, so removing one won't break a feature.
 | Voice | Speak, Mute Members, Deafen Members, Set Voice Channel Status |
 | Apps | Use Application Commands, Use Activities |
 
-¹ This is the one extra that matters to a feature: `/streamers` needs it to
-ping a role that isn't set to *Allow anyone to @mention this role*.
+¹ This is the one extra that matters to a feature: `/streamers` and
+`/instagram` need it to ping a role that isn't set to *Allow anyone to @mention this role*.
 
 **Deliberately left out:** Use External Stickers, Request to Speak, Use
 Soundboard, Use External Sounds, Use External Apps, and everything that would

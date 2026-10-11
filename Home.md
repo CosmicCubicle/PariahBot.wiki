@@ -30,6 +30,7 @@ and what to check when it doesn't work.
 | Feature | Command | What it does |
 | --- | --- | --- |
 | **[[Server-Roles]]** | `/setup` | The mod, member and streamer roles the other features depend on. **Set these first.** |
+| **[[Feature-Switches]]** | `/setup feature` | Switch whole feature sets off for your server, and back on. |
 | **[[Temp-Voice-Channels]]** | `/voice`, `/vc` | Join-to-create voice channels, with per-hub names and limits, that owners manage themselves (within controls admins set) and that delete themselves when empty |
 | **[[Role-Menus]]** | `/roles` | Menus where members pick their own roles |
 | **[[Verification]]** | `/security captcha` | New members pass a quick check to get the member role, optionally hiding the server until they do |

@@ -54,6 +54,7 @@ Full guide: [[Server-Roles]].
 | `admin-role add` / `remove` / `list` / `clear` | Manage the roles that count as admins. Any number allowed |
 | `mod-role add` / `remove` / `list` / `clear` | Manage the roles that count as mods. Any number allowed |
 | `streamer-role` | Set/create/clear. Members holding it can self-link a channel with `/streamers link` |
+| `feature list` / `enable` / `disable` | Switch whole feature sets on or off for this server. See [[Feature-Switches]] |
 
 Each takes either `role:` (an existing role), or `name:` + optional `color:` to
 create one, or `clear: true`.

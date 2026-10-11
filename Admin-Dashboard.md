@@ -24,6 +24,7 @@ It's **off by default.**
 | Tab | Shows | Lets you change |
 | --- | --- | --- |
 | **General** | Missing bot permissions, alert channel and DM recipients, member/streamer roles, admin and mod roles | All of those |
+| **Features** | Every switchable feature set, whether it is on, and which commands it covers | Switch any feature set on or off. See [[Feature-Switches]] |
 | **Banned words** | On/off, lists, custom words | Turn on/off, pick lists, add/remove words. AutoMod updates straight away |
 | **Stream, Instagram & RSS** | Each feature's channel, ping role, custom message and list | All of those, and add/remove streamers, accounts and feeds |
 | **Auto-delete** | Every channel it's on in | Set or turn off |
@@ -40,6 +41,17 @@ Every change made in the dashboard is written to the command audit log, as
 `dashboard <action>` by you. See [[Admin-Alerts]].
 
 ---
+
+### Switched-off features hide their tabs
+
+A feature set switched off for a server (see [[Feature-Switches]]) has its tab
+removed for that server, so the dashboard only offers what is actually
+running. Where one tab covers several features — **Stream, Instagram & RSS**,
+and **Giveaways & more** — the tab stays while any one of them is on, and only
+the switched-off parts are left out.
+
+**General** and **Features** are always there. Features in particular has to
+be, since it is the only page that can switch something back on.
 
 ## Turn it on
 

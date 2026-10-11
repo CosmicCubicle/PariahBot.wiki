@@ -10,7 +10,14 @@ on restores what was there.
 /setup feature enable  feature:Giveaways
 ```
 
-It is also on the [[Admin-Dashboard]], as a switch per feature.
+The [[Admin-Dashboard]] has a **Features** page for the same thing, with a
+switch per feature.
+
+**A switched-off feature also loses its dashboard tab**, so the dashboard only
+offers what is running. Where one tab covers several features (Stream,
+Instagram & RSS, and Giveaways & more) the tab stays while any one of them is
+on, and only the switched-off parts are left out. The Features page itself is
+always there — it is the only way back.
 
 ---
 

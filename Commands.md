@@ -163,6 +163,18 @@ Full guide: [[Admin-Alerts]].
 | `test` | Send a test alert to everything currently configured |
 | `status` | Current destinations |
 
+### `/logging` — the server log (Admin)
+
+Full guide: [[Server-Log]]. `section` is one of **Kicks and bans**, **Joins and
+leaves**, **Messages** or **Server changes**.
+
+| Subcommand | Effect |
+| --- | --- |
+| `set <section> <channel>` | Post that section in this channel, and switch it on |
+| `enable <section>` | Switch a section back on, in the channel it had |
+| `disable <section>` | Switch a section off. Its channel is kept |
+| `status` | Every section, its channel, and anything stopping it |
+
 ### `/streamers` — Twitch and YouTube alerts
 
 Full setup, including the API credentials the host needs, is on

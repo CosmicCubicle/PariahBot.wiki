@@ -215,6 +215,7 @@ sudo docker logs pariahbot 2>&1 | tail -50     # container install
 Common causes:
 
 - **`An invalid token was provided`** — `DISCORD_TOKEN` is wrong, or was reset in the Developer Portal.
+- **`Discord refused to connect: the bot asked for a privileged intent`** — switch on **Server Members Intent** in the Developer Portal (your application → Bot → Privileged Gateway Intents), and **Message Content Intent** too if `SERVER_LOG_MESSAGE_CONTENT` is on. Then restart. Every install needs Server Members since the [[Server-Log]] arrived; see [[Bot-Setup]].
 - **`NODE_MODULE_VERSION` mismatch on `better-sqlite3`** — native module built against a different Node version. Re-run `npm ci --omit=dev` under Node 24. Note the sync job uses the bot user's `nvm`, so running it as root can produce this.
 - **A `SqliteError` on startup** — the schema migrates itself on boot, so this usually means a hand-edited database. The DB is a single file at `data/pariahbot.sqlite`.
 

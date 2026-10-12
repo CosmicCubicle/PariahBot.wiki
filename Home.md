@@ -42,6 +42,7 @@ and what to check when it doesn't work.
 | **[[Banned-Words]]** | `/bannedwords` | Blocks messages with banned words through Discord AutoMod |
 | **[[Auto-Delete]]** | `/autodelete` | Deletes a channel's messages after a set time or count |
 | **[[Admin-Alerts]]** | `/alerts` | Where the bot reports things admins should know about, plus the command audit log |
+| **[[Server-Log]]** | `/logging` | Kicks and bans, joins and leaves, message edits and deletes, and server changes, each section in its own channel |
 | **[[Streamer-Alerts]]** | `/streamers` | Twitch and YouTube live and upload alerts |
 | **[[Instagram-Alerts]]** | `/instagram` | New Instagram posts and reels, in their own channel |
 | **[[RSS-Feeds]]** | `/rss` | New items from RSS and Atom feeds, each feed in its own channel |

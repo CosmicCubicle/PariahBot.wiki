@@ -14,6 +14,7 @@ machine and then come back here.
 - A Linux host with `systemd`. The script uses `apt-get`, so Debian or Ubuntu; anywhere else it stops before changing anything
 - Node.js 24+ — the script installs it via `nvm`, you don't need it beforehand
 - `sudo` access from a normal (non-root) user account
+- **Server Members Intent** switched on for your application in the Developer Portal, or the bot can't connect. See [[Bot Setup|Bot-Setup]]
 
 > **On `better-sqlite3`:** it is pinned to `12.11.1` in `package.json`
 > deliberately — the last release shipping a prebuilt binary. 13.0.0+ compiles

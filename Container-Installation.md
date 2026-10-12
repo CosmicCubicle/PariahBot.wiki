@@ -30,6 +30,7 @@ keep up to date.
   install them from Ubuntu's own packages. Elsewhere, install them first with
   [Docker's instructions](https://docs.docker.com/engine/install/).
 - `sudo` access.
+- **Server Members Intent** switched on for your application in the Developer Portal, or the bot can't connect. See [[Bot Setup|Bot-Setup]].
 - About 1 GB of memory and a few GB of disk. The image is about 400 MB.
 - Outbound internet access. **No inbound ports**: the bot connects out to
   Discord, and the dashboard is reached through a tunnel.

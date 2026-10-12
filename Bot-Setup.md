@@ -12,11 +12,23 @@ deploying to a Linux host, do this first, then see
 
 Both values go in `hom.env` — see [[Configuration]].
 
-### Gateway intents
+### Gateway intents: switch on Server Members
 
-PariahBot uses four gateway intents, **none of them privileged**, so there's
-nothing to switch on here and no verification to apply for. See
-[[Permissions]] for what each one is for.
+PariahBot always asks Discord for one **privileged** intent, **Server
+Members**, for the server log's joins and leaves. Switch it on once:
+
+1. Still in the Developer Portal, open **Bot** and scroll to **Privileged Gateway Intents**.
+2. Switch on **Server Members Intent**.
+3. Leave **Presence Intent** off. Leave **Message Content Intent** off too, unless you'll set `SERVER_LOG_MESSAGE_CONTENT` to log the text of edited and deleted messages (see [[Server-Log]]).
+4. Click **Save Changes**.
+
+**Without it, the bot can't connect.** Discord refuses the login, and the bot
+prints which switch to turn on, then stops. Turning it on before installing is
+harmless.
+
+Discord reviews privileged intents only for bots in 100 or more servers; below
+that the switch just works. See [[Permissions]] for every intent and what it's
+for.
 
 ## 2. Permissions
 
@@ -24,7 +36,7 @@ There are two sets:
 
 - **Recommended (34 permissions).** The standard set for running PariahBot.
   Use it unless you have a reason not to.
-- **Required (13 permissions).** Only the ones PariahBot's code actually uses.
+- **Required (14 permissions).** Only the ones PariahBot's code actually uses.
 
 **[[Permissions]]** lists every permission, the feature that needs it, and
 what's deliberately left out. The invite links for both sets are in
@@ -33,7 +45,7 @@ what's deliberately left out. The invite links for both sets are in
 > **Upgrading an existing bot?** Its role only has what its original invite
 > asked for. `/bannedwords` needs **Manage Server**, and a Required-only
 > invite from before `/mod` lacks **Kick Members** and **Timeout Members**.
-> The Recommended invite always included those two. Add what's missing to the **PariahBot** role in *Server Settings →
+> The Recommended invite always included those two. The server log ([[Server-Log]]) needs **View Audit Log**: the Recommended invite always had it, but a Required-only invite from before the server log does not. Add what's missing to the **PariahBot** role in *Server Settings →
 > Roles*, or re-invite with the new link.
 
 ## 3. Invite the bot
@@ -49,11 +61,11 @@ https://discord.com/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissions=7
 **Required only:**
 
 ```
-https://discord.com/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissions=1099797982262&scope=bot%20applications.commands
+https://discord.com/oauth2/authorize?client_id=YOUR_APPLICATION_ID&permissions=1099797982390&scope=bot%20applications.commands
 ```
 
 The `permissions` number encodes exactly the set described in
-[step 2](#2-permissions): `7672240169807095` for recommended, `1099797982262`
+[step 2](#2-permissions): `7672240169807095` for recommended, `1099797982390`
 for required only. Scopes are `bot` (join the server) and
 `applications.commands` (register slash commands). **Both are required**;
 without the second one the bot joins but its commands never appear.

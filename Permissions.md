@@ -10,20 +10,28 @@ The invite links that grant these are on [[Bot-Setup]] (step 3).
 
 ## Gateway intents
 
-These are set in the bot's code, not in your server. **None are privileged**,
-so there's nothing to switch on in the Developer Portal and no verification to
-apply for.
+These are set in the bot's code, not in your server. **One is privileged and
+always requested: Server Members.** It has to be switched on once in the
+Developer Portal (your application → **Bot** → **Privileged Gateway Intents**),
+or Discord refuses the bot's login. The bot then prints which switch to turn on
+and stops. See [[Bot-Setup]], step 1.
 
-| Intent | Needed for |
-| --- | --- |
-| Guilds | Everything |
-| Guild Voice States | Temporary voice channels |
-| Guild Messages | Message auto-deletion, honeypot, activity XP |
-| Auto Moderation Execution | Banned words: hearing about each message AutoMod blocks, so it can be reported |
+| Intent | Privileged | Needed for |
+| --- | --- | --- |
+| Guilds | No | Everything |
+| Guild Voice States | No | Temporary voice channels |
+| Guild Messages | No | Message auto-deletion, honeypot, activity XP, the server log's message edits and deletes |
+| Auto Moderation Execution | No | Banned words: hearing about each message AutoMod blocks, so it can be reported |
+| Guild Moderation | No | The server log: audit log entries (kicks, bans, role and channel changes) |
+| **Server Members** | **Yes, always** | The server log's joins and leaves. Nothing else reports them |
+| **Message Content** | **Yes, only if you opt in** | The text of edited and deleted messages in the server log. Requested only when `SERVER_LOG_MESSAGE_CONTENT` is on (see [[Configuration]]); switch this on too before setting it |
 
-Two features are built around avoiding privileged intents:
+Discord reviews privileged intents only for bots in **100 or more servers**.
+Below that, the switch just works.
 
-- **The captcha** works from a button in a screening channel, rather than listening for members joining. That would need *Guild Members*.
+Features are still built to avoid privileged intents where they can:
+
+- **The captcha** works from a button in a screening channel, rather than listening for members joining. It works the same whether or not Server Members is on.
 - **Banned words** use Discord AutoMod, rather than reading messages. That would need *Message Content*. See [[Banned-Words]].
 
 ---
@@ -32,8 +40,8 @@ Two features are built around avoiding privileged intents:
 
 There are two sets, each with an invite link on [[Bot-Setup]]:
 
-- **Required (13 permissions):** the ones PariahBot's code actually uses.
-- **Recommended (34 permissions):** the required 13, plus 21 commonly granted extras. This is the standard invite.
+- **Required (14 permissions):** the ones PariahBot's code actually uses.
+- **Recommended (34 permissions):** the required 14, plus 20 commonly granted extras. This is the standard invite.
 
 ### Required: each permission and what it's for
 
@@ -55,6 +63,7 @@ working.
 | Ban Members | `/security honeypot`, `/mod` | Removing whoever posts in the trap: its default "remove" is a softban (ban, then unban straight away). `/mod ban`, `softban` and `unban`, and lifting temporary bans |
 | Kick Members | `/mod kick`, **Kick member** | Kicking a member |
 | Timeout Members | `/mod timeout`, `/mod untimeout`, **Timeout member** | Timing a member out, and ending it early |
+| View Audit Log | `/logging` (server log) | Seeing kicks, bans, role and channel changes, and members' role changes, with who made them. Discord has no other source for a kick |
 
 ### Recommended: the extras
 
@@ -63,7 +72,7 @@ a feature.
 
 | Area | Also granted |
 | --- | --- |
-| General | View Audit Log, Create Invite, Change Nickname, Manage Nicknames |
+| General | Create Invite, Change Nickname, Manage Nicknames |
 | Text | Mention @everyone, @here and All Roles¹, Attach Files, Add Reactions, Pin Messages, Bypass Slowmode, Send Voice Messages, Create Polls, Send Messages in Threads, Create Public Threads, Create Private Threads, Manage Threads and Posts |
 | Voice | Speak, Mute Members, Deafen Members, Set Voice Channel Status |
 | Apps | Use Application Commands, Use Activities |
@@ -102,6 +111,7 @@ doesn't work.
 | Giveaways (`/giveaway`) | Send Messages, Embed Links, Read Message History | — |
 | Activity levels (`/level`) | Send Messages | — |
 | Server roles (`/setup`) | Manage Roles (only to create roles) | — |
+| Server log (`/logging`) | View Audit Log (kicks and bans, server changes); View Channels, Send Messages, Embed Links in each log channel | The Server Members intent (always). The Message Content intent, only for message text |
 
 Every feature also needs **View Channels**, **Send Messages** and **Embed
 Links** in the channels it uses.
@@ -131,7 +141,7 @@ step 4.
 | **Temp channel owner** | `/vc` in the channel they own. Admins can switch off each control except `claim` with `/voice owner-control` |
 | **Members with the streamer role** | `/streamers link`, `/streamers unlink` |
 | **Mods**: any mod role from `/setup mod-role add`, or any admin | Everything marked *(Mod)*: `/mod` (warn, kick, ban, softban, unban, timeout, untimeout, history), the right-click **Kick member**, **Ban member** and **Timeout member**, `/alerts`, `/autodelete`, `/voice`, `/roles`, `/streamers add/remove/channel/message/clear-message/disable/list`, `/instagram`, `/rss`, `/giveaway`, and `/bannedwords word add/remove` and `status` |
-| **Admins**: Discord's Administrator permission, **or** any admin role from `/setup admin-role add` | Everything mods can, plus everything marked *(Admin)*: `/setup`, `/security`, `/mod config` and `/mod remove-case`, `/bannedwords enable/disable/list`, and the [[Admin-Dashboard]] |
+| **Admins**: Discord's Administrator permission, **or** any admin role from `/setup admin-role add` | Everything mods can, plus everything marked *(Admin)*: `/setup`, `/security`, `/logging`, `/mod config` and `/mod remove-case`, `/bannedwords enable/disable/list`, and the [[Admin-Dashboard]] |
 
 The [[Admin-Dashboard]] follows the **Admins** row: mods don't get it.
 Server admins sign in and see only the servers they admin, checked against

@@ -175,6 +175,10 @@ So do a temporary ban ending (or failing to end), an automatic timeout (or a
 failed one), and a case being removed. The server's own audit log also shows each action,
 with the reason followed by `— by <moderator>`.
 
+If the [[Server-Log]]'s **Kicks and bans** section is on, kicks, bans and
+unbans also appear there, whoever made them. The ones made through the bot name
+their case, e.g. *#12, through the bot by @Moderator*.
+
 ---
 
 ## Troubleshooting

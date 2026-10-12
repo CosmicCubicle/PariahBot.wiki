@@ -19,9 +19,11 @@ part of `/security`, alongside the [[Honeypot]].
 The verification button is open to everyone. Someone who already has the member
 role is told they're already verified.
 
-> **No privileged intent needed.** The captcha works from a button the member
-> presses, rather than reacting to members joining. That would need Discord's
-> privileged *Guild Members* intent.
+> **Why a button?** The captcha works from a button the member presses, rather
+> than reacting to members joining. When it was built, the bot didn't use
+> Discord's privileged *Guild Members* intent. The [[Server-Log]] now needs that
+> intent, but the captcha still doesn't depend on it, so it keeps working
+> whatever the bot's intent settings.
 
 ---
 

@@ -60,10 +60,11 @@ The script:
    - the bot token (hidden) and the application ID
    - optionally, a test server ID. **Leave it empty in production**, so commands register in every server (see [[Configuration]])
    - whether to turn on the [[Admin-Dashboard]], and if so its port, the Discord client secret (hidden) and an optional public address
+   - whether the [[Server-Log]] should include the text of edited and deleted messages. Only say yes once **Message Content Intent** is switched on in the Developer Portal
 4. Checks whether this same bot (the same token) is also installed under `systemd` on this machine. If it is, it offers to stop and disable that install, remove its auto-update job, and copy its database into the container. If you say no, it stops, because two copies logged in with one token would both answer every command and both run moderation, alerts and pollers
 5. Pulls the image
 6. Offers to install the update job (below)
-7. Starts the container, which registers the slash commands, then prints the dashboard steps if the dashboard is on
+7. Starts the container, which registers the slash commands, then reminds you to switch on **Server Members Intent** (see [[Bot Setup|Bot-Setup]]) and prints the dashboard steps if the dashboard is on
 
 **Rerunning it is safe.** Pressing Enter keeps each current value, and the
 database is never touched. Rerun it to change settings, or to turn the

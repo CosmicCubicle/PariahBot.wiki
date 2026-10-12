@@ -41,9 +41,10 @@ The script:
 3. Installs Node.js 24 via `nvm` and production dependencies (`npm ci --omit=dev`)
 4. Creates `/opt/PariahBot/hom.env` from `.env.example` on first run (mode `600`), then prompts for the bot token (hidden) and application ID, and optionally a test server ID. **Leave the server ID empty in production** so commands register in every server; set it only for a test server, where commands appear instantly (see [[Configuration]]). Rerunning keeps existing values unless you enter new ones, and typing `none` clears the server ID
 5. Offers to set up the [[Admin-Dashboard]]: a port, the Discord client secret (hidden), and an optional public address for a Cloudflare Tunnel. Rerunning lets you keep, change or turn it off, and the end of the run prints the redirect URL to register and the SSH tunnel command
-6. Registers and enables `pariahbot.service`
-7. Offers to install the auto-update job that keeps it in sync with `main` (below)
-8. Registers the slash commands and starts the service
+6. Asks whether the [[Server-Log]] should include the text of edited and deleted messages (`SERVER_LOG_MESSAGE_CONTENT`). Only say yes once **Message Content Intent** is switched on in the Developer Portal, or the bot can't connect. Rerunning keeps the current answer on Enter
+7. Registers and enables `pariahbot.service`
+8. Offers to install the auto-update job that keeps it in sync with `main` (below)
+9. Registers the slash commands and starts the service, then reminds you to switch on **Server Members Intent** in the Developer Portal, which every install needs (see [[Bot Setup|Bot-Setup]])
 
 **Rerunning it is safe** — existing configuration is preserved and every step is
 idempotent.

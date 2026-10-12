@@ -2,7 +2,7 @@
 
 PariahBot reads its environment from **`hom.env`** (not `.env`) in the bot's
 directory. The setup scripts create it from `.env.example` and fill in the
-Discord and dashboard values interactively:
+Discord and dashboard values, and the server log's message text, interactively:
 
 | Install | `hom.env` is at | After editing it by hand |
 | --- | --- | --- |

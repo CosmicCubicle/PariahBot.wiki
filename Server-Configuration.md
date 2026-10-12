@@ -238,7 +238,25 @@ Full guide: [[RSS-Feeds]].
 - Only new items are posted, checked every 10 minutes.
 - Addresses on private or local networks are refused.
 
-## 12. Everything else
+## 12. Server log
+
+A record of what happens in the server, in up to four channels. Full guide:
+[[Server-Log]]. Needs **View Audit Log** on the bot's role for the kicks, bans
+and server changes sections.
+
+```
+/logging set section:Kicks and bans channel:#mod-log
+/logging set section:Joins and leaves channel:#join-log
+/logging set section:Messages channel:#message-log
+/logging set section:Server changes channel:#mod-log
+/logging status
+```
+
+- Each section has its own channel and its own on/off switch (`/logging disable`, `/logging enable`). Sections can share a channel.
+- Keep the log channels staff-only: they show who did what, and possibly what members wrote.
+- Message text in the Messages section is the bot host's choice, not the server's.
+
+## 13. Everything else
 
 `/giveaway` and `/level` need no setup. Full guides: [[Giveaways]] and
 [[Activity-Levels]].
@@ -258,5 +276,6 @@ Full guide: [[RSS-Feeds]].
 /instagram list       # Instagram channel, host setup, and every followed account
 /bannedwords status   # banned words on/off, lists, custom words, where blocks go
 /rss list             # every feed, its channel, last check and any error
+/logging status       # each server log section, its channel, and anything stopping it
 /alerts test          # actually send one
 ```

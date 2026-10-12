@@ -205,6 +205,20 @@ In the container install, there's no git sync: see
 [[Container Installation|Container-Installation]] → *Updates*. `update.log` in
 `/opt/pariahbot-container` records each update and any failed pull.
 
+## The server log posts nothing
+
+Run `/logging status`. It lists each section, its channel, and anything
+stopping it, worded as the fix. The usual causes:
+
+- **The section is off, or has no channel.** `/logging set` picks one and switches it on.
+- **The bot can't post there.** It needs View Channel, Send Messages and Embed Links in the log channel.
+- **Kicks and bans, or Server changes, are silent.** The bot needs **View Audit Log** on its role.
+- **The whole feature is switched off.** Check `/setup feature list`.
+- **Server changes made by the bot itself** (temporary voice channels, role menus) are left out on purpose.
+- **Edits and deletions show no text.** The bot's host hasn't switched on message text, or the message is older than a day or from before the bot last restarted.
+
+Full guide: [[Server-Log]].
+
 ## The bot won't start
 
 ```bash

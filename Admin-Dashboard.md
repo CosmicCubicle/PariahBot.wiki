@@ -15,7 +15,7 @@ It's **off by default.**
 - the bot's account, how long it's been up, and its Discord latency
 - memory, Node version and the deployed git commit
 - how many servers it's in
-- which integrations are set up (Twitch, YouTube, Instagram, command log channel)
+- which integrations are set up (Twitch, YouTube, Instagram, command log channel, and whether the [[Server-Log]] shows message text)
 - any RSS feeds that are failing
 - pending temporary bans
 

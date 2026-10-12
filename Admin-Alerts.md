@@ -6,6 +6,12 @@ server chooses where alerts go: **a channel, DMs to chosen people, or both**.
 This page also covers the **command audit log**, the bot owner's own record of
 every command run.
 
+Alerts are for things that need an admin's attention, and only cover what the
+bot itself did or saw. For a running record of everything that happens in the
+server, from kicks and bans by anyone to edited messages and role changes, use
+the [[Server-Log]]. The two overlap on purpose for moderation: a `/mod` action
+is alerted here, and the server log names its case so the two can be matched.
+
 ---
 
 ## What sends an alert

@@ -129,13 +129,17 @@ Logging what an edited or deleted message said needs Discord's privileged
 it's on for every server the bot is in that logs messages.
 
 1. In the Developer Portal: your application → **Bot** → **Privileged Gateway Intents**, switch on **Message Content Intent**, and **Save Changes**.
-2. In `hom.env`, set:
+2. Rerun the setup script (`sudo ./deploy/setup.sh` or `sudo ./deploy/container-setup.sh`), press Enter to keep each setting, and answer **yes** to *Log the text of edited and deleted messages?* It sets the option and restarts the bot.
+
+   Or by hand: set this in `hom.env`,
 
    ```dotenv
    SERVER_LOG_MESSAGE_CONTENT=true
    ```
 
-3. Restart the bot: `sudo systemctl restart pariahbot.service`, or for the container install, `sudo docker compose up -d` in `/opt/pariahbot-container`.
+   then restart the bot: `sudo systemctl restart pariahbot.service`, or for the container install, `sudo docker compose up -d` in `/opt/pariahbot-container`.
+
+The owner's Status page on the [[Admin-Dashboard]] shows whether it's on.
 
 Do step 1 first: with the setting on and the switch off, Discord refuses the
 login.

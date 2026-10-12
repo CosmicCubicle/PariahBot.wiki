@@ -3,7 +3,7 @@
 PariahBot is a self-hosted Discord bot that replaces a stack of single-purpose
 bots with one: temporary voice channels, self-service role menus, message
 auto-deletion, anti-spam (captcha + honeypot), moderation, banned words, giveaways, activity levels,
-Twitch and YouTube stream and upload alerts, Instagram post alerts, RSS feeds, and admin
+Twitch and YouTube stream and upload alerts, Instagram post alerts, RSS feeds, a server log, and admin
 alerting.
 
 All per-server state lives in a local SQLite database and is scoped by guild, so

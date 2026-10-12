@@ -14,7 +14,10 @@ one server's configuration never affects another's.
 | Page | What it covers |
 | --- | --- |
 | **[[Bot-Setup]]** | Creating the Discord application, permissions, and inviting the bot. **Start here.** |
+| **[[Container-Installation]]** | Running the bot in Docker from the published image, with a setup script and an optional update job. |
 | **[[Host-Installation]]** | Running the bot on a Linux host with `systemd`, plus the optional auto-update job. |
+| **[[AWS-Hosting]]** | Setting up an EC2 instance for either install, and why not Fargate or Lambda. |
+| **[[Azure-Hosting]]** | Setting up an Azure VM for either install, and why not Container Apps. |
 | **[[Permissions]]** | Every permission and intent the bot needs, which feature uses it, and who can run each command. |
 | **[[Configuration]]** | The `hom.env` file — every environment variable and what it does. |
 | **[[Admin-Dashboard]]** | The optional web page where the bot's owner sees its status and changes settings for every server. |
@@ -48,7 +51,7 @@ and what to check when it doesn't work.
 ## The short version
 
 1. Create a Discord application, copy its token and application ID — [[Bot-Setup]]
-2. Install it on a host — [[Host-Installation]]
+2. Install it on a Linux host, in a container ([[Container-Installation]]) or under `systemd` ([[Host-Installation]]). On AWS or Azure, start with [[AWS-Hosting]] or [[Azure-Hosting]]
 3. Invite the bot, then **drag its role above** any role it needs to hand out
 4. In Discord, run `/setup admin-role add`, `/setup mod-role add` and `/setup member-role` **first** — several features depend on them — [[Server-Configuration]]
 

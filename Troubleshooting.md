@@ -24,6 +24,17 @@ Work through these in order:
 3. **Global commands can take up to an hour to propagate.** They're often faster, but a brand-new global registration genuinely may not appear immediately. This is Discord-side; nothing to fix.
 4. **Was the bot invited with the `applications.commands` scope?** Without it, the bot joins but can't register commands. Re-invite using the link in [[Bot Setup|Bot-Setup]].
 
+## Commands appear, but the bot isn't in the server
+
+The commands show in the picker, but the bot isn't in the member list and
+nothing answers. The app was added with **only** the `applications.commands`
+scope, which lets it add commands without the bot itself joining. The usual
+cause is the **Install Link** on the Developer Portal's **Installation** page,
+whose default Guild Install scope is just `applications.commands`. Re-invite
+using the link in [[Bot Setup|Bot-Setup]], which has both `bot` and
+`applications.commands`. To fix the Install Link too, add `bot` to its Guild
+Install scopes, with permissions.
+
 ## Commands appear twice
 
 You registered globally while guild-scoped registrations still existed. Both sets
@@ -185,10 +196,15 @@ To force a sync now, as the bot user:
 /usr/local/sbin/pariahbot-sync
 ```
 
+In the container install, there's no git sync: see
+[[Container Installation|Container-Installation]] → *Updates*. `update.log` in
+`/opt/pariahbot-container` records each update and any failed pull.
+
 ## The bot won't start
 
 ```bash
-sudo journalctl -u pariahbot.service -n 50
+sudo journalctl -u pariahbot.service -n 50     # systemd install
+sudo docker logs pariahbot 2>&1 | tail -50     # container install
 ```
 
 Common causes:
@@ -203,4 +219,12 @@ Common causes:
 sudo journalctl -u pariahbot.service -f     # the bot itself
 tail -f /opt/PariahBot/logs/commands.log    # who ran what, and whether it failed
 tail -f /opt/PariahBot/sync.log             # auto-update job
+```
+
+In the container install:
+
+```bash
+sudo docker logs -f pariahbot                          # the bot itself
+sudo docker exec pariahbot tail -f logs/commands.log   # who ran what
+tail -f /opt/pariahbot-container/update.log            # update job
 ```

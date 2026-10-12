@@ -60,10 +60,11 @@ be, since it is the only page that can switch something back on.
 Run (or re-run) the setup script on the bot's host:
 
 ```bash
-sudo ./deploy/setup.sh
+sudo ./deploy/setup.sh               # systemd install
+sudo ./deploy/container-setup.sh     # container install
 ```
 
-After the bot token and IDs, it asks:
+Both ask the same questions. After the bot token and IDs, they ask:
 
 ```
 Set up the admin dashboard (a web page for server admins)? [y/N]: y
@@ -92,8 +93,9 @@ DASHBOARD_PORT=8080
 DISCORD_CLIENT_SECRET=your-client-secret
 ```
 
-Then `sudo systemctl restart pariahbot.service`. See [[Configuration]] for
-the two optional overrides.
+Then `sudo systemctl restart pariahbot.service`. In the container install the
+file is `/opt/pariahbot-container/hom.env`, applied with `sudo docker compose up -d`
+in that folder. See [[Configuration]] for the two optional overrides.
 
 ### Register the redirect URL (once)
 
@@ -110,7 +112,8 @@ Discord refuses the sign-in with *"Invalid OAuth2 redirect_uri"*.
 ### Check it started
 
 ```bash
-sudo journalctl -u pariahbot.service -n 30
+sudo journalctl -u pariahbot.service -n 30     # systemd install
+sudo docker logs pariahbot 2>&1 | tail -30     # container install
 ```
 
 Look for `Dashboard: listening on http://127.0.0.1:8080`. If it says

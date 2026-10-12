@@ -4,9 +4,14 @@ Running PariahBot on a Linux host under `systemd`. Complete
 [[Bot Setup|Bot-Setup]] first — you'll need the token and application ID during
 this.
 
+Prefer Docker? [[Container Installation|Container-Installation]] runs the same
+bot from the published image, and compares the two. On AWS or Azure, start with
+[[AWS Hosting|AWS-Hosting]] or [[Azure Hosting|Azure-Hosting]], which set up the
+machine and then come back here.
+
 ## Requirements
 
-- A Linux host with `systemd` (the script uses `apt-get`, so Debian/Ubuntu)
+- A Linux host with `systemd`. The script uses `apt-get`, so Debian or Ubuntu; anywhere else it stops before changing anything
 - Node.js 24+ — the script installs it via `nvm`, you don't need it beforehand
 - `sudo` access from a normal (non-root) user account
 
@@ -41,6 +46,11 @@ The script:
 
 **Rerunning it is safe** — existing configuration is preserved and every step is
 idempotent.
+
+It refuses to run while the same bot (the same token) is running in a container
+from [[Container Installation|Container-Installation]], because two copies would
+both answer every command and both run moderation, alerts and pollers. Moving
+from `systemd` to the container is covered on that page.
 
 ## Auto-update job (optional)
 

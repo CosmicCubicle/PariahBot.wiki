@@ -96,6 +96,12 @@ Run it as `azureuser` with `sudo`, not from a root shell. With `systemd`,
 `azureuser` becomes the account the bot runs under. Answer the questions as the
 install page describes, then invite the bot ([[Bot-Setup]]) if you haven't yet.
 
+To keep the bot on the newest code in `main` without logging in, answer yes
+when the script offers its update job. The `systemd` one is a cron job that
+syncs with `main` (see [[Host Installation|Host-Installation]] → *Auto-update
+job*); the container one pulls new images of `main`. You can turn either on
+later by rerunning the script.
+
 Both installs start again on their own when the VM restarts.
 
 ## 4. The admin dashboard (optional)

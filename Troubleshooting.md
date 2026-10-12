@@ -178,13 +178,18 @@ or Creator accounts can be followed.
 ## The bot isn't picking up new code
 
 If the auto-update job is installed, it only acts when the **tracked branch**
-actually moves — and it tracks one specific branch. If you merged to a different
-branch, nothing happens. Check:
+actually moves — and it tracks one specific branch, `main` unless someone changed
+it. If you merged to a different branch, nothing happens. Check, as the bot
+user:
 
 ```bash
-crontab -l                 # which branch is it watching?
+crontab -l                                      # is the pariahbot-sync line there?
+grep '^BRANCH=' /usr/local/sbin/pariahbot-sync  # which branch is it watching?
 tail -50 /opt/PariahBot/sync.log
 ```
+
+No `pariahbot-sync` line means the job was never installed, or was turned off:
+see [[Host Installation|Host-Installation]] → *Auto-update job* to turn it on.
 
 A repeated `fatal: couldn't find remote ref <branch>` in that log means the
 tracked branch was deleted (e.g. after its PR merged) — point the job at `main`.

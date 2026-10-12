@@ -15,7 +15,7 @@ one server's configuration never affects another's.
 | --- | --- |
 | **[[Bot-Setup]]** | Creating the Discord application, permissions, and inviting the bot. **Start here.** |
 | **[[Container-Installation]]** | Running the bot in Docker from the published image, with a setup script and an optional update job. |
-| **[[Host-Installation]]** | Running the bot on a Linux host with `systemd`, plus the optional auto-update job. |
+| **[[Host-Installation]]** | Running the bot on a Linux host with `systemd`, plus the optional cron job that keeps it in sync with `main`. |
 | **[[AWS-Hosting]]** | Setting up an EC2 instance for either install, and why not Fargate or Lambda. |
 | **[[Azure-Hosting]]** | Setting up an Azure VM for either install, and why not Container Apps. |
 | **[[Permissions]]** | Every permission and intent the bot needs, which feature uses it, and who can run each command. |

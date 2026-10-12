@@ -41,7 +41,7 @@ The script:
 4. Creates `/opt/PariahBot/hom.env` from `.env.example` on first run (mode `600`), then prompts for the bot token (hidden) and application ID, and optionally a test server ID. **Leave the server ID empty in production** so commands register in every server; set it only for a test server, where commands appear instantly (see [[Configuration]]). Rerunning keeps existing values unless you enter new ones, and typing `none` clears the server ID
 5. Offers to set up the [[Admin-Dashboard]]: a port, the Discord client secret (hidden), and an optional public address for a Cloudflare Tunnel. Rerunning lets you keep, change or turn it off, and the end of the run prints the redirect URL to register and the SSH tunnel command
 6. Registers and enables `pariahbot.service`
-7. Offers to install the auto-update job below
+7. Offers to install the auto-update job that keeps it in sync with `main` (below)
 8. Registers the slash commands and starts the service
 
 **Rerunning it is safe** — existing configuration is preserved and every step is
@@ -52,41 +52,102 @@ from [[Container Installation|Container-Installation]], because two copies would
 both answer every command and both run moderation, alerts and pollers. Moving
 from `systemd` to the container is covered on that page.
 
-## Auto-update job (optional)
+## Auto-update job: staying in sync with `main` (optional)
 
-Answering yes to the cron prompt installs:
+A cron job that keeps the bot on the newest code in `main`. Every 15 minutes it
+checks GitHub, and **only when `main` has moved** it:
 
-- `/usr/local/sbin/pariahbot-sync` — the update script
-- `/etc/sudoers.d/pariahbot-sync` — a narrowly scoped rule allowing **only** `systemctl restart pariahbot.service`
-- a crontab entry running it every 15 minutes
-
-Each run fetches the tracked branch and, **only if the remote actually moved**:
-
-1. hard-resets to it
+1. hard-resets `/opt/PariahBot` to `origin/main`
 2. reinstalls dependencies if `package-lock.json` changed
-3. re-registers commands if anything under `commands/` changed
+3. re-registers the slash commands if anything under `commands/` changed
 4. restarts the service
 
-Output is appended to `/opt/PariahBot/sync.log`. Answering no removes both files
-if they already exist.
+When nothing has changed, it does nothing and logs nothing. Each update is
+logged to `/opt/PariahBot/sync.log`.
 
-To sync immediately rather than waiting, run it as the bot user (not root — it
-relies on that user's `nvm`):
+Leave it off if you'd rather update by hand, or if you change files in
+`/opt/PariahBot` yourself: the hard reset discards local edits to tracked
+files. `hom.env`, `data/` and `logs/` aren't tracked by git, so they're never
+touched.
 
-```bash
-/usr/local/sbin/pariahbot-sync
+The container install has its own equivalent, which pulls new images of `main`
+instead; see [[Container Installation|Container-Installation]] → *Updates*.
+
+### Turn it on
+
+The setup script asks near the end:
+
+```
+Install the read-only Git sync cron job every 15 minutes? [y/N]: y
 ```
 
-### Changing the tracked branch
-
-The branch is baked into the sync script and the crontab entry. To point it at a
-different branch, edit both:
+**If you said no at install time**, rerun the script and answer `y` there.
+Press Enter at every earlier question to keep your current settings:
 
 ```bash
-crontab -l                      # see the current entry
-crontab -e                      # change the branch name
-sudo nano /usr/local/sbin/pariahbot-sync   # BRANCH=... near the top
+cd ~/PariahBot            # the clone you installed from
+git pull
+sudo ./deploy/setup.sh
 ```
+
+It installs three things:
+
+| | |
+| --- | --- |
+| `/usr/local/sbin/pariahbot-sync` | The sync script. It tracks `main` (`BRANCH=main` near the top) |
+| `/etc/sudoers.d/pariahbot-sync` | Lets the bot user run **only** `systemctl restart pariahbot.service` as root, so the job can restart the bot. Nothing else |
+| A line in the bot user's crontab | `0,15,30,45 * * * * /usr/local/sbin/pariahbot-sync`, so every 15 minutes |
+
+The job runs as the bot user (the account you ran `sudo` from), not root, so it
+uses that user's `nvm` and Node.
+
+### Check it's working
+
+As the bot user (not with `sudo`):
+
+```bash
+crontab -l                          # shows the pariahbot-sync line
+/usr/local/sbin/pariahbot-sync      # run one sync now
+tail -20 /opt/PariahBot/sync.log    # what it did
+```
+
+Running it by hand when `main` hasn't moved prints nothing and changes
+nothing. That's normal. After a sync, `sync.log` shows a
+`syncing <old> -> <new>` line followed by `deployed <new>, service restarted`.
+
+To see what's waiting before it syncs:
+
+```bash
+cd /opt/PariahBot
+git fetch origin main
+git log --oneline HEAD..origin/main   # commits the next sync will bring in
+```
+
+### Change how often it runs
+
+Edit the bot user's crontab with `crontab -e` and change the schedule on the
+`pariahbot-sync` line. For example, `0 * * * *` is hourly, and `30 4 * * *` is
+once a day at 04:30. Rerunning the setup script and answering `y` puts it back
+to every 15 minutes.
+
+### Track a different branch
+
+The branch is set only in the sync script; the crontab line doesn't name one.
+To follow another branch, for example to try out a change before it's merged:
+
+```bash
+sudo nano /usr/local/sbin/pariahbot-sync   # change BRANCH=main
+```
+
+Put it back to `main` when you're done. If the branch is deleted (say, after
+its PR merges), every run logs `fatal: couldn't find remote ref`. Rerunning the
+setup script and answering `y` also resets it to `main`.
+
+### Turn it off
+
+Rerun the setup script and answer `N` at the sync question. It removes the sync
+script, the sudoers rule and the crontab line, and leaves the bot itself
+running.
 
 ## Operations
 

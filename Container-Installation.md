@@ -129,8 +129,8 @@ schema, so an update needs nothing else.
 | Tag | What it is |
 | --- | --- |
 | `latest` | The newest build of `main`. The default |
-| `1.1.0` | One [release](https://github.com/CosmicCubicle/PariahBot/releases). Never changes |
-| `1.1` | The newest release in the 1.1 series |
+| `2.0.0` | One [release](https://github.com/CosmicCubicle/PariahBot/releases). Never changes |
+| `2.0` | The newest release in the 2.0 series |
 | `sha-<commit>` | One specific commit, e.g. `sha-116e3ed`. Every build gets one |
 
 `latest` moves with every change merged to `main`, like the `systemd` sync job.
@@ -138,11 +138,11 @@ To move only when there's a release, or to stay on one version or roll back to
 it, create `/opt/pariahbot-container/.env` with the tag you want:
 
 ```dotenv
-PARIAHBOT_IMAGE=ghcr.io/cosmiccubicle/pariahbot:1.1
+PARIAHBOT_IMAGE=ghcr.io/cosmiccubicle/pariahbot:2.0
 ```
 
 then run `sudo docker compose up -d` there. The update job follows the pin: on
-`1.1` it picks up 1.1.x releases, and on `1.1.0` or a `sha-` tag it never
+`2.0` it picks up 2.0.x releases, and on `2.0.0` or a `sha-` tag it never
 moves. Delete the line to follow `latest` again.
 
 ## The admin dashboard

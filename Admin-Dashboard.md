@@ -18,6 +18,9 @@ It's **off by default.**
 - which integrations are set up (Twitch, YouTube, Instagram, command log channel, and whether the [[Server-Log]] shows message text)
 - any RSS feeds that are failing
 - pending temporary bans
+- an **invite builder**: tick the features you want and it writes an invite
+  link asking for exactly their permissions, with **Minimum**, **Required**
+  and **Recommended** presets matching the links on [[Bot-Setup]]
 
 **For each server:**
 

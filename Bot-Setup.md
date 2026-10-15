@@ -50,6 +50,10 @@ what's deliberately left out. The invite links for both sets are in
 
 ## 3. Invite the bot
 
+> **Already running the dashboard?** Its **Status** page has an invite
+> builder: tick the features you want and it writes the link for you, with
+> exactly those permissions. The links below are the same thing by hand.
+
 Build the invite URL with the **Application ID** you copied in step 1.
 
 **Recommended:**

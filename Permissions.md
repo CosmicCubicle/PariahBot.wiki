@@ -171,4 +171,11 @@ check here as well, if the change:
 - moves a feature onto a different permission
 - changes who can run a command
 
-If a permission changes, also update both invite numbers on [[Bot-Setup]].
+If a permission changes, there are two more places to update:
+
+- `lib/invitePermissions.js`, which is what the dashboard’s invite builder
+  asks Discord for. A permission a feature cannot work without goes on that
+  feature; one it merely benefits from goes in `RECOMMENDED_EXTRAS`.
+- Both invite numbers on [[Bot-Setup]], which have to match what that file
+  computes. `test/invitePermissions.test.js` pins them, so the test fails
+  until the wiki is updated too.

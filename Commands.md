@@ -65,7 +65,7 @@ Full guide: [[Temp-Voice-Channels]].
 
 | Subcommand | Effect |
 | --- | --- |
-| `create [name] [category]` | Create a channel and register it as a join-to-create hub |
+| `create [name] [category]` | Create a channel and register it as a join-to-create hub. `category` must already exist |
 | `add <hub> [category]` | Register an existing voice channel as a hub |
 | `edit <hub> [name_template] [default_limit] [min_limit] [max_limit] [category] [use_hub_category]` | Change a hub's temp channel name template, limits or category. Applies to new channels |
 | `remove <hub>` | Unregister a hub and delete its channel |
@@ -158,7 +158,7 @@ Full guide: [[Admin-Alerts]].
 | --- | --- |
 | `channel <channel>` | Post alerts in this channel |
 | `add-recipient <user>` / `remove-recipient <user>` | Also DM a user |
-| `remove-default` | Delete the auto-created default alert channel and stop recreating it |
+| `remove-default` | Forget the `#bot-alerts` channel the bot made. The channel itself is left in place |
 | `restore-default` | Recreate it |
 | `test` | Send a test alert to everything currently configured |
 | `status` | Current destinations |

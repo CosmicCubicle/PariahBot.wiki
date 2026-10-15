@@ -152,9 +152,10 @@ Full guide: [[Admin-Alerts]].
 ```
 
 Where the bot reports things that need attention — honeypot removals, voice hubs
-whose channel vanished. If you don't configure anything, the bot creates a
-default `#bot-alerts` channel on join; `/alerts remove-default` deletes it and
-stops it coming back.
+whose channel vanished. **Set this up: nothing is configured by default**, and
+alerts in a server with no destination are dropped. Either point it at a channel
+you already have, or run `/alerts restore-default` to have the bot make a
+`#bot-alerts` channel for you.
 
 ## 7. Streamer alerts
 

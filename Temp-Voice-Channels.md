@@ -25,7 +25,8 @@ creates a voice channel just for them, moves them into it, and makes them its
 ```
 
 Both options are optional. The name defaults to **➕ Join to Create**.
-`category` is a category **name**, created if it doesn't exist.
+`category` is an **existing** category, picked from Discord’s own list. The bot
+never creates a category — make it yourself first if you need a new one.
 
 **Or use an existing voice channel as a hub:**
 

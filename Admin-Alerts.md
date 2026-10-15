@@ -28,13 +28,22 @@ is alerted here, and the server log names its case so the two can be matched.
 
 ## Where alerts go
 
-**The default channel.** When the bot joins a server, or starts in one with
-nothing set up, it creates a **PariahBot** category with a **#bot-alerts**
-channel and sends alerts there.
+**Nothing is set up until you set it up.** The bot does not create a channel
+on its own, and in a server with no destination alerts are dropped —
+`/alerts status` says so, and the host log records each one.
 
-> **#bot-alerts is created with your server's default permissions**, so
-> everyone may be able to see it. Restrict it to your admins in its settings,
-> or point alerts somewhere private with `/alerts channel`.
+> Earlier versions created a **PariahBot** category and a **#bot-alerts**
+> channel in every server, at startup and on joining. That surprised people,
+> so it was removed. A channel an earlier version made for you is still there
+> and still used; nothing was deleted.
+
+**Have the bot make one:** `/alerts restore-default` creates a `#bot-alerts`
+channel, optionally in a `category:` you pick. Running it is the request —
+nothing happens unless you do.
+
+> **It is created with your server’s default permissions**, so everyone may
+> be able to see it. Restrict it in its settings, or point alerts somewhere
+> private with `/alerts channel`.
 
 **Your own channel:**
 

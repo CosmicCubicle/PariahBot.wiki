@@ -159,7 +159,7 @@ Full guide: [[Admin-Alerts]].
 | `channel <channel>` | Post alerts in this channel |
 | `add-recipient <user>` / `remove-recipient <user>` | Also DM a user |
 | `remove-default` | Forget the `#bot-alerts` channel the bot made. The channel itself is left in place |
-| `restore-default` | Recreate it |
+| `restore-default [channel] [name] [category]` | Set the alert channel: `channel` for one that already exists, or `name` (plus optional `category`) to have the bot make it. One of the two is required |
 | `test` | Send a test alert to everything currently configured |
 | `status` | Current destinations |
 

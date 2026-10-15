@@ -33,8 +33,8 @@ Every ban and unban carries a reason, so the server's audit log explains itself.
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `channel` | — | An **existing** channel to use as the trap |
-| `name` + `category` | — | Have the bot make the channel instead: `name` is what to call it, `category` is an existing category to put it in. Both together, or neither |
+| `channel` | A new `#do-not-post` channel | An **existing** channel to use instead |
+| `name` + `category` | — | Make the channel under a name and category you choose. Both together, or neither |
 | `action` | Remove (softban) | **Remove** or **Ban** |
 
 The bot posts a warning in the channel: *"⚠️ Do not post in this channel.

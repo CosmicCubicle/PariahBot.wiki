@@ -37,9 +37,10 @@ on its own, and in a server with no destination alerts are dropped —
 > so it was removed. A channel an earlier version made for you is still there
 > and still used; nothing was deleted.
 
-**Have the bot make one:** `/alerts restore-default` creates a `#bot-alerts`
-channel, optionally in a `category:` you pick. Running it is the request —
-nothing happens unless you do.
+**Have the bot make one:** `/alerts restore-default` takes either
+`channel:` (one that already exists) or `name:` (what to call a new one,
+with an optional `category:`). One of the two is required — the bot will not
+pick a name for you.
 
 > **It is created with your server’s default permissions**, so everyone may
 > be able to see it. Restrict it in its settings, or point alerts somewhere

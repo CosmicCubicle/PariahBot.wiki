@@ -50,8 +50,8 @@ refuses with the fix.
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `channel` | — | An **existing** channel to use as the screening channel |
-| `name` + `category` | — | Have the bot make the channel instead: `name` is what to call it, `category` is an existing category to put it in. Both together, or neither |
+| `channel` | A new `#verify` channel | An **existing** channel to use instead |
+| `name` + `category` | — | Make the channel under a name and category you choose. Both together, or neither |
 | `adjust_visibility` | `false` | Also make verification a real gate. See below |
 
 The screening channel is set so that **everyone can see it, but only the bot

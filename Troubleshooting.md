@@ -125,10 +125,12 @@ missing? Refresh Discord with **Ctrl+R**. See [[Moderation]].
 
 ## Temporary voice channels misbehave
 
-1. **Joining a hub does nothing.** The bot needs **Manage Channels** and **Move Members**, and to be able to see the hub's category.
+1. **Joining a hub does nothing.** The bot needs **Manage Channels** and **Move Members**, and to be able to see the hub's category. The bot's log says `Missing Permissions`.
+   - In a **private category** (`@everyone` denied View Channel), give the bot's **PariahBot** role its own override on the category allowing **View Channel**. The bot copies the category's permissions onto each new channel, and Discord won't let it copy a permission it can't use there itself.
 2. **`/vc` says "Run this in #channel's own chat".** Run it from the text box inside your voice channel.
 3. **`/vc` says admins turned that control off.** See `/voice list`, and `/voice owner-control` to turn it back on.
 4. **A new channel ignores a hub change.** Hub settings apply to channels created afterwards.
+5. **A new channel has no `/vc` guide in its chat.** The bot needs **Send Messages** and **Embed Links** in the hub's category. The channel still works without it.
 
 The full table is on [[Temp-Voice-Channels]].
 

@@ -10,6 +10,7 @@ creates a voice channel just for them, moves them into it, and makes them its
 
 - **The new channel** is named from the hub's **name template**: by default **🔊 *their name*'s channel**. It starts at the hub's **default user limit**, goes in the hub's category (or the one you choose), and copies that category's permissions.
 - **The owner can manage their own channel** with `/vc`, and nobody else's.
+- **The bot posts a guide in the new channel's chat.** It names the owner, lists the `/vc` commands the owner can use and the one anyone in the channel can (`/vc claim`), and says to run them in that chat. Controls an admin has turned off are left out. There's no guide while the feature is switched off ([[Feature-Switches]]).
 - **Empty channels are deleted** as soon as the last person leaves.
   - Channels that emptied while the bot was offline are cleaned up when it starts, or the next time someone uses the hub.
   - Channels deleted by hand are simply forgotten.

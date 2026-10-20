@@ -51,7 +51,7 @@ working.
 | Permission | Used by | What for |
 | --- | --- | --- |
 | View Channels | Everything | Seeing the channels it works in |
-| Send Messages | Everything | Command replies, role menus, alerts, verification, honeypot, level-ups, giveaways, stream and Instagram alerts |
+| Send Messages | Everything | Command replies, role menus, alerts, verification, honeypot, level-ups, giveaways, stream and Instagram alerts, the `/vc` guide in new temp channels |
 | Embed Links | Most commands | Embeds, which nearly every reply and alert uses |
 | Read Message History | `/autodelete`, giveaways, role menus, captcha | Reading channel backlog and pins (`/autodelete`); finding messages the bot posted earlier, to edit or replace them |
 | Manage Channels | `/voice`, temp channels, `/vc`, `/alerts`, `/security` | Creating and deleting channels and categories: hubs, temp channels, the default alert channel, the screening and honeypot channels. `/vc name` and `/vc limit` |

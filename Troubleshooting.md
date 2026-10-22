@@ -158,7 +158,9 @@ Work through these in order:
 
 The ping arrives without notifying anyone? The ping role isn't mentionable.
 Enable *Allow anyone to @mention this role*, or give the bot **Mention
-Everyone**.
+Everyone**. To keep members from pinging the role, give the bot that permission
+in the alert channel only (*Edit Channel → Permissions → PariahBot*). The bot
+checks it there, and never pings `@everyone`.
 
 ## Instagram posts don't appear
 

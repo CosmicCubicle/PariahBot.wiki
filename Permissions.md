@@ -78,7 +78,10 @@ a feature.
 | Apps | Use Application Commands, Use Activities |
 
 ¹ `/streamers`, `/instagram` and `/rss` use it to ping a role that isn't set to *Allow
-anyone to @mention this role*. Without it, make the ping role mentionable.
+anyone to @mention this role*. Without it, make the ping role mentionable. It can be
+granted in the alert channels alone (a channel override for the bot's role), which
+lets the bot ping roles members can't. Every alert limits its mentions to its ping
+roles, so the bot never pings `@everyone` or `@here`.
 
 ### Deliberately left out
 

@@ -96,6 +96,7 @@ The setup steps need a mod or an admin. See
 - The ping roles are the only thing an alert ever pings. The streamer is named in the embed, where a mention doesn't notify them.
 - The bot checks up front that it can **View Channel**, **Send Messages** and **Embed Links** there, and refuses with the fix if not.
 - If a ping role isn't mentionable, the reply warns you. Turn on *Allow anyone to @mention this role* in its settings, or give the bot **Mention Everyone**.
+- To ping a role members can't ping themselves (an integration role like *Twitch Subscriber*, say), leave it unmentionable and give the bot **Mention @everyone, @here, and All Roles** in the alert channel only: *Edit Channel → Permissions → PariahBot*. The bot only ever pings its ping roles, never `@everyone`.
 - Live alerts and upload alerts both post here.
 
 ### Ping more than one role

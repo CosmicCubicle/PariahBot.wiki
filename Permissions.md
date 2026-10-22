@@ -105,7 +105,7 @@ doesn't work.
 | Banned words (`/bannedwords`) | Manage Server | An admin alert destination, to see the reports |
 | Message auto-deletion (`/autodelete`) | Manage Messages, Read Message History | — |
 | Admin alerts (`/alerts`) | Manage Channels (only for the default channel) | — |
-| Stream alerts (`/streamers`) | Send Messages, Embed Links | Mention Everyone, or a mentionable ping role |
+| Stream alerts (`/streamers`) | Send Messages, Embed Links | Mention Everyone, or mentionable ping roles |
 | Instagram alerts (`/instagram`) | Send Messages, Embed Links | Mention Everyone, or a mentionable ping role |
 | RSS feeds (`/rss`) | Send Messages, Embed Links, in each feed's channel | Mention Everyone, or a mentionable ping role |
 | Giveaways (`/giveaway`) | Send Messages, Embed Links, Read Message History | — |

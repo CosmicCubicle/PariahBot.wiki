@@ -186,10 +186,13 @@ Full setup, including the API credentials the host needs, is on
 | `unlink [platform]` | Anyone | Remove your own links (one platform, or all) |
 | `add <platform> <account> [member]` | Mod | Add any channel, with no streamer role needed. `member` is optional |
 | `remove [member] [account] [platform]` | Mod | Remove everything attached to a `member`, **or** one `account` (pick from the suggestions; a typed name also needs `platform`) |
-| `channel <channel> [ping_role]` | Mod | Where alerts post, and an optional role to ping. Checks the bot can post there |
-| `message <text>` | Mod | Custom text for alerts. The ping role is still pinged. Placeholders: `{name}` `{title}` `{url}` `{platform}` `{role}` |
+| `channel <channel> [ping_role]` | Mod | Where alerts post. `ping_role` adds a role to the pings, keeping the others. Checks the bot can post there |
+| `ping add <role>` | Mod | Ping another role with each alert, up to 10 |
+| `ping remove <role>` | Mod | Stop pinging a role |
+| `ping clear` | Mod | Stop pinging every role. Alerts still post |
+| `message <text>` | Mod | Custom text for alerts. The ping roles are still pinged. Placeholders: `{name}` `{title}` `{url}` `{platform}` `{role}` |
 | `clear-message` | Mod | Back to just the ping |
-| `disable` | Mod | Stop all alerts in this server. The list is kept |
+| `disable` | Mod | Stop all alerts in this server and clear the ping roles. The list is kept |
 | `list` | Mod | Settings, which platforms are on, and every streamer with how they were added |
 
 `account` is a Twitch username, or a YouTube `@handle`, channel link or `UC…`

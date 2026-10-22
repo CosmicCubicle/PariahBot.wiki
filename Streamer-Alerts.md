@@ -92,15 +92,36 @@ The setup steps need a mod or an admin. See
 /streamers channel channel:#live-now ping_role:@Stream-Notify
 ```
 
-- `ping_role` is optional, and is the only thing an alert ever pings. The streamer is named in the embed, where a mention doesn't notify them.
+- `ping_role` is optional, and **adds** a role to the pings. Roles already added are kept. Leaving it out changes nothing about the pings.
+- The ping roles are the only thing an alert ever pings. The streamer is named in the embed, where a mention doesn't notify them.
 - The bot checks up front that it can **View Channel**, **Send Messages** and **Embed Links** there, and refuses with the fix if not.
-- If the ping role isn't mentionable, the reply warns you. Turn on *Allow anyone to @mention this role* in its settings, or give the bot **Mention Everyone**.
+- If a ping role isn't mentionable, the reply warns you. Turn on *Allow anyone to @mention this role* in its settings, or give the bot **Mention Everyone**.
 - Live alerts and upload alerts both post here.
+
+### Ping more than one role
+
+Each alert can ping up to **10 roles**, all together:
+
+```
+/streamers ping add role:@Stream-Notify
+/streamers ping add role:@Subscribers
+```
+
+| Command | Effect |
+| --- | --- |
+| `/streamers ping add role:@Role` | Ping another role with each alert |
+| `/streamers ping remove role:@Role` | Stop pinging a role |
+| `/streamers ping clear` | Stop pinging every role. Alerts still post |
+
+- `@everyone` can't be a ping role. Make a role for people who want stream pings instead.
+- A ping role deleted from the server is skipped, and `/streamers list` still shows it until you `/streamers ping clear` (or remove it on the dashboard).
+- `/streamers disable` clears the ping roles along with the channel.
+- **Upgrading from an older version:** a server's existing ping role becomes the first on its list. Nothing to do.
 
 ### Custom message (optional)
 
-By default an alert's text is just the ping role. Set your own message, and the
-role is still pinged:
+By default an alert's text is just the ping roles. Set your own message, and the
+roles are still pinged:
 
 ```
 /streamers message text:{role} {name} is live on {platform}: {title}
@@ -116,10 +137,10 @@ Which posts as:
 | `{title}` | The stream or video title |
 | `{url}` | The link |
 | `{platform}` | Twitch or YouTube |
-| `{role}` | The ping role's mention |
+| `{role}` | Every ping role's mention, together |
 
-- **Where the ping goes:** where you put `{role}`. Without it, the ping goes at the start. With no ping role set, the message posts without a ping.
-- **Only the ping role ever notifies anyone.** `@everyone`, `@here` or other mentions in your message show as text but don't ping.
+- **Where the ping goes:** where you put `{role}`. Without it, the ping goes at the start. With no ping roles set, the message posts without a ping.
+- **Only the ping roles ever notify anyone.** `@everyone`, `@here` or other mentions in your message show as text but don't ping.
 - **A misspelt placeholder** like `{titel}` is refused, with the list of valid ones.
 - **The reply shows a preview** with sample values, so you can check it.
 - **`/streamers clear-message`** goes back to just the ping. `/streamers list` shows the current message. `/streamers disable` keeps it.
@@ -165,7 +186,7 @@ of silently never alerting.
 /streamers list
 ```
 
-This shows the alert channel, the ping role, the streamer role, whether **Twitch**
+This shows the alert channel, the ping roles, the streamer role, whether **Twitch**
 and **YouTube** are switched on for this bot, and every streamer on the list.
 Each streamer is marked *streamer role* or *added by admin*.
 
@@ -197,7 +218,7 @@ Each streamer is marked *streamer role* or *added by admin*.
 | `/streamers unlink [platform]` | Anyone | Removes your own links, for one platform or all of them. Admin-added entries for you stay, and the reply says so. |
 | `/streamers remove member:@User` | Admin | Removes **everything** attached to that member, self-linked or admin-added, on both platforms. |
 | `/streamers remove account:<pick>` | Admin | Removes one channel. Start typing and **pick from the suggestions**. If you type a name instead, also set `platform:`. |
-| `/streamers disable` | Admin | Stops all alerts in this server. The list is kept, and `/streamers channel` turns alerts back on. |
+| `/streamers disable` | Admin | Stops all alerts in this server and clears the ping roles. The list is kept, and `/streamers channel` turns alerts back on. |
 
 How self-links and admin adds interact:
 
@@ -243,13 +264,13 @@ Pacific, Twitch keeps working, and the log shows `YouTube refused the request
 - **The `/live` page check isn't an official API.** It's how 24/7 and long-running YouTube streams are found. If YouTube changes that page, the check quietly finds nothing, and only streams still in the channel's feed (its 15 newest videos, from the last 7 days) are announced. Streams started fresh each time are unaffected either way.
 - **A 24/7 stream is announced once**, when the bot first sees it, not again each day.
 - **Every YouTube upload is announced, Shorts included.** There's no filter yet.
-- **Live and upload alerts share one channel and one ping role.**
+- **Live and upload alerts share one channel and the same ping roles.**
 
 ---
 
 ## Testing it
 
-Point `/streamers channel` at a **private test channel with no ping role**, then
+Point `/streamers channel` at a **private test channel**, with `/streamers ping clear` so nobody is pinged, then
 add a channel that uploads constantly. News channels post every 10–20 minutes:
 
 ```

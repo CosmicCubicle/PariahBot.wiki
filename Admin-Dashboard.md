@@ -29,7 +29,7 @@ It's **off by default.**
 | **General** | Missing bot permissions, alert channel and DM recipients, member/streamer roles, admin and mod roles | All of those |
 | **Features** | Every switchable feature set, whether it is on, and which commands it covers | Switch any feature set on or off. See [[Feature-Switches]] |
 | **Banned words** | On/off, lists, custom words | Turn on/off, pick lists, add/remove words. AutoMod updates straight away |
-| **Stream, Instagram & RSS** | Each feature's channel, ping role, custom message and list | All of those, and add/remove streamers, accounts and feeds |
+| **Stream, Instagram & RSS** | Each feature's channel, ping role (several for stream alerts), custom message and list | All of those, and add/remove streamers, accounts and feeds |
 | **Auto-delete** | Every channel it's on in | Set or turn off |
 | **Moderation** | Automatic timeouts, appeal note, temporary bans, the latest 25 cases | Automatic timeouts, appeal note, remove a case |
 | **Logging** | Each [[Server-Log]] section: on or off, its channel, and anything stopping it (a missing permission, a deleted channel) | Pick each section's channel, switch sections on and off |

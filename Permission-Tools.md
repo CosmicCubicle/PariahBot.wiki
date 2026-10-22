@@ -113,6 +113,18 @@ Channel** wherever it changes things. It also has to hold each permission it
 sets: to hide a channel it needs *View Channel* there, and to toggle speaking
 it needs *Send Messages* (and *Speak*). See [[Permissions]].
 
+## From the dashboard
+
+The [[Admin-Dashboard]]'s **Permissions** tab does the same things with the same rules:
+
+- **Who can use a channel:** the report, for any channel or category.
+- **Change access:** hide, show, stop speaking or let speak, for `@everyone` or a role, with a box to include every channel in a category.
+- **Copy a role:** pick the roles and mode, then **Preview**. **Confirm** checks everything again before changing anything.
+
+- **Roles only, no members:** the dashboard only lets you pick roles. Use `/perms` in Discord for a single member.
+- **No staff check:** the dashboard is for admins, so mods' restrictions on staff don't come up.
+- **Recorded the same way:** every change goes in the command audit log and the admin alerts.
+
 ## Switching it off
 
 `/setup feature disable feature:Permission tools`. See [[Feature-Switches]].

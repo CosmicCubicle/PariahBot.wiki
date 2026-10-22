@@ -32,6 +32,7 @@ It's **off by default.**
 | **Stream, Instagram & RSS** | Each feature's channel, ping role, custom message and list | All of those, and add/remove streamers, accounts and feeds |
 | **Auto-delete** | Every channel it's on in | Set or turn off |
 | **Moderation** | Automatic timeouts, appeal note, temporary bans, the latest 25 cases | Automatic timeouts, appeal note, remove a case |
+| **Permissions** | Who can use any channel or category: each role grouped by access, plus member overrides. Copy's preview | Hide or show a channel or category, stop or let a role speak (optionally across a whole category), copy one role's permissions and channel access onto another. See [[Permission-Tools]] |
 | **Logging** | Each [[Server-Log]] section: on or off, its channel, and anything stopping it (a missing permission, a deleted channel) | Pick each section's channel, switch sections on and off |
 | **Voice** | Live temp channels (owner, members, limit, locked), owner controls, every hub and its settings, hubs whose channel was deleted | Close or transfer a live channel, switch owner controls, edit/remove/restore hubs, add an existing channel as a hub, create a new hub |
 | **Giveaways & more** | Active giveaways, verification and honeypot, level leaderboard | End a giveaway, disable verification or the honeypot |

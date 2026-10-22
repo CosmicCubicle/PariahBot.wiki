@@ -38,6 +38,7 @@ and what to check when it doesn't work.
 | **[[Role-Menus]]** | `/roles` | Menus where members pick their own roles |
 | **[[Verification]]** | `/security captcha` | New members pass a quick check to get the member role, optionally hiding the server until they do |
 | **[[Honeypot]]** | `/security honeypot` | A trap channel that removes spam bots who post in it |
+| **[[Permission-Tools]]** | `/perms` | Report who can use a channel or category, hide or show it, toggle who can speak, and copy one role's access to another |
 | **[[Moderation]]** | `/mod`, right-click | Warn, kick, ban (permanent or temporary), softban and time out members, with safety checks, each member's history, and automatic timeouts for repeated warnings |
 | **[[Banned-Words]]** | `/bannedwords` | Blocks messages with banned words through Discord AutoMod |
 | **[[Auto-Delete]]** | `/autodelete` | Deletes a channel's messages after a set time or count |

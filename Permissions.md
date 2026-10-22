@@ -141,7 +141,7 @@ step 4.
 | **Everyone** | `/help`, `/ping`, `/level`, the captcha's *Start verification* button, giveaway *Enter* buttons, role menus |
 | **Temp channel owner** | `/vc` in the channel they own. Admins can switch off each control except `claim` with `/voice owner-control` |
 | **Members with the streamer role** | `/streamers link`, `/streamers unlink` |
-| **Mods**: any mod role from `/setup mod-role add`, or any admin | Everything marked *(Mod)*: `/mod` (warn, kick, ban, softban, unban, timeout, untimeout, history), the right-click **Kick member**, **Ban member** and **Timeout member**, `/alerts`, `/autodelete`, `/voice`, `/roles`, `/streamers add/remove/channel/message/clear-message/disable/list`, `/perms report/hide/show/speak`, `/instagram`, `/rss`, `/giveaway`, and `/bannedwords word add/remove` and `status` |
+| **Mods**: any mod role from `/setup mod-role add`, or any admin | Everything marked *(Mod)*: `/mod` (warn, kick, ban, softban, unban, timeout, untimeout, history), the right-click **Kick member**, **Ban member** and **Timeout member**, `/alerts`, `/autodelete`, `/voice`, `/roles`, `/streamers add/remove/channel/ping/message/clear-message/disable/list`, `/perms report/hide/show/speak`, `/instagram`, `/rss`, `/giveaway`, and `/bannedwords word add/remove` and `status` |
 | **Admins**: Discord's Administrator permission, **or** any admin role from `/setup admin-role add` | Everything mods can, plus everything marked *(Admin)*: `/setup`, `/security`, `/logging`, `/perms copy`, `/mod config` and `/mod remove-case`, `/bannedwords enable/disable/list`, and the [[Admin-Dashboard]] |
 
 The [[Admin-Dashboard]] follows the **Admins** row: mods don't get it.

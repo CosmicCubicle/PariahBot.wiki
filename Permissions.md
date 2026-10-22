@@ -55,7 +55,7 @@ working.
 | Embed Links | Most commands | Embeds, which nearly every reply and alert uses |
 | Read Message History | `/autodelete`, giveaways, role menus, captcha | Reading channel backlog and pins (`/autodelete`); finding messages the bot posted earlier, to edit or replace them |
 | Manage Channels | `/voice`, temp channels, `/vc`, `/alerts`, `/security` | Creating and deleting channels and categories: hubs, temp channels, the default alert channel, the screening and honeypot channels. `/vc name` and `/vc limit` |
-| Manage Roles | `/setup`, role menus, captcha, `/vc`, `/roles`, `/security` | Creating roles (`/setup`), granting roles (role menus, captcha), and channel permission overwrites (`/vc lock`, `/roles apply-channel-defaults`, the screening and honeypot channels) |
+| Manage Roles | `/setup`, role menus, captcha, `/vc`, `/roles`, `/security`, `/perms` | Creating roles (`/setup`), granting roles (role menus, captcha), editing a role's permissions (`/perms copy`), and channel permission overwrites (`/vc lock`, `/roles apply-channel-defaults`, `/perms`, the screening and honeypot channels) |
 | Move Members | Temp channels, `/vc kick` | Moving members into their new temp channel, and out of it |
 | Connect | `/vc lock`, `/vc unlock` | Discord only lets a bot set a permission it holds itself. The bot grants itself Connect before denying it to `@everyone` |
 | Manage Messages | `/autodelete` | Deleting other people's messages |
@@ -102,6 +102,7 @@ doesn't work.
 | Captcha (`/security captcha`) | Manage Roles, Manage Channels, Read Message History | Bot's role above the member role |
 | Honeypot (`/security honeypot`) | Ban Members, Manage Channels, Manage Roles | Bot's role above anyone it should remove |
 | Moderation (`/mod`, right-click actions) | Kick Members, Ban Members, Timeout Members | Bot's role above the target. The moderator must also outrank them |
+| Permission tools (`/perms`) | Manage Roles | The bot holds each permission it sets, in that channel. For `copy`, the bot's role and the admin's highest role are above the target role |
 | Banned words (`/bannedwords`) | Manage Server | An admin alert destination, to see the reports |
 | Message auto-deletion (`/autodelete`) | Manage Messages, Read Message History | — |
 | Admin alerts (`/alerts`) | Manage Channels (only for the default channel) | — |
@@ -140,8 +141,8 @@ step 4.
 | **Everyone** | `/help`, `/ping`, `/level`, the captcha's *Start verification* button, giveaway *Enter* buttons, role menus |
 | **Temp channel owner** | `/vc` in the channel they own. Admins can switch off each control except `claim` with `/voice owner-control` |
 | **Members with the streamer role** | `/streamers link`, `/streamers unlink` |
-| **Mods**: any mod role from `/setup mod-role add`, or any admin | Everything marked *(Mod)*: `/mod` (warn, kick, ban, softban, unban, timeout, untimeout, history), the right-click **Kick member**, **Ban member** and **Timeout member**, `/alerts`, `/autodelete`, `/voice`, `/roles`, `/streamers add/remove/channel/message/clear-message/disable/list`, `/instagram`, `/rss`, `/giveaway`, and `/bannedwords word add/remove` and `status` |
-| **Admins**: Discord's Administrator permission, **or** any admin role from `/setup admin-role add` | Everything mods can, plus everything marked *(Admin)*: `/setup`, `/security`, `/logging`, `/mod config` and `/mod remove-case`, `/bannedwords enable/disable/list`, and the [[Admin-Dashboard]] |
+| **Mods**: any mod role from `/setup mod-role add`, or any admin | Everything marked *(Mod)*: `/mod` (warn, kick, ban, softban, unban, timeout, untimeout, history), the right-click **Kick member**, **Ban member** and **Timeout member**, `/alerts`, `/autodelete`, `/voice`, `/roles`, `/streamers add/remove/channel/message/clear-message/disable/list`, `/perms report/hide/show/speak`, `/instagram`, `/rss`, `/giveaway`, and `/bannedwords word add/remove` and `status` |
+| **Admins**: Discord's Administrator permission, **or** any admin role from `/setup admin-role add` | Everything mods can, plus everything marked *(Admin)*: `/setup`, `/security`, `/logging`, `/perms copy`, `/mod config` and `/mod remove-case`, `/bannedwords enable/disable/list`, and the [[Admin-Dashboard]] |
 
 The [[Admin-Dashboard]] follows the **Admins** row: mods don't get it.
 Server admins sign in and see only the servers they admin, checked against

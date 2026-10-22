@@ -38,6 +38,7 @@ always there — it is the only way back.
 | RSS and Atom feeds | `/rss` | On |
 | Instagram alerts | `/instagram` | On |
 | Server log | `/logging` | On, with every section off until you pick a channel |
+| Permission tools | `/perms` | On |
 
 Banned words is the only one that starts off, because switching it on creates
 real AutoMod rules in your server. Everything else is on until you say

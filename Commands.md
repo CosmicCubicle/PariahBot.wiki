@@ -98,6 +98,18 @@ Full guide: [[Verification]] and [[Honeypot]].
 | `honeypot disable` | Stop using the honeypot |
 | `status` | Both features' current state |
 
+### `/perms` — channel and category permissions
+
+| Subcommand | Who | Effect |
+| --- | --- | --- |
+| `report <channel>` | Mod | Who can see, send messages in, and (voice) connect and speak in a channel or category |
+| `hide <channel> <target> [include_channels]` | Mod | Hide it from a role or member. Mods can't target staff |
+| `show <channel> <target> [include_channels]` | Mod | Show it to a role or member, with message history |
+| `speak <channel> <target> [allowed] [include_channels]` | Mod | Toggle sending messages (and talking, in voice). `allowed` sets it instead. Mods can't stop staff speaking |
+| `copy <from> <to> [mode]` | Admin | Copy a role's permissions and channel access. `mode`: `add` (default) or `replace`. Preview and Confirm first |
+
+`include_channels:True` on a category also changes every channel in it. See [[Permission-Tools]].
+
 ### `/mod` — kick, ban and timeout
 
 Full guide: [[Moderation]].

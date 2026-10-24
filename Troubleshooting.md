@@ -15,6 +15,33 @@ to act on.
 The others fail at the moment of use, which is why this is the first thing to
 check.
 
+## A feature fails on one channel, and the log says `Missing Access`
+
+**The bot can't see that channel.** `Missing Access` (Discord error 50001) means
+the channel is invisible to it, which it hits *before* any other permission
+matters — so the bot can hold **Manage Channels** server-wide and still be
+refused on one channel.
+
+A channel's own permissions override the role's. This is most common in a server
+where **`@everyone` has no server-wide View Channel**, which is what
+`/security captcha setup adjust_visibility:true` sets up: from then on, **every
+channel without an explicit grant is invisible to the bot**.
+
+**Fix, one channel:** open it → *Edit Channel* → *Permissions* → add
+**PariahBot** → allow **View Channel** (plus whatever that feature needs — see
+[[Permissions]]).
+
+**Fix, properly:** grant the **PariahBot** role **View Channel** server-wide, or
+on each category you want it working in. That settles every feature at once
+instead of one channel at a time.
+
+Worth knowing the difference between the two errors you'll see in the host log:
+
+| Error | Means |
+| --- | --- |
+| `Missing Access` (50001) | The bot can't see the channel at all |
+| `Missing Permissions` (50013) | It can see the channel but lacks one specific permission there |
+
 ## Commands don't appear in a server
 
 Work through these in order:

@@ -98,6 +98,21 @@ Discord requires it for AutoMod.
 The same information the other way round: what to check when one feature
 doesn't work.
 
+> **Check the channel, not just the role.** A permission on the **PariahBot**
+> role is the *starting* point; a channel's own permissions override it. The
+> bot can hold **Manage Channels** server-wide and still be refused on one
+> channel.
+>
+> This bites hardest in a server where `@everyone` has **no server-wide View
+> Channel** — the setup `/security captcha setup adjust_visibility:true`
+> creates, among others. There, **every channel without an explicit grant is
+> invisible to the bot**, whatever its role says, and features fail with
+> `Missing Access` rather than a permission error. The host log records those.
+>
+> The reliable fix is to grant the **PariahBot** role **View Channel**
+> server-wide, or on each category you want it working in. That resolves the
+> whole class at once rather than one channel at a time.
+
 | Feature | Bot permissions | Also needs |
 | --- | --- | --- |
 | Temporary voice channels (`/voice`, `/vc`) | Manage Channels, Move Members, Connect, Manage Roles | — |
@@ -106,7 +121,7 @@ doesn't work.
 | Honeypot (`/security honeypot`) | Ban Members, Manage Channels, Manage Roles | Bot's role above anyone it should remove |
 | Moderation (`/mod`, right-click actions) | Kick Members, Ban Members, Timeout Members | Bot's role above the target. The moderator must also outrank them |
 | Permission tools (`/perms`) | Manage Roles | The bot holds each permission it sets, in that channel. For `copy`, the bot's role and the admin's highest role are above the target role |
-| Member count channels (`/membercount`) | Manage Channels, Manage Roles, Connect | Connect is needed to *deny* it to @everyone, which is what makes the counter a locked label. The bot can only set a permission it holds itself |
+| Member count channels (`/membercount`) | View Channel, Manage Channels, Manage Roles, Connect, **on the counter channel** | Connect is needed to *deny* it to @everyone, which is what makes the counter a locked label — the bot can only set a permission it holds itself. See [[Member-Count-Channels]] |
 | Banned words (`/bannedwords`) | Manage Server | An admin alert destination, to see the reports |
 | Message auto-deletion (`/autodelete`) | Manage Messages, Read Message History | — |
 | Admin alerts (`/alerts`) | Manage Channels (only for the default channel) | — |

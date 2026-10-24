@@ -10,8 +10,9 @@ channel, so it reads as a label.
 /membercount list
 ```
 
-Admin only. Needs **Manage Channels**, **Manage Roles** and **Connect** — see
-[[Permissions]].
+Admin only. The bot needs **View Channel**, **Manage Channels**, **Manage
+Roles** and **Connect** — and it needs them **on the counter channel itself**,
+not just server-wide. See [Permissions, below](#permissions).
 
 ---
 
@@ -87,11 +88,34 @@ channel is left in place**, with whatever name it last had — delete or rename 
 yourself. If you delete the channel in Discord instead, the bot notices on its
 next sweep and forgets it.
 
+## Permissions
+
+On the **counter channel** (inherited from its category is fine):
+
+| Permission | Why |
+| --- | --- |
+| **View Channel** | Without it the bot can’t see the channel at all, and the rename fails before any other permission matters |
+| **Manage Channels** | Creating the channel, and renaming it on every sweep — the rename *is* the feature |
+| **Manage Roles** | Setting the channel's permissions: denying `Connect` to `@everyone` for the lock, and granting the bot its own access |
+| **Connect** | To *deny* `Connect` to `@everyone`, the bot has to hold it — Discord only lets you set a permission you already have. Same reason `/vc lock` needs it |
+
+> **Server-wide is not enough.** These have to be *effective on the counter
+> channel*. In a server where `@everyone` has no server-wide **View Channel**,
+> a channel with no explicit grant is invisible to the bot however many
+> permissions its role has. Granting the **PariahBot** role **View Channel**
+> server-wide, or on the categories you want it working in, fixes this for
+> every feature at once.
+
+No extra gateway intent is needed, except for the online and offline counters
+(see above).
+
 ## Troubleshooting
 
 | Problem | Why |
 | --- | --- |
-| The name never changes | Give it 20 minutes. If it still doesn't, check the bot has **Manage Channels** on that channel |
+| The name never changes | Give it 20 minutes — it is never instant. If it still doesn't, see the next two rows |
+| The name never changes, and the host log says `Missing Access` | The bot can't see the channel. Open it → *Edit Channel* → *Permissions*, add **PariahBot**, and allow **View Channel**, **Connect** and **Manage Channels**. Most likely in a server where `@everyone` has no server-wide **View Channel** |
+| The counter was created but still shows the first number | Its permissions were only half set: `@everyone` was denied `Connect` but the bot never got its own access, so it can't rename what it made. Same fix as the row above |
 | Members can join the counter | The bot couldn't set permissions — it needs **Manage Roles** and **Connect**. `/membercount add` warns when this happens |
 | Online/offline were refused | The host hasn't set `MEMBER_COUNT_PRESENCE` and switched on Presence Intent |
 | The number is far too low | Fixed in #105. The bot now loads the full member list before counting; before that it counted only the members it happened to have seen. If you still see this, the member fetch is failing — the host log says so |

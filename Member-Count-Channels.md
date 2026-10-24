@@ -94,5 +94,6 @@ next sweep and forgets it.
 | The name never changes | Give it 20 minutes. If it still doesn't, check the bot has **Manage Channels** on that channel |
 | Members can join the counter | The bot couldn't set permissions — it needs **Manage Roles** and **Connect**. `/membercount add` warns when this happens |
 | Online/offline were refused | The host hasn't set `MEMBER_COUNT_PRESENCE` and switched on Presence Intent |
+| The number is far too low | Fixed in #105. The bot now loads the full member list before counting; before that it counted only the members it happened to have seen. If you still see this, the member fetch is failing — the host log says so |
 | A role counter shows nothing | The role was deleted. The bot leaves the name alone rather than writing `0` |
 | All counters stopped | The feature may be switched off — check `/setup feature list` |

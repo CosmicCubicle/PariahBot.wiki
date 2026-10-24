@@ -54,6 +54,7 @@ chmod 600 /opt/PariahBot/hom.env
 | `YOUTUBE_API_KEY` | No | YouTube Data API v3 key. Turns on YouTube live and upload alerts. Restrict it to that one API. See [[Streamer-Alerts]]. |
 | `INSTAGRAM_ACCESS_TOKEN` | No | A Meta **System User** token that never expires. With `INSTAGRAM_BUSINESS_ACCOUNT_ID`, turns on Instagram post alerts. Treat it like the bot token. See [[Instagram-Alerts]]. |
 | `INSTAGRAM_BUSINESS_ACCOUNT_ID` | No | The Instagram user ID of the host's own Business/Creator account (its Page's `instagram_business_account`, not the Page ID). See [[Instagram-Alerts]]. |
+| `MEMBER_COUNT_PRESENCE` | No | `true` turns on the **online** and **offline** counters in [[Member-Count-Channels]]. The bot then asks Discord for the privileged Presence intent, so switch on **Presence Intent** in the Developer Portal first, or the bot can’t connect. Blank: every other counter still works. |
 | `SERVER_LOG_MESSAGE_CONTENT` | No | `true` adds the text of edited and deleted messages to the [[Server-Log]]. The bot then asks Discord for the privileged Message Content intent, so switch on **Message Content Intent** in the Developer Portal first, or the bot can't connect. Blank: who, where and when only. |
 | `PARIAHBOT_DB_FILE` | No | **Development only — leave blank.** Points the SQLite database at another file. The test suite sets it per test file so running tests never touches the real database, and the old-schema migration drill uses it for a scratch copy. Blank means `data/pariahbot.sqlite`. |
 

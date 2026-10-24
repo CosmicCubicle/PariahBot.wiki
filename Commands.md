@@ -110,6 +110,21 @@ Full guide: [[Verification]] and [[Honeypot]].
 
 `include_channels:True` on a category also changes every channel in it. See [[Permission-Tools]].
 
+### `/membercount` — member count channels
+
+Admin only.
+
+| Subcommand | Effect |
+| --- | --- |
+| `add <type> [role] [channel] [category] [template]` | Add a counter. Makes the voice channel for you in `category`, or uses `channel` if you pass one. `role` only for the "Members in a role" type |
+| `rename <channel> <template>` | Change a counter’s name. `template` needs `{count}` |
+| `remove <channel>` | Stop using a channel as a counter. The channel is kept |
+| `list` | Every counter and its current value |
+
+Counters update **every 20 minutes** and cannot be refreshed by hand — Discord
+rate-limits channel renames. Online and offline counters need a host setting.
+See [[Member-Count-Channels]].
+
 ### `/mod` — kick, ban and timeout
 
 Full guide: [[Moderation]].

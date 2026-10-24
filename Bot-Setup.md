@@ -19,7 +19,7 @@ Members**, for the server log's joins and leaves. Switch it on once:
 
 1. Still in the Developer Portal, open **Bot** and scroll to **Privileged Gateway Intents**.
 2. Switch on **Server Members Intent**.
-3. Leave **Presence Intent** off. Leave **Message Content Intent** off too, unless you'll set `SERVER_LOG_MESSAGE_CONTENT` to log the text of edited and deleted messages (see [[Server-Log]]).
+3. Leave **Presence Intent** off, unless you want the **online** and **offline** counters in [[Member-Count-Channels]] — those need it, and `MEMBER_COUNT_PRESENCE=true` in `hom.env`. Leave **Message Content Intent** off too, unless you’ll set `SERVER_LOG_MESSAGE_CONTENT` to log the text of edited and deleted messages (see [[Server-Log]]).
 4. Click **Save Changes**.
 
 **Without it, the bot can't connect.** Discord refuses the login, and the bot

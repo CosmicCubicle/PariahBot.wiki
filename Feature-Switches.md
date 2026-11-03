@@ -40,6 +40,7 @@ always there — it is the only way back.
 | Server log | `/logging` | On, with every section off until you pick a channel |
 | Permission tools | `/perms` | On |
 | Member count channels | `/membercount` | On |
+| Support tickets | `/ticket setup`, `/ticket open`, the *Open a ticket* button | On, with no tickets until you run `/ticket setup` |
 
 Banned words is the only one that starts off, because switching it on creates
 real AutoMod rules in your server. Everything else is on until you say
@@ -70,6 +71,7 @@ it does not abandon something a member is waiting on:
   empty; joining a hub just stops creating new ones
 - **auto-delete** stops deleting immediately, and the channels stay configured
 - **role menus** stay posted, and tell anyone who clicks that the feature is off
+- **support tickets** that are open keep working: members and staff can still close them, and staff can still claim, reopen, add people and list them. Only opening a new ticket and `/ticket setup` stop. That is why `/ticket` isn't marked ⛔ in `/help` when tickets are off: most of it still works
 
 **Banned words is the exception that reaches your server.** Its AutoMod rules
 are switched off in Server Settings → AutoMod rather than deleted, so any

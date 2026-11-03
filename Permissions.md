@@ -40,8 +40,8 @@ Features are still built to avoid privileged intents where they can:
 
 There are two sets, each with an invite link on [[Bot-Setup]]:
 
-- **Required (14 permissions):** the ones PariahBot's code actually uses.
-- **Recommended (34 permissions):** the required 14, plus 20 commonly granted extras. This is the standard invite.
+- **Required (17 permissions):** the ones PariahBot's code actually uses.
+- **Recommended (34 permissions):** the required 17, plus 17 commonly granted extras. This is the standard invite.
 
 ### Required: each permission and what it's for
 
@@ -64,6 +64,9 @@ working.
 | Kick Members | `/mod kick`, **Kick member** | Kicking a member |
 | Timeout Members | `/mod timeout`, `/mod untimeout`, **Timeout member** | Timing a member out, and ending it early |
 | View Audit Log | `/logging` (server log) | Seeing kicks, bans, role and channel changes, and members' role changes, with who made them. Discord has no other source for a kick |
+| Create Private Threads | `/ticket` | Each support ticket is a private thread in the ticket channel |
+| Send Messages in Threads | `/ticket` | Posting in ticket threads: the welcome message, claims, closing and reopening |
+| Manage Threads | `/ticket` | Locking a closed ticket, so a member can't reopen it just by posting, and unlocking it again on reopen |
 
 ### Recommended: the extras
 
@@ -73,7 +76,7 @@ a feature.
 | Area | Also granted |
 | --- | --- |
 | General | Create Invite, Change Nickname, Manage Nicknames |
-| Text | Mention @everyone, @here and All Roles¹, Attach Files, Add Reactions, Pin Messages, Bypass Slowmode, Send Voice Messages, Create Polls, Send Messages in Threads, Create Public Threads, Create Private Threads, Manage Threads and Posts |
+| Text | Mention @everyone, @here and All Roles¹, Attach Files, Add Reactions, Pin Messages, Bypass Slowmode, Send Voice Messages, Create Polls, Create Public Threads |
 | Voice | Speak, Mute Members, Deafen Members, Set Voice Channel Status |
 | Apps | Use Application Commands, Use Activities |
 
@@ -128,6 +131,7 @@ doesn't work.
 | Stream alerts (`/streamers`) | Send Messages, Embed Links | Mention Everyone, or mentionable ping roles |
 | Instagram alerts (`/instagram`) | Send Messages, Embed Links | Mention Everyone, or a mentionable ping role |
 | RSS feeds (`/rss`) | Send Messages, Embed Links, in each feed's channel | Mention Everyone, or a mentionable ping role |
+| Support tickets (`/ticket`) | Create Private Threads, Send Messages in Threads, Manage Threads, **in the ticket channel**; Send Messages, Embed Links there and in the log channel | Staff must be able to see the ticket channel to be added to tickets. See [[Support-Tickets]] |
 | Giveaways (`/giveaway`) | Send Messages, Embed Links, Read Message History | — |
 | Activity levels (`/level`) | Send Messages | — |
 | Server roles (`/setup`) | Manage Roles (only to create roles) | — |
@@ -157,11 +161,11 @@ step 4.
 
 | Who | Commands |
 | --- | --- |
-| **Everyone** | `/help`, `/ping`, `/level`, the captcha's *Start verification* button, giveaway *Enter* buttons, role menus |
+| **Everyone** | `/help`, `/ping`, `/level`, the captcha's *Start verification* button, giveaway *Enter* buttons, role menus, `/ticket open`, and `/ticket close` on a ticket they opened |
 | **Temp channel owner** | `/vc` in the channel they own. Admins can switch off each control except `claim` with `/voice owner-control` |
 | **Members with the streamer role** | `/streamers link`, `/streamers unlink` |
-| **Mods**: any mod role from `/setup mod-role add`, or any admin | Everything marked *(Mod)*: `/mod` (warn, kick, ban, softban, unban, timeout, untimeout, history), the right-click **Kick member**, **Ban member** and **Timeout member**, `/alerts`, `/autodelete`, `/voice`, `/roles`, `/streamers add/remove/channel/ping/message/clear-message/disable/list`, `/perms report/hide/show/speak`, `/instagram`, `/rss`, `/giveaway`, and `/bannedwords word add/remove` and `status` |
-| **Admins**: Discord's Administrator permission, **or** any admin role from `/setup admin-role add` | Everything mods can, plus everything marked *(Admin)*: `/setup`, `/security`, `/logging`, `/membercount`, `/perms copy`, `/mod config` and `/mod remove-case`, `/bannedwords enable/disable/list`, and the [[Admin-Dashboard]] |
+| **Mods**: any mod role from `/setup mod-role add`, or any admin | Everything marked *(Mod)*: `/mod` (warn, kick, ban, softban, unban, timeout, untimeout, history), the right-click **Kick member**, **Ban member** and **Timeout member**, `/alerts`, `/autodelete`, `/voice`, `/roles`, `/streamers add/remove/channel/ping/message/clear-message/disable/list`, `/perms report/hide/show/speak`, `/instagram`, `/rss`, `/giveaway`, `/ticket claim/unclaim/add/remove/close/reopen/list`, and `/bannedwords word add/remove` and `status` |
+| **Admins**: Discord's Administrator permission, **or** any admin role from `/setup admin-role add` | Everything mods can, plus everything marked *(Admin)*: `/setup`, `/security`, `/logging`, `/membercount`, `/perms copy`, `/ticket setup/clear-log/disable`, `/mod config` and `/mod remove-case`, `/bannedwords enable/disable/list`, and the [[Admin-Dashboard]] |
 
 The [[Admin-Dashboard]] follows the **Admins** row: mods don't get it.
 Server admins sign in and see only the servers they admin, checked against

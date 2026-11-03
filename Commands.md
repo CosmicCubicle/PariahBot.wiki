@@ -1,6 +1,6 @@
 # Commands
 
-16 slash commands, plus 3 right-click actions. Staff come in two levels (see
+17 slash commands, plus 3 right-click actions. Staff come in two levels (see
 [[Server-Roles]]):
 
 - **(Admin):** Discord's **Administrator** permission, or an admin role (`/setup admin-role add`).
@@ -22,6 +22,8 @@ show the change.
 | `/vc …` | Controls for the temporary voice channel **you currently own** — see below. |
 | `/streamers link platform account` | Link your own Twitch or YouTube channel for alerts. **Needs the streamer role.** See [`/streamers`](#streamers--twitch-and-youtube-alerts). |
 | `/streamers unlink [platform]` | Remove your own links. |
+| `/ticket open` | Open a private support ticket with the staff. See [`/ticket`](#ticket--support-tickets). |
+| `/ticket close [reason]` | Close a ticket you opened. Run it in the ticket's thread. |
 
 ### `/vc` — temp channel owner controls
 
@@ -252,6 +254,24 @@ Full guide: [[RSS-Feeds]]. All subcommands are for staff (mods and admins).
 | `remove <feed>` | Stop following one (pick from the suggestions) |
 | `test <feed>` | Post the feed's newest item now |
 | `list` | Every feed, its channel, last check and any error |
+
+### `/ticket` — support tickets
+
+Full guide: [[Support-Tickets]]. Every subcommand except `setup`, `open` and the
+list takes an optional `number`; without it, it acts on the ticket thread it's
+run in.
+
+| Subcommand | Effect |
+| --- | --- |
+| `setup <channel> [log-channel]` | **(Admin)** Post the *Open a ticket* panel in `channel`. Tickets are private threads there. Re-running it moves or refreshes the panel, and keeps the log channel unless you name a new one |
+| `clear-log` | **(Admin)** Stop logging ticket events |
+| `disable` | **(Admin)** Remove the panel. Open tickets keep working |
+| `open` | Anyone: open a ticket |
+| `close [reason] [number]` | The ticket's opener, or **(Mod)** any ticket. Locks and archives the thread |
+| `reopen [number]` | **(Mod)** Unlock a closed ticket |
+| `claim [number]` / `unclaim [number]` | **(Mod)** Take a ticket, or release it |
+| `add <user> [number]` / `remove <user> [number]` | **(Mod)** Add or remove someone. The opener can't be removed |
+| `list [status]` | **(Mod)** Tickets, newest first: `open` (default), `closed` or `all` |
 
 ### `/giveaway`
 

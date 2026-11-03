@@ -48,6 +48,7 @@ and what to check when it doesn't work.
 | **[[Streamer-Alerts]]** | `/streamers` | Twitch and YouTube live and upload alerts |
 | **[[Instagram-Alerts]]** | `/instagram` | New Instagram posts and reels, in their own channel |
 | **[[RSS-Feeds]]** | `/rss` | New items from RSS and Atom feeds, each feed in its own channel |
+| **[[Support-Tickets]]** | `/ticket` | Private, numbered support threads between a member and the staff, with claiming |
 | **[[Giveaways]]** | `/giveaway` | Timed giveaways members enter with a button |
 | **[[Activity-Levels]]** | `/level` | XP and levels from chatting, with a leaderboard |
 

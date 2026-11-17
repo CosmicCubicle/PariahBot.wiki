@@ -189,6 +189,14 @@ Everyone**. To keep members from pinging the role, give the bot that permission
 in the alert channel only (*Edit Channel → Permissions → PariahBot*). The bot
 checks it there, and never pings `@everyone`.
 
+## Patreon posts don't appear
+
+1. **No channel.** `/patreon list` shows *Channel: Not set*. Run `/patreon channel`.
+2. **Too soon.** Creators are checked every 10 minutes, and only posts published after the creator was added are shared.
+3. **An 18+ creator.** Their posts only go to an age-restricted channel. The log says so.
+4. **The log says `Patreon request failed` or `Patreon sent something the bot didn't expect`** on every check. Patreon has probably changed the page data the bot reads (see [[Patreon-Alerts]]). Report it as a PariahBot issue.
+5. **The log says `Patreon is rate-limiting this bot`.** It catches up on its own.
+
 ## Instagram posts don't appear
 
 Work through these in order:

@@ -51,7 +51,7 @@ working.
 | Permission | Used by | What for |
 | --- | --- | --- |
 | View Channels | Everything | Seeing the channels it works in |
-| Send Messages | Everything | Command replies, role menus, alerts, verification, honeypot, level-ups, giveaways, stream and Instagram alerts, the `/vc` guide in new temp channels |
+| Send Messages | Everything | Command replies, role menus, alerts, verification, honeypot, level-ups, giveaways, stream, Instagram and Patreon alerts, the `/vc` guide in new temp channels |
 | Embed Links | Most commands | Embeds, which nearly every reply and alert uses |
 | Read Message History | `/autodelete`, giveaways, role menus, captcha | Reading channel backlog and pins (`/autodelete`); finding messages the bot posted earlier, to edit or replace them |
 | Manage Channels | `/voice`, temp channels, `/vc`, `/alerts`, `/security` | Creating and deleting channels and categories: hubs, temp channels, the default alert channel, the screening and honeypot channels. `/vc name` and `/vc limit` |
@@ -80,7 +80,7 @@ a feature.
 | Voice | Speak, Mute Members, Deafen Members, Set Voice Channel Status |
 | Apps | Use Application Commands, Use Activities |
 
-¹ `/streamers`, `/instagram` and `/rss` use it to ping a role that isn't set to *Allow
+¹ `/streamers`, `/instagram`, `/patreon` and `/rss` use it to ping a role that isn't set to *Allow
 anyone to @mention this role*. Without it, make the ping role mentionable. It can be
 granted in the alert channels alone (a channel override for the bot's role), which
 lets the bot ping roles members can't. Every alert limits its mentions to its ping
@@ -130,6 +130,7 @@ doesn't work.
 | Admin alerts (`/alerts`) | Manage Channels (only for the default channel) | — |
 | Stream alerts (`/streamers`) | Send Messages, Embed Links | Mention Everyone, or mentionable ping roles |
 | Instagram alerts (`/instagram`) | Send Messages, Embed Links | Mention Everyone, or a mentionable ping role |
+| Patreon alerts (`/patreon`) | Send Messages, Embed Links | Mention Everyone, or a mentionable ping role |
 | RSS feeds (`/rss`) | Send Messages, Embed Links, in each feed's channel | Mention Everyone, or a mentionable ping role |
 | Support tickets (`/ticket`) | Create Private Threads, Send Messages in Threads, Manage Threads, **in the ticket channel**; Send Messages, Embed Links there and in the log channel | Staff must be able to see the ticket channel to be added to tickets. See [[Support-Tickets]] |
 | Giveaways (`/giveaway`) | Send Messages, Embed Links, Read Message History | — |

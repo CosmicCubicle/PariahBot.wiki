@@ -244,6 +244,23 @@ Full setup, including the Meta app and token the host needs, is on
 
 `account` is a username, `@username` or `instagram.com/<username>` link.
 
+### `/patreon` — Patreon post alerts
+
+Full guide: [[Patreon-Alerts]]. Only each post's public preview is shared. All
+subcommands are for staff (mods and admins).
+
+| Subcommand | Effect |
+| --- | --- |
+| `add <creator>` | Follow a creator. Only posts from now on are shared |
+| `remove <creator>` | Stop following one (pick from the suggestions, or type the name) |
+| `channel <channel> [ping_role]` | The dedicated channel posts go to, and an optional role to ping. Checks the bot can post there |
+| `message <text>` | Custom text for posts. The ping role is still pinged. Placeholders: `{name}` `{title}` `{url}` `{platform}` `{role}` |
+| `clear-message` | Back to just the ping |
+| `disable` | Stop posting in this server. The list is kept |
+| `list` | Settings and every followed creator |
+
+`creator` is a `patreon.com/<name>` link, or the name from it.
+
 ### `/rss` — RSS and Atom feeds
 
 Full guide: [[RSS-Feeds]]. All subcommands are for staff (mods and admins).

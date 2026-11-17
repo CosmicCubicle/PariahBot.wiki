@@ -3,7 +3,7 @@
 PariahBot is a self-hosted Discord bot that replaces a stack of single-purpose
 bots with one: temporary voice channels, self-service role menus, message
 auto-deletion, anti-spam (captcha + honeypot), moderation, banned words, giveaways, activity levels,
-Twitch and YouTube stream and upload alerts, Instagram post alerts, RSS feeds, a server log, and admin
+Twitch and YouTube stream and upload alerts, Instagram and Patreon post alerts, RSS feeds, a server log, and admin
 alerting.
 
 All per-server state lives in a local SQLite database and is scoped by guild, so
@@ -47,6 +47,7 @@ and what to check when it doesn't work.
 | **[[Server-Log]]** | `/logging` | Kicks and bans, joins and leaves, message edits and deletes, and server changes, each section in its own channel |
 | **[[Streamer-Alerts]]** | `/streamers` | Twitch and YouTube live and upload alerts |
 | **[[Instagram-Alerts]]** | `/instagram` | New Instagram posts and reels, in their own channel |
+| **[[Patreon-Alerts]]** | `/patreon` | Public previews of new Patreon posts, in their own channel |
 | **[[RSS-Feeds]]** | `/rss` | New items from RSS and Atom feeds, each feed in its own channel |
 | **[[Support-Tickets]]** | `/ticket` | Private, numbered support threads between a member and the staff, with claiming |
 | **[[Giveaways]]** | `/giveaway` | Timed giveaways members enter with a button |

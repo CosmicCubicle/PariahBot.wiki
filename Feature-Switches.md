@@ -15,7 +15,7 @@ switch per feature.
 
 **A switched-off feature also loses its dashboard tab**, so the dashboard only
 offers what is running. Where one tab covers several features (Stream,
-Instagram & RSS, and Giveaways & more) the tab stays while any one of them is
+social & RSS, and Giveaways & more) the tab stays while any one of them is
 on, and only the switched-off parts are left out. The Features page itself is
 always there — it is the only way back.
 
@@ -37,6 +37,7 @@ always there — it is the only way back.
 | Streamer alerts | `/streamers` | On |
 | RSS and Atom feeds | `/rss` | On |
 | Instagram alerts | `/instagram` | On |
+| Patreon alerts | `/patreon` | On |
 | Server log | `/logging` | On, with every section off until you pick a channel |
 | Permission tools | `/perms` | On |
 | Member count channels | `/membercount` | On |
